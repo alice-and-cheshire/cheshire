@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Alice &amp; Cheshire</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.5" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#2a2140"/>
+      <stop offset="1" stop-color="#110e1c"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- the speaker's LED ring, a little gap where the cat fades -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#ring)" stroke-width="18"
+          stroke-linecap="round" stroke-dasharray="1090 141" transform="rotate(-62 256 256)"
+          filter="url(#glow)"/>
+
+  <!-- eyes -->
+  <g filter="url(#softglow)">
+    <path d="M150 205 Q187 168 224 205 Q187 236 150 205 Z" fill="#e8f25c"/>
+    <path d="M288 205 Q325 168 362 205 Q325 236 288 205 Z" fill="#e8f25c"/>
+  </g>
+  <path d="M187 186 Q181 205 187 224 Q193 205 187 186 Z" fill="#110e1c"/>
+  <path d="M325 186 Q319 205 325 224 Q331 205 325 186 Z" fill="#110e1c"/>
+
+  <!-- the grin that stays -->
+  <g filter="url(#softglow)">
+    <path d="M108 262 Q256 330 404 262 Q372 392 256 396 Q140 392 108 262 Z" fill="#f4efff"/>
+  </g>
+  <!-- pointed teeth: dark gaps cut down from the upper lip and up from the lower one -->
+  <g fill="#1b1630">
+    <path d="M108 262 Q256 330 404 262 L404 256 Q256 322 108 256 Z"/>
+    <path d="M150 284 L163 284 L157 316 Z"/>
+    <path d="M196 299 L210 300 L203 336 Z"/>
+    <path d="M249 304 L263 304 L256 344 Z"/>
+    <path d="M302 300 L316 299 L309 336 Z"/>
+    <path d="M349 284 L362 284 L355 316 Z"/>
+    <path d="M178 372 L190 376 L182 346 Z"/>
+    <path d="M226 386 L239 388 L232 354 Z"/>
+    <path d="M273 388 L286 386 L280 354 Z"/>
+    <path d="M322 376 L334 372 L330 346 Z"/>
+  </g>
+</svg>

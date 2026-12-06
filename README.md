@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="128" alt="Cheshire logo: a grin and a glowing ring"></p>
+
 # Cheshire
 
 Replacement software for the **Yandex Station Midi** (and, in progress, the first-generation
