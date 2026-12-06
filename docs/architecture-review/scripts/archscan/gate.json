@@ -1,0 +1,17 @@
+{
+  "_doc": "CI thresholds for archscan -gate (make archmetrics). Set to main after the Spotify merge (76f4062: the review's baseline a4bdbfd plus Spotify accounts, which grew internal/hub, internal/store and store.Conn) and tightened as plan.md steps land; progress.md records each change. Never raise a number to make a change pass, except where plan.md says so.",
+  "max_violations": 0,
+  "max_funcs_cognit_over_15": 74,
+  "max_func_cognit_internal": 35,
+  "max_dupl_groups": 3,
+  "max_interface_methods": 10,
+  "max_package_code_loc": {"internal/hub": 4516, "internal/agent": 1682, "internal/store": 2262, "internal/hub/music": 2460, "cmd/cheshire-hub": 1509},
+  "max_ce": {"internal/hub": 16, "internal/agent": 9, "internal/mcpserver": 10, "internal/hub/hubtools": 0, "internal/people": 1, "internal/store": 4, "internal/accounts": 0, "internal/pcmle": 0, "internal/golden": 0, "internal/stations": 0, "internal/hub/pairing": 4, "internal/station/identity": 1, "internal/musicaccounts": 0, "internal/store/legacy": 5, "internal/store/admin": 4, "internal/store/hubstate": 4, "internal/hub/uiapi": 7, "internal/hass": 1, "internal/telemetry": 1, "internal/hub/hamqtt": 2, "internal/hub/inventory": 1, "internal/hub/quiet": 3, "internal/hub/speechout": 7, "internal/hub/updates": 3, "internal/agent/hometools": 1, "internal/hub/music": 7, "cmd/cheshire-hub": 37, "internal/hub/stationsui": 3, "internal/hub/endspeech": 2, "internal/netx": 0, "internal/logging": 0},
+  "max_struct_methods": {"internal/hub.Hub": 11, "internal/telemetry.Metrics": 9, "internal/store.Conn": 83, "internal/hub.core": 23, "internal/hub.TurnRouter": 22, "internal/hub.uiRead": 8, "internal/hub.uiActions": 12, "internal/hub.turnRunner": 18},
+  "min_coverage": {"internal/hub": 89.0, "internal/agent": 92.0, "internal/store": 80.0, "internal/hub/hubtools": 94.5, "internal/people": 92.0, "internal/stations": 93.5, "internal/hub/pairing": 96.0, "internal/station/identity": 100.0, "internal/station/session": 81.5, "internal/fsx": 83.5, "internal/hub/uiapi": 77.0, "internal/telemetry": 96.5, "internal/audio/rnnt": 75.0, "internal/speech": 92.5, "internal/musicaccounts": 86.0, "internal/hub/quiet": 93.5, "internal/hub/speechout": 94.0, "internal/hub/updates": 91.5, "internal/hub/inventory": 86.0, "internal/providers": 90.0, "internal/station/state": 94.0, "internal/agent/hometools": 90.5, "internal/hub/hamqtt": 74.5, "internal/hub/music": 67.5, "internal/accounts": 100.0, "internal/pcmle": 100.0, "internal/golden": 87.0, "internal/station/ipc": 82.5, "internal/station/supervisor": 83.5, "internal/station/timers": 92.5, "internal/audio/output": 91.5, "internal/auth": 81.0, "internal/spotify": 80.5, "internal/hub/stationsui": 93.5, "internal/hub/endspeech": 100.0, "internal/netx": 86.5, "internal/logging": 100.0},
+  "max_fat_interfaces": 5,
+  "max_struct_fields": {"internal/hub.Hub": 8, "internal/hub.core": 8, "internal/hub.TurnRouter": 1, "internal/hub.uiRead": 11, "internal/hub.uiActions": 7, "internal/hub.turnRunner": 16},
+  "max_struct_lcom_hs": {"internal/hub.Hub": 0.8, "internal/hub.core": 0.79, "internal/hub.TurnRouter": 0.24, "internal/hub.uiRead": 0.91, "internal/hub.uiActions": 0.87, "internal/hub.turnRunner": 0.91},
+  "max_level": {"internal/store": 1, "internal/store/admin": 2, "internal/store/hubstate": 2, "internal/store/legacy": 2},
+  "max_transitive_deps": {"internal/store": 4, "internal/store/admin": 8, "internal/store/hubstate": 9, "internal/store/legacy": 9, "internal/hub/pairing": 6, "internal/hub/stationsui": 6}
+}

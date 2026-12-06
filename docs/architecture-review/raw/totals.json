@@ -1,0 +1,9 @@
+{
+  "Packages": 87,
+  "CodeLOC": 50844,
+  "TestLOC": 40761,
+  "Violations": 5,
+  "CognitOver": 106,
+  "Interfaces": 79,
+  "FatInterfaces": 8
+}

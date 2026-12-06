@@ -1,0 +1,424 @@
+# golangci-lint v2: the layer rules of the module (docs/architecture-review/boundaries.md §2).
+#
+#   make lint                    # golangci-lint run ./...
+#
+# depguard holds the layers; unused catches the helpers a split leaves behind (unexported code
+# that nothing calls any more). The same layers are machine-readable in
+# docs/architecture-review/scripts/archscan/rules.json (archscan counts the violations for the
+# metrics gate); keep both in sync: every rule denies each module layer that rules.json's
+# `may_import` leaves out for its files (some rules deny more: devices, store-adapters, uiapi).
+# depguard matches `pkg` as an import-path prefix, so
+# "…/internal/agent" also covers "…/internal/agent/llm": a rule that must allow a sub-package
+# lists it under `allow` (strict) or does not deny the parent (lax). For the same reason the
+# speaker's "…/internal/station/" is denied with its trailing slash: without it the rule would also
+# match the hub's "…/internal/stations" (plan step 8).
+#
+# Rules marked NOW are enforced; the violations that existed when they were switched on were
+# listed as exclusions until plan step 4 removed the last of them (docs/architecture-review/
+# plan.md), so a violation fails `make lint`. Rules marked TARGET are commented out: the plan
+# step named next to each switches it on once it has landed.
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - depguard
+    - unused
+  settings:
+    depguard:
+      rules:
+        # NOW (plan step 3). Shared: pure packages both the hub and the speaker use (the speech
+        # floor of audio/vad, the segment vocabulary of the clock display, little-endian samples
+        # of pcmle; golden, the snapshot helper only tests import). They import nothing of the
+        # module; every rule below that denies internal/audio allows audio/vad by name (in lax
+        # mode the more specific allow wins).
+        shared:
+          list-mode: lax
+          files:
+            - "**/internal/audio/vad/**"
+            - "**/internal/displayspec/**"
+            - "**/internal/pcmle/**"
+            - "**/internal/golden/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire"
+              desc: "a shared package imports nothing of the module (boundaries.md §2, layer shared)"
+
+        # NOW. Test helpers: golden (snapshots and a global -update flag), storetest and mcptest
+        # import the testing package. Only _test.go files import them; one production import would
+        # put testing and -update into that binary.
+        testhelpers:
+          list-mode: lax
+          files:
+            - "**/*.go"
+            - "!$test"
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/golden"
+              desc: "test helpers are imported only by _test.go files"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store/storetest"
+              desc: "test helpers are imported only by _test.go files"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpserver/mcptest"
+              desc: "test helpers are imported only by _test.go files"
+
+        # NOW (plan step 2). Text: Russian text helpers, pure functions every layer may use.
+        text:
+          list-mode: lax
+          files:
+            - "**/internal/rutext/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire"
+              desc: "internal/rutext imports nothing of the module (boundaries.md §2, layer text)"
+
+        # NOW. Kernel: settings, provider errors, auth and its account records, turn journal types, MCP registry records,
+        # telemetry, tracing, logging. Imported by everybody, so it imports nobody in the module
+        # but gen/.
+        kernel:
+          list-mode: lax
+          files:
+            - "**/internal/settings/**"
+            - "**/internal/netx/**"
+            - "**/internal/fsx/**"
+            - "**/internal/httpjson/**"
+            - "**/internal/provider/**"
+            - "**/internal/auth/**"
+            - "**/internal/accounts/**"
+            - "**/internal/turnlog/**"
+            - "**/internal/turnmeta/**"
+            - "**/internal/mcpreg/**"
+            - "**/internal/telemetry/**"
+            - "**/internal/tracing/**"
+            - "**/internal/logging/**"
+            - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/audio/vad" # shared layer (plan step 3)
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "kernel and lower layers never see the hub (boundaries.md §2)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "the agent and its tools are above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpserver"
+              desc: "built-in MCP servers are above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpclient"
+              desc: "the MCP client is above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "providers is composition: only cmd/ and wiring packages use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "persistence is reached through ports declared by its consumers"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
+              desc: "station-side code runs on the speaker, not in the hub"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/stations"
+              desc: "the station registry is hub data (layer domain, plan step 8): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/people"
+              desc: "people are hub data (layer domain, plan step 9): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/musicaccounts"
+              desc: "Spotify accounts are hub data (layer domain): only the hub and its adapters use them"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/audio"
+              desc: "audio-side code runs on the speaker, not in the hub"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/calc"
+              desc: "integrations are above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hass"
+              desc: "the Home Assistant client is above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/speech"
+              desc: "clients of external systems are above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
+              desc: "clients of external systems are above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/rutext"
+              desc: "the kernel imports neither the text layer nor anything else but gen/ (rules.json)"
+
+        # NOW. Clients of external systems (speech, Spotify Web API, LLM APIs).
+        clients:
+          list-mode: lax
+          files:
+            - "**/internal/speech/**"
+            - "**/internal/spotify/**"
+            - "**/internal/agent/llm/**"
+            - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/audio/vad" # shared layer (plan step 3)
+            - "github.com/alice-and-cheshire/cheshire/internal/agent/llm" # its own layer
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "clients do not know the hub"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "clients do not know the agent (internal/agent/llm is a client itself)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpserver"
+              desc: "clients do not know the MCP servers"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpclient"
+              desc: "clients do not know the MCP client"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "providers is composition"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "persistence is reached through ports declared by its consumers"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
+              desc: "station-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/stations"
+              desc: "the station registry is hub data (layer domain, plan step 8): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/people"
+              desc: "people are hub data (layer domain, plan step 9): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/musicaccounts"
+              desc: "Spotify accounts are hub data (layer domain): only the hub and its adapters use them"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/audio"
+              desc: "audio-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/calc"
+              desc: "integrations sit above clients"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hass"
+              desc: "the Home Assistant client is not a dependency of the other clients (rules.json)"
+
+        # NOW. The Home Assistant client and the store: kernel and shared only (no text, no gen/).
+        # The store's sub-packages are wiring (rule store-adapters).
+        hass-store:
+          list-mode: lax
+          files:
+            - "**/internal/hass/**"
+            - "**/internal/store/*.go"
+            - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/audio/vad" # shared layer (plan step 3)
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "clients do not know the hub"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "clients do not know the agent (internal/agent/llm is a client itself)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpserver"
+              desc: "clients do not know the MCP servers"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpclient"
+              desc: "clients do not know the MCP client"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "providers is composition"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "persistence is reached through ports declared by its consumers"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
+              desc: "station-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/stations"
+              desc: "the station registry is hub data (layer domain, plan step 8): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/people"
+              desc: "people are hub data (layer domain, plan step 9): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/musicaccounts"
+              desc: "Spotify accounts are hub data (layer domain): only the hub and its adapters use them"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/audio"
+              desc: "audio-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/calc"
+              desc: "integrations sit above clients"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/speech"
+              desc: "clients of external systems are not below each other"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
+              desc: "clients of external systems are not below each other"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hass"
+              desc: "the store does not call Home Assistant"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/auth"
+              desc: "the store keeps the account records of internal/accounts and implements the ports of auth without importing it: the login service (HTTP, httpjson) stays out of the store, and its adapters at level 2"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/rutext"
+              desc: "kernel and shared only (rules.json)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/gen/"
+              desc: "kernel and shared only (rules.json)"
+
+        # NOW. Integrations: capability packages served as built-in MCP servers.
+        integrations:
+          list-mode: lax
+          files:
+            - "**/internal/calc/**"
+            - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/audio/vad" # shared layer (plan step 3)
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "integrations do not know the hub"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "integrations do not know the agent"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpserver"
+              desc: "mcpserver binds integrations, not the other way round"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpclient"
+              desc: "integrations do not know the MCP client"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "providers is composition"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "integrations hold no hub state"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/speech"
+              desc: "text helpers live in internal/rutext (plan step 2), not in the speech client"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
+              desc: "integrations do not know Spotify"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
+              desc: "station-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/stations"
+              desc: "the station registry is hub data (layer domain, plan step 8): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/people"
+              desc: "people are hub data (layer domain, plan step 9): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/musicaccounts"
+              desc: "Spotify accounts are hub data (layer domain): only the hub and its adapters use them"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/audio"
+              desc: "audio-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/gen/"
+              desc: "integrations know no wire protocol (rules.json)"
+            # NOW (plan step 6): framework-free integrations.
+            - pkg: "google.golang.org/adk"
+              desc: "ADK bindings live in internal/agent, MCP bindings in internal/mcpserver"
+            - pkg: "github.com/modelcontextprotocol/go-sdk"
+              desc: "MCP bindings live in internal/mcpserver"
+
+        # NOW. Agent layer: the turn's LLM agent, its station tools, the MCP
+        # client and the built-in MCP servers.
+        agent:
+          list-mode: lax
+          files:
+            - "**/internal/agent/*.go"
+            - "**/internal/agent/stationtools/**"
+            - "**/internal/agent/hometools/**"
+            - "**/internal/mcpserver/**"
+            - "**/internal/mcpclient/**"
+            - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/audio/vad" # shared layer (plan step 3)
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "the hub drives the agent; the agent reaches the hub only through interfaces it declares"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "the model is injected (agent.Config.Model); building it is composition (cmd/)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "persistence through ports"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
+              desc: "station-side code; the display vocabulary is internal/displayspec"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/stations"
+              desc: "the station registry is hub data (layer domain, plan step 8): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/people"
+              desc: "people are hub data (layer domain, plan step 9): only the hub and its adapters use it"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/musicaccounts"
+              desc: "Spotify accounts are hub data (layer domain): only the hub and its adapters use them"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/audio"
+              desc: "audio-side code"
+
+        # NOW (plan steps 8, 9). Domain: the hub's data and its rules (the station registry; people
+        # with their voices, memory and schedule owners; the Spotify account records), out of internal/hub so that the store
+        # adapters reach them without the hub. Below the hub, above the kernel.
+        domain:
+          list-mode: lax
+          files:
+            - "**/internal/stations/**"
+            - "**/internal/people/**"
+            - "**/internal/musicaccounts/**"
+            - "!$test"
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/audio/vad" # shared layer (plan step 3)
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "the hub uses the domain packages, not the other way round"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "the agent is above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpserver"
+              desc: "built-in MCP servers are above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpclient"
+              desc: "the MCP client is above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "providers is composition"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "persistence is reached through ports declared here (stations.Backend, people.VoiceBackend, …)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
+              desc: "station-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/audio"
+              desc: "audio-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/calc"
+              desc: "integrations are above the domain"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hass"
+              desc: "the Home Assistant client is above the domain"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/speech"
+              desc: "clients of external systems are above the domain"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
+              desc: "clients of external systems are above the domain"
+
+        # NOW. Hub core.
+        hub:
+          list-mode: lax
+          files:
+            - "**/internal/hub/**"
+            - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/audio/vad" # shared layer (plan step 3)
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "the hub gets STT/TTS/LLM and their status injected; it does not build them"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "the hub persists through its ports (VoiceBackend, …), store/hubstate adapts"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
+              desc: "station-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/audio"
+              desc: "audio-side code; shared DSP belongs in the shared layer (audio/vad)"
+
+        # NOW. Speaker side: never the hub side.
+        devices:
+          list-mode: lax
+          files:
+            - "**/internal/station/**"
+            - "**/internal/audio/**"
+            - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "the speaker talks to the hub over the StationService protocol only"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpserver"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/mcpclient"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/providers"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/store"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/stations"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/people"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/musicaccounts"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/speech"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/settings"
+              desc: "hub settings catalog; station daemons read flags and their own env"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/calc"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hass"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
+              desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/rutext"
+              desc: "hub-side text helpers (rules.json: station and audio import kernel, gen/ and shared only)"
+
+        # NOW (plan steps 8-10: people and stations out of internal/hub, the settings check
+        # injected into store/admin; the Spotify account records out of internal/hub/music in the
+        # review pass): the store and its adapters do not import the hub. They implement ports of
+        # internal/people, internal/stations and internal/musicaccounts.
+        store-adapters:
+          list-mode: lax
+          files:
+            - "**/internal/store/**"
+            - "!$test" # store/admin's test checks settings with the real hub.ConfigFrom, as main does
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "adapters implement ports of internal/people, internal/stations and internal/musicaccounts, not of the hub; store/admin gets the settings check injected"
+
+        # NOW (plan step 11): the UI API sees the hub only through the ports it declares
+        # (uiapi.Ports); of the hub's packages it may embed the built frontend and nothing else,
+        # so its tests run on fakes.
+        uiapi:
+          list-mode: lax
+          files:
+            - "**/internal/hub/uiapi/**"
+          allow:
+            - "github.com/alice-and-cheshire/cheshire/internal/hub/ui"
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/hub"
+              desc: "declare a port in uiapi and implement it in internal/hub (uiport.go)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "the UI API does not run the agent"
+
+        # NOW (plan step 5): the standalone MCP binary does not import the agent (the LLM SDKs
+        # leave its build with plan step 6).
+        cheshire-mcp:
+          list-mode: lax
+          files:
+            - "**/cmd/cheshire-mcp/**"
+          deny:
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/agent"
+              desc: "use internal/netx.IPv4Client"
+
+  # No exclusions: the baseline violations V1-V5 (boundaries.md §3) are gone since plan step 4.
+  # A new one fails `make lint`; fix the import, do not list it here.

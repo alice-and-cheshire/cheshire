@@ -1,0 +1,24 @@
+# Cross toolchain for the station (design.md §8): debian bookworm as on the device
+# (glibc 2.36 in .50, bookworm gives 2.36), armhf cross-gcc for cgo.
+#
+# Building armhf binaries (yevil-check, later cheshire-audiod):
+#   docker build -t cheshire-armhf -f toolchain/Dockerfile.armhf toolchain
+#   docker run --rm -v "$PWD":/src -w /src cheshire-armhf \
+#     ./build-armhf.sh ./cmd/yevil-check
+# or make yevil-check.
+FROM golang:1.27-bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gcc-arm-linux-gnueabihf \
+      libc6-dev-armhf-cross \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV CGO_ENABLED=1 \
+    GOOS=linux \
+    GOARCH=arm \
+    GOARM=7 \
+    CC=arm-linux-gnueabihf-gcc \
+    CGO_LDFLAGS_ALLOW="-ldl" \
+    GOFLAGS=-trimpath
+
+WORKDIR /src

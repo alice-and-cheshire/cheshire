@@ -1,0 +1,132 @@
+GET /ui/api/overview
+200 {"at":"<time>","hub":{"version":"20261129-1","started_at":"<time>","bundle_version":"20261129-1","stt_model":"whisper-x","tts_url":"","llm_model":"claude-sonnet-5-5","llm_effort":"","mqtt_connected":false,"ha_connected":false,"inventory_entities":0,"turn_store":"memory","phrase_cache":{"cached":0,"total":22},"tts_fallbacks":{"cached":0,"earcon":0,"generic":0}},"stations":[{"device_id":"OFFLINE","name":"Кухня","room":"kitchen","online":false,"outdated":false,"timers":[],"ringing":[],"dnd":{"on":false,"volume_cap":25}},{"device_id":"TESTSTATION","name":"Спальня","room":"bedroom","platform":"yandexmini","online":true,"connected_since":"<time>","last_seen":"<time>","boot_id":"b1","firmware":"20261120-1","outdated":true,"update_offered_at":"<time>","update_state":"offered","state":"listening","volume":40,"muted":true,"wake_words":["alisa"],"telemetry":{"at":"<time>","wifi_rssi_dbm":-44,"wifi_rx_mbps":0,"wifi_tx_mbps":0,"wifi_tx_retries":0,"wifi_tx_failed":0,"soc_temp_c":0,"cpu_load":0,"cpu_percent":0,"mem_available_bytes":0,"uptime_seconds":0,"system_uptime_seconds":3600,"illuminance_lux":0,"illuminance_present":false,"hub_reconnects":0,"audiod_restarts":0,"uplink_dropped":0,"logs_dropped":0,"processes":[{"name":"cheshired","rss_bytes":1048576,"cpu_percent":0,"uptime_seconds":0,"threads":4}],"audio":{"started_at":"<time>","chunks_per_sec":0,"xruns":0,"lost_chunks":0,"backlog_max":0,"tick_avg_ms":0,"tick_max_ms":0,"vqe_ms":0,"spotter_ms":0,"stopword_ms":0,"mic_rms":28,"speaker_rms":0,"aec_rms":0,"noise_floor":0,"carrier_alive":false,"heals":0,"spotter_submitted":0,"spotter_dropped":0,"stopword_submitted":0,"stopword_dropped":0,"emit_dropped":0,"wakes":{"alisa":3},"wake_subhits":{},"turn_ends":{},"voice_commands":{},"faults":{},"interruptions":0,"streams_reaped":0,"playback_errors":0,"playback_underruns":0,"active_streams":0,"rnnt_decodes":0,"rnnt_failures":0,"rnnt_last_ms":0,"doa_last_deg":0,"voiceprints":0,"voiceprint_failures":0,"voiceprint_last_ms":0,"speaker_traits":0,"speaker_traits_failures":0,"nr_turns":0,"nr_failures":0,"nr_tick_ms":0,"ultrasound_band_db":[-30,-41,-50],"ultrasound_peak_hz":0,"ultrasound_tone_windows":0,"ca_scores":2,"ca_failures":0,"ca_last_score":9.5,"wake_rejections":{}}},"models":[{"name":"alisa","family":"activation","state":"active"}],"timers":[{"id":"t1","kind":"timer","label":"чай","fires_at":"<time>","owner":"Глаша"},{"id":"a1","kind":"alarm","fires_at":"<time>","weekdays":[1,2]}],"ringing":[],"dnd":{"on":false,"volume_cap":25}}],"spotify":{"configured":false,"linked":false,"accounts":0,"streams":[]}}
+
+GET /ui/api/stations/TESTSTATION/history?minutes=60
+200 {"points":[{"at":"<time>","wifi_rssi_dbm":-44,"wifi_tx_mbps":0,"wifi_rx_mbps":0,"wifi_tx_retries":0,"wifi_tx_failed":0,"cpu_percent":0,"cpu_load":0,"soc_temp_c":0,"mem_available_bytes":0,"mic_rms":28,"noise_floor":0,"aec_rms":0,"tick_max_ms":0,"xruns":0,"lost_chunks":0}]}
+
+GET /ui/api/stations/TESTSTATION/history?minutes=0
+400 {"error":"minutes: 1..1440"}
+
+GET /ui/api/stations/NOPE/history
+404 {"error":"нет такой станции"}
+
+GET /ui/api/turns
+200 {"store":"memory","turns":[{"id":"<turn1>","at":"<time>","device_id":"TESTSTATION","text":"включи свет","route":"llm","outcome":"ok","total_ms":0,"tools":["home_control"],"has_audio":true},{"id":"<turn0>","at":"<time>","device_id":"TESTSTATION","text":"какая погода","route":"llm","outcome":"ok","total_ms":0,"tools":["home_control"],"has_audio":true}]}
+
+GET /ui/api/turns?limit=1&route=llm
+200 {"store":"memory","turns":[{"id":"<turn1>","at":"<time>","device_id":"TESTSTATION","text":"включи свет","route":"llm","outcome":"ok","total_ms":0,"tools":["home_control"],"has_audio":true}]}
+
+GET /ui/api/turns?limit=x
+400 {"error":"limit: 1..200"}
+
+GET /ui/api/turns?before=yesterday
+400 {"error":"before: RFC 3339"}
+
+GET /ui/api/turns/<turn0>
+200 {"id":"<turn0>","at":"<time>","device_id":"TESTSTATION","barge_in":false,"text":"какая погода","route":"llm","outcome":"ok","model":"claude-sonnet-5-5","timings":{"total_ms":0},"tools":[{"name":"home_control","ms":0}],"followup":false,"followup_depth":0,"audio_bytes":0,"has_audio":true}
+
+GET /ui/api/turns/<turn0>/audio
+200 OggS
+
+GET /ui/api/turns/nope
+404 {"error":"нет такого хода"}
+
+GET /ui/api/logs
+200 {"lines":[{"at":"<time>","device_id":"TESTSTATION","station":"","process":"","level":"ERROR","text":"b"},{"at":"<time>","device_id":"TESTSTATION","station":"","process":"","level":"WARN","text":"a"}]}
+
+GET /ui/api/logs?level=ERROR
+200 {"lines":[{"at":"<time>","device_id":"TESTSTATION","station":"","process":"","level":"ERROR","text":"b"}]}
+
+GET /ui/api/logs?level=x
+400 {"error":"level: WARN | ERROR"}
+
+GET /ui/api/logs?limit=0
+400 {"error":"limit: 1..2000"}
+
+GET /ui/api/voices
+200 {"child_by_voice":true,"child_score":0.8,"enrollments":[],"margin":0.05,"profiles":[{"id":"<glasha>","name":"Глаша","samples":1,"child":false,"model":"","created_at":"<time>","updated_at":"<time>","facts":[{"id":"<fact>","text":"любит чай","created_at":"<time>"}]}],"samples_needed":3,"threshold":0.8}
+
+GET /ui/api/nope
+404 {"error":"нет такого метода API"}
+
+POST /ui/api/announce {"text":""}
+400 {"error":"нужен текст до 1000 символов"}
+
+POST /ui/api/announce {"text":"привет","device_ids":["OFFLINE"]}
+409 {"error":"нет подходящих станций онлайн"}
+
+POST /ui/api/announce {"text":
+400 {"error":"некорректный JSON: unexpected EOF"}
+
+POST /ui/api/volume {"device_id":"TESTSTATION","level":101}
+400 {"error":"нужны device_id и level 0..100"}
+
+POST /ui/api/volume {"device_id":"OFFLINE","level":10}
+409 {"error":"станция OFFLINE не на связи"}
+
+POST /ui/api/volume {"bogus":1}
+400 {"error":"некорректный JSON: json: unknown field \"bogus\""}
+
+POST /ui/api/stop {"device_id":"OFFLINE"}
+409 {"error":"станция не на связи"}
+
+POST /ui/api/display {"device_id":"TESTSTATION","text":""}
+400 {"error":"нужны device_id, текст до 120 символов и duration_ms 500..120000"}
+
+POST /ui/api/display {"device_id":"OFFLINE","text":"x"}
+409 {"error":"станция OFFLINE не на связи"}
+
+POST /ui/api/listen {}
+400 {"error":"нужен device_id"}
+
+POST /ui/api/update {"device_id":"OFFLINE"}
+409 {"error":"станция не на связи"}
+
+POST /ui/api/alarm {"device_id":"TESTSTATION","action":"x"}
+400 {"error":"нужны device_id, action stop|snooze и minutes 0..120"}
+
+POST /ui/api/alarm {"device_id":"OFFLINE","action":"stop"}
+409 {"error":"станция не на связи"}
+
+POST /ui/api/dnd {"device_id":"TESTSTATION"}
+400 {"error":"нужны device_id и on"}
+
+POST /ui/api/dnd {"device_id":"NOPE","on":true}
+404 {"error":"нет такой станции: NOPE"}
+
+POST /ui/api/sleep {"device_id":"TESTSTATION","minutes":481}
+400 {"error":"нужны device_id и minutes 0..480"}
+
+POST /ui/api/sleep {"device_id":"OFFLINE","minutes":5}
+409 {"error":"станция не на связи"}
+
+POST /ui/api/noise {"device_id":"OFFLINE","color":"white"}
+409 {"error":"станция не на связи"}
+
+POST /ui/api/noise {"device_id":"TESTSTATION","color":"green"}
+400 {"error":"шум: white | pink | brown"}
+
+POST /ui/api/voices/enroll {"device_id":"TESTSTATION","name":""}
+400 {"error":"нужно имя до 40 символов"}
+
+POST /ui/api/voices/enroll {"device_id":"OFFLINE","name":"Федя"}
+409 {"error":"станция не на связи"}
+
+POST /ui/api/voices/cancel {"device_id":"TESTSTATION"}
+404 {"error":"записи на этой станции нет"}
+
+POST /ui/api/voices/delete {"id":"nope"}
+404 {"error":"voices: нет такого профиля"}
+
+POST /ui/api/voices/child {"id":"nope","child":true}
+404 {"error":"voices: нет такого профиля"}
+
+POST /ui/api/voices/memory/delete {"id":"nope","all":true}
+404 {"error":"voices: нет такого профиля"}
+
+POST /ui/api/voices/memory/delete {"id":"<glasha>"}
+400 {"error":"нужен fact_id или all"}
+
+POST /ui/api/voices/memory/delete {"id":"<glasha>","fact_id":"nope"}
+404 {"error":"такого факта нет"}
+

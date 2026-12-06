@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+// The conversational agent: ADK on an LLM with Home Assistant and web search
+// as tools, for the hub (Cheshire stations). Draft v1, see docs/design.md §5.2.
+package cheshire.agent.v1;
+
+import "google/protobuf/duration.proto";
+
+option go_package = "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/agent/v1;agentv1";
+
+service AgentService {
+  // Converse runs one user turn. The caller opens with TurnStart and answers
+  // every ToolCall with a ToolResult; the agent streams text and ends with
+  // TurnDone. Cancelling the stream cancels the turn (barge-in).
+  rpc Converse(stream ConverseRequest) returns (stream ConverseResponse);
+}
+
+message ConverseRequest {
+  oneof msg {
+    TurnStart start = 1;
+    ToolResult tool_result = 2;
+  }
+}
+
+message TurnStart {
+  // One conversation per station; it starts over after a period of silence
+  // (ALICE_CONVERSATION_IDLE today).
+  string conversation_id = 1;
+  string text = 2;
+  string room = 3; // where the speaker stands: "включи свет" means this room
+  string station = 4; // display name, for "скажи в гостиной…"
+  string locale = 5; // "ru-RU"
+  // Tools the caller executes itself (timers, volume, other stations).
+  repeated ToolSpec client_tools = 6;
+  // Try Home Assistant's built-in intents before the LLM.
+  bool local_intents_first = 7;
+}
+
+message ToolSpec {
+  string name = 1;
+  string description = 2;
+  string parameters_json_schema = 3;
+}
+
+message ToolResult {
+  string call_id = 1;
+  string result_json = 2;
+  string error = 3;
+}
+
+message ConverseResponse {
+  oneof msg {
+    // Text ready to be spoken, cut on sentence boundaries so TTS can start
+    // on the first one. Plain speech: no markdown, links or emoji.
+    Sentence sentence = 1;
+    ToolCall tool_call = 2;
+    TurnDone done = 3;
+  }
+}
+
+message Sentence {
+  string text = 1;
+}
+
+message ToolCall {
+  string call_id = 1;
+  string name = 2;
+  string arguments_json = 3;
+}
+
+message TurnDone {
+  string text = 1; // the whole answer, for logs and for callers that do not stream
+  Route route = 2;
+  bool expect_followup = 3; // the agent asked something back: keep listening
+  bool end_conversation = 4; // "хватит", "спасибо, пока"
+  Timing timing = 5;
+}
+
+enum Route {
+  ROUTE_UNSPECIFIED = 0;
+  ROUTE_LOCAL_INTENT = 1; // handled by Home Assistant's intents
+  ROUTE_LLM = 2;
+}
+
+message Timing {
+  google.protobuf.Duration local_intent = 1;
+  google.protobuf.Duration first_sentence = 2;
+  google.protobuf.Duration total = 3;
+  uint32 tool_calls = 4;
+  uint32 web_searches = 5;
+}

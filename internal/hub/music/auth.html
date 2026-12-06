@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чешир × Spotify</title>
+<style>
+  body { background:#0d1117; color:#c9d1d9; font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+         display:flex; min-height:100vh; align-items:center; justify-content:center; margin:0 }
+  .card { background:#161b22; border-radius:16px; padding:40px 48px; max-width:520px; text-align:center }
+  h1 { font-size:22px; color:#fff; margin:0 0 12px }
+  .err { color:#f85149 }
+  a { color:#58a6ff }
+</style>
+</head>
+<body>
+<div class="card">
+{{if .Error}}
+  <h1>Spotify не привязан</h1>
+  <p class="err">{{.Error}}</p>
+  <p>Начните привязку заново на странице Spotify или «Люди» · <a href="/">к Чеширу</a></p>
+{{else}}
+  <h1>Spotify привязан к Чеширу</h1>
+  <p>Аккаунт «{{.Account}}» сохранён на хабе{{if .Default}}, он играет по умолчанию{{end}}.</p>
+  {{if and .Device (not .Default)}}<p>Чтобы он играл на колонках, один раз подключите устройство «{{.Device}}»: кнопка «Подключить колонки» рядом с аккаунтом в хабе.</p>{{end}}
+  <p><a href="/">к Чеширу</a></p>
+{{end}}
+</div>
+</body>
+</html>

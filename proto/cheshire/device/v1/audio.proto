@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+// cheshired ↔ cheshire-audiod over the unix socket /run/cheshire/audio.sock.
+// Each message is a varint length prefix followed by the encoded message.
+// audiod runs in an empty network namespace: this socket is its only way out.
+// Draft v1, see docs/design.md §4.4.
+package cheshire.device.v1;
+
+import "cheshire/station/v1/station.proto";
+
+option go_package = "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/device/v1;devicev1";
+
+// cheshired → audiod
+message ToAudio {
+  oneof msg {
+    AudioConfig config = 1;
+    cheshire.station.v1.PlayStream play = 2;
+    cheshire.station.v1.AudioFrame frame = 3;
+    cheshire.station.v1.StopStream stop = 4;
+    Listen listen = 5; // open the mic without a wake word
+    StopListening stop_listening = 6;
+    Mute mute = 7;
+    Volume volume = 8;
+  }
+}
+
+// audiod → cheshired
+message FromAudio {
+  oneof msg {
+    Ready ready = 1;
+    cheshire.station.v1.WakeDetected wake = 2;
+    cheshire.station.v1.ListeningStarted listening = 3;
+    cheshire.station.v1.AudioFrame frame = 4;
+    cheshire.station.v1.SpeechEnded speech_ended = 5;
+    cheshire.station.v1.PlaybackFinished playback_finished = 6;
+    Levels levels = 7; // for LED animations, ~30 per second while active
+    Fault fault = 8;
+    cheshire.station.v1.VoiceCommand voice_command = 9; // local remote
+    cheshire.station.v1.VolumeChanged volume_changed = 10; // audiod is the source of truth for the volume
+    cheshire.station.v1.AudioStats stats = 11; // once per diagnostic window (~10 s)
+  }
+}
+
+message AudioConfig {
+  WakeEngine wake_engine = 1;
+  string wake_word = 2;
+  float wake_sensitivity = 3;
+  VqeEngine vqe_engine = 4;
+  cheshire.station.v1.Format uplink_format = 5;
+  uint32 preroll_ms = 6;
+  uint32 end_silence_ms = 7;
+  uint32 max_utterance_ms = 8;
+}
+
+enum WakeEngine {
+  WAKE_ENGINE_UNSPECIFIED = 0;
+  WAKE_ENGINE_YANDEX_SPOTTER = 1; // libyandex_evil spotter_* with stock models
+  WAKE_ENGINE_MICRO_WAKE_WORD = 2; // TFLite
+}
+
+enum VqeEngine {
+  VQE_ENGINE_UNSPECIFIED = 0;
+  VQE_ENGINE_YANDEX = 1; // YandexVqeC, preset "cucumber"
+  VQE_ENGINE_WEBRTC = 2; // webrtc-audio-processing AEC3
+}
+
+message Ready {
+  WakeEngine wake_engine = 1;
+  VqeEngine vqe_engine = 2;
+  repeated string wake_words = 3;
+  repeated cheshire.station.v1.ModelStatus models = 4;
+}
+
+message Listen {
+  uint32 turn_id = 1;
+  uint32 stream_id = 2;
+  cheshire.station.v1.ListenReason reason = 3;
+  uint32 window_ms = 4;
+}
+
+message StopListening {
+  uint32 turn_id = 1;
+  // Why we close (comes down from the station): HUB_SILENCE means the hub
+  // closed on silence; 0 means the same as CANCELLED (button, old hub).
+  cheshire.station.v1.EndReason reason = 2;
+}
+
+message Mute {
+  bool muted = 1;
+}
+
+message Volume {
+  uint32 level = 1; // 0..100, "Master Playback Volume"
+  sint32 delta = 2; // a step instead of an absolute level (louder/quieter)
+}
+
+message Levels {
+  float input_rms = 1; // after VQE
+  float output_rms = 2;
+  float direction_deg = 3;
+  // Music spectrum bands from low to high, 0..255: the light equaliser. While no music is playing
+  // there are no messages.
+  bytes bands = 4;
+}
+
+message Fault {
+  string component = 1; // "alsa", "vqe", "spotter", "opus"
+  string error = 2;
+  bool fatal = 3; // audiod is about to exit and wants a restart
+}

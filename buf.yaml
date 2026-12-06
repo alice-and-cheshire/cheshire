@@ -1,0 +1,16 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - STANDARD
+  ignore_only:
+    # The station session is one stream of Uplink/Downlink messages; the
+    # direction names read better than ConnectRequest/ConnectResponse.
+    RPC_REQUEST_STANDARD_NAME:
+      - proto/cheshire/station/v1/station.proto
+    RPC_RESPONSE_STANDARD_NAME:
+      - proto/cheshire/station/v1/station.proto
+breaking:
+  use:
+    - FILE

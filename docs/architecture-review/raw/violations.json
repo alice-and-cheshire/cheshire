@@ -1,0 +1,32 @@
+[
+  {
+    "from": "internal/agent/stationtools",
+    "to": "internal/station/clock",
+    "from_layer": "agent",
+    "to_layer": "station"
+  },
+  {
+    "from": "internal/agent",
+    "to": "internal/providers",
+    "from_layer": "agent",
+    "to_layer": "wiring"
+  },
+  {
+    "from": "internal/anekdot",
+    "to": "internal/speech",
+    "from_layer": "integrations",
+    "to_layer": "clients"
+  },
+  {
+    "from": "internal/hub",
+    "to": "internal/audio/vad",
+    "from_layer": "hub-core",
+    "to_layer": "audio"
+  },
+  {
+    "from": "internal/hub",
+    "to": "internal/providers",
+    "from_layer": "hub-core",
+    "to_layer": "wiring"
+  }
+]

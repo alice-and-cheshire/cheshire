@@ -1,0 +1,207 @@
+{
+  "at": "2026-11-29T14:17:57Z",
+  "hub": {
+    "version": "20261129-1",
+    "started_at": "2026-11-29T09:02:11Z",
+    "bundle_version": "20261129-1",
+    "stt_model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+    "tts_url": "ws://tts.example.lan:8000/v1/audio/speech/stream",
+    "llm_model": "claude-haiku-5-5",
+    "llm_effort": "low",
+    "mqtt_connected": true,
+    "ha_connected": true,
+    "inventory_at": "2026-11-29T14:02:11Z",
+    "inventory_entities": 120,
+    "turn_store": "database",
+    "selftest": {
+      "at": "2026-11-29T14:15:02Z", "ok": true, "tts_ok": true, "stt_ok": true, "roundtrip_ok": true,
+      "tts_ms": 840, "stt_ms": 310, "heard": "Проверка связи. Колонка слышит и говорит."
+    },
+    "phrase_cache": { "cached": 21, "total": 22, "warmed_at": "2026-11-29T14:15:03Z" },
+    "tts_fallbacks": { "cached": 1, "generic": 0, "earcon": 0 }
+  },
+  "stations": [
+    {
+      "device_id": "R00000000TEST1",
+      "name": "Спальня",
+      "room": "bedroom",
+      "platform": "cucumber",
+      "online": true,
+      "connected_since": "2026-11-27T21:11:29Z",
+      "boot_id": "6f1c2b0e-55a2-4c1d-9a73-2f3b1e0c9d41",
+      "firmware": "20261123-1",
+      "outdated": true,
+      "update_state": "idle",
+      "state": "speaking",
+      "volume": 40,
+      "muted": false,
+      "wake_words": ["alisa", "yandex", "yasmina"],
+      "last_turn": { "id": "01JDX8P4K2M7Q9R1S3T5V7W9Y1", "at": "2026-11-29T14:16:44Z", "route": "llm", "total_ms": 2391 },
+      "telemetry": {
+        "at": "2026-11-29T14:17:41Z",
+        "wifi_rssi_dbm": -52, "wifi_rx_mbps": 1, "wifi_tx_mbps": 121.5,
+        "wifi_tx_retries": 418, "wifi_tx_failed": 3,
+        "soc_temp_c": 41.2, "cpu_load": 2.1, "cpu_percent": 19,
+        "mem_available_bytes": 845758464, "data_free_bytes": 1932735283, "data_total_bytes": 3758096384,
+        "uptime_seconds": 151230, "system_uptime_seconds": 400530,
+        "illuminance_lux": 34, "illuminance_present": true,
+        "hub_reconnects": 2, "audiod_restarts": 0, "uplink_dropped": 0, "logs_dropped": 0,
+        "processes": [
+          { "name": "cheshire-audiod", "rss_bytes": 112459776, "cpu_percent": 18, "uptime_seconds": 151230, "threads": 9 },
+          { "name": "cheshired", "rss_bytes": 24117248, "cpu_percent": 1.2, "uptime_seconds": 151230, "threads": 11 },
+          { "name": "cheshire-display", "rss_bytes": 6291456, "cpu_percent": 0.3, "uptime_seconds": 151230, "threads": 3 }
+        ],
+        "audio": {
+          "started_at": "2026-11-28T00:17:11Z", "chunks_per_sec": 31.2, "xruns": 0, "lost_chunks": 0, "backlog_max": 1,
+          "tick_avg_ms": 28, "tick_max_ms": 56, "vqe_ms": 8.5, "spotter_ms": 0.1, "stopword_ms": 1.9,
+          "mic_rms": 28, "speaker_rms": 412, "aec_rms": 5, "noise_floor": 7,
+          "mic_health": [1, 1, 1, 1, 0.98, 1], "carrier_alive": true, "heals": 0,
+          "spotter_submitted": 4721300, "spotter_dropped": 0, "stopword_submitted": 98211, "stopword_dropped": 0,
+          "emit_dropped": 0,
+          "voiceprints": 41, "voiceprint_failures": 1, "voiceprint_last_ms": 67, "speaker_traits": 41, "speaker_traits_failures": 0,
+          "nr_turns": 38, "nr_failures": 0, "nr_tick_ms": 23.4,
+          "ultrasound_band_db": [-31.2, -42.5, -55.1], "ultrasound_peak_hz": 0, "ultrasound_tone_windows": 3,
+          "ca_scores": 44, "ca_failures": 0, "ca_last_score": 10.5, "wake_rejections": { "self_playback": 2 },
+          "wakes": { "alisa": 41, "yandex": 2 }, "wake_subhits": { "alisa": 57, "yandex": 9, "yasmina": 1 },
+          "turn_ends": { "neural_vad": 33, "intonation": 6, "no_speech": 3, "cancelled": 1 },
+          "voice_commands": { "next": 1, "louder": 3, "stop": 4 }, "faults": {},
+          "interruptions": 5, "streams_reaped": 0, "playback_errors": 0, "playback_underruns": 2,
+          "active_streams": 1, "rnnt_decodes": 0, "rnnt_failures": 0, "rnnt_last_ms": 0, "doa_last_deg": 120
+        }
+      },
+      "models": [
+        { "name": "alisa", "family": "activation", "state": "active", "detail": "/data/models/alisa" },
+        { "name": "yandex", "family": "activation", "state": "active", "detail": "/data/models/yandex" },
+        { "name": "yasmina", "family": "activation", "state": "active", "detail": "/data/models/yasmina" },
+        { "name": "command", "family": "command", "state": "active", "detail": "/data/models/command" },
+        { "name": "vad", "family": "vad", "state": "active", "detail": "/data/models/vad" },
+        { "name": "intonation", "family": "intonation", "state": "active", "detail": "/data/models/intonation" },
+        { "name": "rnnt", "family": "asr", "state": "disabled", "detail": "CHESHIRE_RNNT=0" }
+      ],
+      "timers": [
+        { "id": "t-bedroom-1", "kind": "timer", "label": "чай", "fires_at": "2026-11-29T14:21:30Z" },
+        { "id": "t-bedroom-2", "kind": "alarm", "label": "", "fires_at": "2026-11-30T06:30:00Z", "weekdays": [1, 2, 3, 4, 5] }
+      ],
+      "ringing": [],
+      "dnd": { "on": true, "volume_cap": 25, "schedule": "23:00-07:00" },
+      "ha_device_id": "4f1c9a7e2b8d4e6f9a1b3c5d7e9f0a12"
+    },
+    {
+      "device_id": "FF0000000000000000000A01",
+      "name": "Кабинет",
+      "room": "study",
+      "platform": "yandexmini",
+      "online": true,
+      "connected_since": "2026-11-27T21:19:10Z",
+      "boot_id": "0b9e47a2-1c33-4a8f-8e60-73d2a5f1c6b8",
+      "firmware": "20261129-1",
+      "outdated": false,
+      "update_state": "idle",
+      "state": "idle",
+      "volume": 25,
+      "muted": false,
+      "wake_words": ["alisa", "yandex"],
+      "last_turn": { "id": "01JDX7Z1A3B5C7D9E1F3G5H7J9", "at": "2026-11-29T14:12:05Z", "route": "llm", "total_ms": 3046 },
+      "telemetry": {
+        "at": "2026-11-29T14:17:25Z",
+        "wifi_rssi_dbm": -71, "wifi_rx_mbps": 6, "wifi_tx_mbps": 13,
+        "wifi_tx_retries": 5037, "wifi_tx_failed": 199,
+        "soc_temp_c": 46, "cpu_load": 1.4, "cpu_percent": 47,
+        "mem_available_bytes": 165224448, "data_free_bytes": 52428800, "data_total_bytes": 268435456,
+        "uptime_seconds": 574320, "system_uptime_seconds": 574350,
+        "hub_reconnects": 7, "audiod_restarts": 1, "uplink_dropped": 12, "logs_dropped": 0,
+        "processes": [
+          { "name": "cheshire-audiod", "rss_bytes": 58720256, "cpu_percent": 41, "uptime_seconds": 290120, "threads": 8 },
+          { "name": "cheshired", "rss_bytes": 15728640, "cpu_percent": 2.4, "uptime_seconds": 574320, "threads": 9 }
+        ],
+        "audio": {
+          "started_at": "2026-11-26T09:42:05Z", "chunks_per_sec": 31.1, "xruns": 3, "lost_chunks": 14, "backlog_max": 4,
+          "tick_avg_ms": 31, "tick_max_ms": 118, "vqe_ms": 14.2, "spotter_ms": 0.3, "stopword_ms": 3.1,
+          "mic_rms": 19, "speaker_rms": 0, "aec_rms": 4, "noise_floor": 11,
+          "mic_health": [1, 1, 0.42, 1], "carrier_alive": true, "heals": 2,
+          "spotter_submitted": 9014220, "spotter_dropped": 17, "stopword_submitted": 61002, "stopword_dropped": 0,
+          "emit_dropped": 2,
+          "wakes": { "alisa": 88 }, "wake_subhits": { "alisa": 130, "yandex": 4 },
+          "turn_ends": { "neural_vad": 70, "rms_vad": 6, "max_length": 2, "no_speech": 10 },
+          "voice_commands": { "louder": 1, "stop": 12 }, "faults": { "vqe": 1 },
+          "interruptions": 9, "streams_reaped": 1, "playback_errors": 0, "playback_underruns": 7,
+          "active_streams": 0, "rnnt_decodes": 0, "rnnt_failures": 0, "rnnt_last_ms": 0, "doa_last_deg": 0
+        }
+      },
+      "models": [
+        { "name": "alisa", "family": "activation", "state": "active", "detail": "/data/models/alisa" },
+        { "name": "yandex", "family": "activation", "state": "active", "detail": "/data/models/yandex" },
+        { "name": "yasmina", "family": "activation", "state": "absent", "detail": "нет файлов модели на этой платформе" },
+        { "name": "command", "family": "command", "state": "active", "detail": "/data/models/command" },
+        { "name": "vad", "family": "vad", "state": "active", "detail": "/data/models/vad" },
+        { "name": "intonation", "family": "intonation", "state": "failed", "detail": "load: unexpected model version 3 (want 4)" }
+      ],
+      "timers": [],
+      "ringing": [{ "id": "a-study-1", "kind": "alarm", "label": "созвон", "since": "2026-11-29T14:17:40Z", "snoozed": false }],
+      "dnd": { "on": false, "volume_cap": 25 },
+      "noise": "pink",
+      "sleep_at": "2026-11-29T14:47:57Z"
+    },
+    {
+      "device_id": "FF0000000000000000000B02",
+      "name": "Ванная",
+      "room": "bathroom",
+      "platform": "yandexmini",
+      "online": false,
+      "connected_since": "2026-11-29T14:02:31Z",
+      "firmware": "20261123-1",
+      "outdated": true,
+      "update_offered_at": "2026-11-29T13:50:00Z",
+      "update_state": "offered",
+      "state": "muted",
+      "muted": true,
+      "wake_words": ["alisa"],
+      "last_turn": { "id": "01JDX6Q8N0P2R4S6T8V0W2X4Z6", "at": "2026-11-29T14:03:49Z", "route": "llm", "total_ms": 3168 },
+      "telemetry": {
+        "at": "2026-11-29T14:10:02Z",
+        "wifi_rssi_dbm": -58, "wifi_rx_mbps": 24, "wifi_tx_mbps": 65,
+        "wifi_tx_retries": 12, "wifi_tx_failed": 0,
+        "soc_temp_c": 47, "cpu_load": 0.9, "cpu_percent": 33,
+        "mem_available_bytes": 169312256, "data_free_bytes": 120586240, "data_total_bytes": 268435456,
+        "uptime_seconds": 450, "system_uptime_seconds": 470,
+        "hub_reconnects": 0, "audiod_restarts": 0, "uplink_dropped": 0, "logs_dropped": 0,
+        "processes": [
+          { "name": "cheshire-audiod", "rss_bytes": 57671680, "cpu_percent": 29, "uptime_seconds": 440, "threads": 8 },
+          { "name": "cheshired", "rss_bytes": 14680064, "cpu_percent": 3.1, "uptime_seconds": 450, "threads": 9 }
+        ],
+        "audio": {
+          "started_at": "2026-11-29T14:02:40Z", "chunks_per_sec": 31.2, "xruns": 0, "lost_chunks": 0, "backlog_max": 1,
+          "tick_avg_ms": 29, "tick_max_ms": 61, "vqe_ms": 13.8, "spotter_ms": 0.3, "stopword_ms": 3,
+          "mic_rms": 0, "speaker_rms": 0, "aec_rms": 0, "noise_floor": 0,
+          "mic_health": [1, 1, 1, 1], "carrier_alive": true, "heals": 0,
+          "spotter_submitted": 13700, "spotter_dropped": 0, "stopword_submitted": 0, "stopword_dropped": 0,
+          "emit_dropped": 0,
+          "wakes": { "alisa": 1 }, "wake_subhits": {},
+          "turn_ends": { "neural_vad": 1 }, "voice_commands": { "stop": 1 }, "faults": {},
+          "interruptions": 0, "streams_reaped": 0, "playback_errors": 0, "playback_underruns": 0,
+          "active_streams": 0, "rnnt_decodes": 0, "rnnt_failures": 0, "rnnt_last_ms": 0, "doa_last_deg": 0
+        }
+      },
+      "models": [
+        { "name": "alisa", "family": "activation", "state": "active", "detail": "/data/models/alisa" },
+        { "name": "command", "family": "command", "state": "active", "detail": "/data/models/command" },
+        { "name": "vad", "family": "vad", "state": "active", "detail": "/data/models/vad" }
+      ],
+      "timers": [
+        { "id": "t-bath-1", "kind": "reminder", "label": "выключить бойлер", "fires_at": "2026-11-29T15:00:00Z" }
+      ],
+      "ringing": [],
+      "dnd": { "on": false, "volume_cap": 25 }
+    }
+  ],
+  "spotify": {
+    "configured": true,
+    "linked": true,
+    "updated_at": "2026-10-26T21:06:19Z",
+    "accounts": 2,
+    "streams": [
+      { "device_id": "R00000000TEST1", "account_id": "legacy", "device": "Спальня", "running": true, "playing": "Massive Attack — Teardrop", "frames_sent": 182340, "frames_dropped": 12, "restarts": 0 },
+      { "device_id": "FF0000000000000000000A01", "account_id": "legacy", "device": "Кухня", "running": false, "playing": "", "frames_sent": 0, "frames_dropped": 0, "restarts": 1 }
+    ]
+  }
+}

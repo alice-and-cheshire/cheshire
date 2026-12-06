@@ -1,0 +1,86 @@
+ok  	github.com/alice-and-cheshire/cheshire/cmd/alice-agent	(cached)	coverage: 79.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/cmd/alice-models	(cached)	coverage: 18.9% of statements
+	github.com/alice-and-cheshire/cheshire/cmd/alsatest		coverage: 0.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/cmd/cheshire-audiod	(cached)	coverage: 73.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/cmd/cheshire-hub	(cached)	coverage: 51.4% of statements
+ok  	github.com/alice-and-cheshire/cheshire/cmd/cheshire-logrotated	(cached)	coverage: 50.8% of statements
+ok  	github.com/alice-and-cheshire/cheshire/cmd/cheshire-mcp	(cached)	coverage: 51.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/cmd/cheshired	(cached)	coverage: 67.6% of statements
+	github.com/alice-and-cheshire/cheshire/cmd/ecapa-check		coverage: 0.0% of statements
+	github.com/alice-and-cheshire/cheshire/cmd/fbank-dump		coverage: 0.0% of statements
+	github.com/alice-and-cheshire/cheshire/cmd/rnnt-check		coverage: 0.0% of statements
+	github.com/alice-and-cheshire/cheshire/cmd/spotify-auth		coverage: 0.0% of statements
+	github.com/alice-and-cheshire/cheshire/cmd/tts-probe		coverage: 0.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/cmd/update-key	(cached)	coverage: 21.2% of statements
+	github.com/alice-and-cheshire/cheshire/cmd/yevil-check		coverage: 0.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/agent	(cached)	coverage: 91.3% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/agent/llm	(cached)	coverage: 90.5% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/agent/stationtools	(cached)	coverage: 87.5% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/anekdot	(cached)	coverage: 94.3% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/alsa	(cached)	coverage: 73.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/biotraits	(cached)	coverage: 65.8% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/dsp	(cached)	coverage: 97.1% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/ecapa	(cached)	coverage: 74.8% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/fbank	(cached)	coverage: 90.4% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/heal	(cached)	coverage: 90.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/mixer	(cached)	coverage: 95.1% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/models	(cached)	coverage: 78.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/opus	(cached)	coverage: 4.3% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/output	(cached)	coverage: 90.5% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/rnnt	(cached)	coverage: 34.6% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/spectrum	(cached)	coverage: 100.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/stats	(cached)	coverage: 84.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/tflite	(cached)	coverage: 92.3% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/turn	(cached)	coverage: 95.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/ultrasound	(cached)	coverage: 97.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/vad	(cached)	coverage: 100.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/audio/yevil	(cached)	coverage: 25.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/auth	(cached)	coverage: 78.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/calc	(cached)	coverage: 89.4% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/currency	(cached)	coverage: 81.1% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/envcfg	(cached)	coverage: 100.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/events	(cached)	coverage: 92.1% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/hass	(cached)	coverage: 81.3% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/hub	(cached)	coverage: 85.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/hub/hamqtt	(cached)	coverage: 74.5% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/hub/hubtools	(cached)	coverage: 14.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/hub/music	(cached)	coverage: 64.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/logging	(cached)	coverage: 100.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/mcpclient	(cached)	coverage: 87.6% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/mcpreg	(cached)	coverage: 84.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/mcpserver	(cached)	coverage: 95.5% of statements
+	github.com/alice-and-cheshire/cheshire/internal/mcpserver/mcptest		coverage: 0.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/providers	(cached)	coverage: 88.6% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/settings	(cached)	coverage: 94.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/speech	(cached)	coverage: 90.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/spotify	(cached)	coverage: 79.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/alarm	(cached)	coverage: 100.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/audioclient	(cached)	coverage: 81.6% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/bct3236	(cached)	coverage: 60.8% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/clock	(cached)	coverage: 83.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/input	(cached)	coverage: 93.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/ipc	(cached)	coverage: 75.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/leds	(cached)	coverage: 97.3% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/logforward	(cached)	coverage: 79.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/platform	(cached)	coverage: 100.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/ringtone	(cached)	coverage: 96.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/session	(cached)	coverage: 82.4% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/state	(cached)	coverage: 61.5% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/supervisor	(cached)	coverage: 81.8% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/sysinfo	(cached)	coverage: 89.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/timers	(cached)	coverage: 92.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/turnid	(cached)	coverage: 100.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/update	(cached)	coverage: 78.4% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/station/uplink	(cached)	coverage: 93.8% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/store	(cached)	coverage: 76.6% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/store/admin	(cached)	coverage: 85.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/store/hubstate	(cached)	coverage: 93.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/store/legacy	(cached)	coverage: 86.5% of statements
+	github.com/alice-and-cheshire/cheshire/internal/store/storetest		coverage: 0.0% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/telemetry	(cached)	coverage: 81.9% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/todo	(cached)	coverage: 92.2% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/tracing	(cached)	coverage: 91.3% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/transport	(cached)	coverage: 79.5% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/turnlog	(cached)	coverage: 86.7% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/turnmeta	(cached)	coverage: 94.1% of statements
+ok  	github.com/alice-and-cheshire/cheshire/internal/weather	(cached)	coverage: 84.7% of statements

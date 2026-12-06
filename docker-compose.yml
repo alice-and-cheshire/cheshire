@@ -1,0 +1,169 @@
+# Cheshire hub with docker compose. Full guide: docs/self-hosting.md.
+#
+#   cp .env.example .env        # then edit .env
+#   docker compose up -d --build
+#   open http://localhost:9090
+#
+# The default is the hub alone, with its state (SQLite database + secret.key) in the named
+# volume "cheshire-data". Optional parts are compose profiles; turn them on with
+# COMPOSE_PROFILES in .env (comma-separated) or --profile on the command line:
+#
+#   postgres  Postgres 17 instead of SQLite (also set CHESHIRE_DATABASE_URL, CHESHIRE_SECRET_KEY)
+#   whisper   speech recognition: speaches (faster-whisper on CPU), OpenAI-compatible
+#   tts       speech synthesis: the same speaches container with a Piper voice, OpenAI-compatible
+#   otel      OpenTelemetry Collector printing the hub's traces, turn journal and metrics
+#   jaeger    Jaeger UI for the traces (with "otel" and OTELCOL_CONFIG=collector-jaeger.yaml)
+#             Langfuse: not a profile (it needs its own Postgres, ClickHouse, Redis and S3); point
+#             the hub or the collector at a Langfuse you run elsewhere (docs/self-hosting.md)
+#   mcp       an external MCP server (cheshire-mcp over HTTP) to register in the hub
+#
+# Nothing here needs a GPU. Everything set in .env wins over the web UI and is shown there
+# read-only; leave a setting out of .env to edit it in the UI instead.
+name: cheshire
+
+services:
+  hub:
+    build:
+      context: .
+      dockerfile: cmd/cheshire-hub/Dockerfile
+      args:
+        VERSION: ${CHESHIRE_VERSION:-dev}
+    image: ${CHESHIRE_HUB_IMAGE:-cheshire-hub:local}
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CHESHIRE_DATA_DIR: /data/cheshire
+    ports:
+      # Stations, the web UI, HubService and /metrics share this port.
+      - "${CHESHIRE_PORT:-9090}:9090"
+    volumes:
+      - cheshire-data:/data/cheshire
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+    healthcheck:
+      test: ["CMD", "/cheshire-hub", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  postgres:
+    image: postgres:17
+    profiles: [postgres]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cheshire
+      POSTGRES_USER: cheshire
+      # Only reachable inside the compose network; set your own in .env anyway.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cheshire}
+    volumes:
+      - cheshire-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cheshire -d cheshire"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # speaches: OpenAI-compatible /v1/audio/transcriptions (faster-whisper) and /v1/audio/speech
+  # (Piper, Kokoro) on CPU. One container serves both profiles; the hub reaches it as
+  # http://speaches:8000/v1 (STT_URL, TTS_URL in .env).
+  speaches:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    profiles: [whisper, tts]
+    restart: unless-stopped
+    environment:
+      # Keep a loaded model in memory for an hour instead of five minutes: a cold model
+      # costs seconds on the first phrase after a pause.
+      WHISPER__TTL: "3600"
+      ENABLE_UI: "false"
+    ports:
+      # Only on the host's loopback, for trying models by hand.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - speaches-models:/home/ubuntu/.cache/huggingface/hub
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+
+  # speaches downloads models only when asked: these one-shot containers ask for the models
+  # .env names (STT_MODEL, TTS_MODEL) and exit. Already downloaded models are kept in the
+  # speaches-models volume, so the next start is instant.
+  whisper-model:
+    image: curlimages/curl:8.23.0
+    profiles: [whisper]
+    restart: "no"
+    depends_on:
+      speaches:
+        condition: service_healthy
+    command: ["-fsS", "-X", "POST", "http://speaches:8000/v1/models/${STT_MODEL:-Systran/faster-whisper-small}"]
+
+  tts-model:
+    image: curlimages/curl:8.23.0
+    profiles: [tts]
+    restart: "no"
+    depends_on:
+      speaches:
+        condition: service_healthy
+    command: ["-fsS", "-X", "POST", "http://speaches:8000/v1/models/${TTS_MODEL:-speaches-ai/piper-ru_RU-irina-medium}"]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.141.0
+    profiles: [otel]
+    restart: unless-stopped
+    command: ["--config=/etc/otelcol/${OTELCOL_CONFIG:-collector.yaml}"]
+    environment:
+      OTELCOL_DEBUG_VERBOSITY: ${OTELCOL_DEBUG_VERBOSITY:-basic}
+      # Only read by collector-langfuse.yaml (OTELCOL_CONFIG); docs/operations.md.
+      LANGFUSE_OTLP_ENDPOINT: ${LANGFUSE_OTLP_ENDPOINT:-}
+      LANGFUSE_AUTH: ${LANGFUSE_AUTH:-}
+    volumes:
+      - ./deploy/otel:/etc/otelcol:ro
+    expose:
+      - "4317"
+      - "4318"
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    profiles: [jaeger]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:16686:16686"
+    expose:
+      - "4317"
+
+  # An external MCP server: a built-in integration of cheshire-mcp (the calculator) served over
+  # Streamable HTTP. The hub already runs it in its own process; this shows how a server in
+  # another container is registered (Integrations page, or CHESHIRE_MCP_SERVERS in .env). Weather,
+  # currency rates, Berlin transport and events, jokes: docs/mcp.md, "Recommended external servers".
+  #   {"id": "calc-remote", "transport": "http", "url": "http://cheshire-mcp:8090/mcp",
+  #    "headers": {"Authorization": "Bearer <CHESHIRE_MCP_TOKEN>"}, "tool_prefix": "remote_",
+  #    "enabled": true}
+  cheshire-mcp:
+    build:
+      context: .
+      dockerfile: cmd/cheshire-mcp/Dockerfile
+      args:
+        VERSION: ${CHESHIRE_VERSION:-dev}
+    image: ${CHESHIRE_MCP_IMAGE:-cheshire-mcp:local}
+    profiles: [mcp]
+    restart: unless-stopped
+    command: ["serve", "${CHESHIRE_MCP_SERVE:-calc}", "-http", ":8090"]
+    # The integration reads the same settings as in the hub (HOME_TIMEZONE);
+    # CHESHIRE_MCP_TOKEN turns on bearer auth (empty = open inside the compose network).
+    env_file:
+      - path: .env
+        required: false
+    expose:
+      - "8090"
+
+volumes:
+  cheshire-data: {}
+  cheshire-postgres: {}
+  speaches-models: {}

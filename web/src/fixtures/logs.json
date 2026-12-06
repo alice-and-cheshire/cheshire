@@ -1,0 +1,9 @@
+[
+  { "at": "2026-11-29T14:15:12Z", "device_id": "FF0000000000000000000A01", "station": "Кабинет", "process": "cheshire-audiod", "level": "WARN", "text": "audio: tick 118 ms > budget 64 ms (vqe 14.2 ms, backlog 4)" },
+  { "at": "2026-11-29T14:10:02Z", "device_id": "FF0000000000000000000B02", "station": "Ванная", "process": "cheshired", "level": "ERROR", "text": "hub: stream closed: rpc error: code = Unavailable desc = connection reset by peer" },
+  { "at": "2026-11-29T13:59:41Z", "device_id": "FF0000000000000000000A01", "station": "Кабинет", "process": "cheshire-audiod", "level": "WARN", "text": "mic: channel 2 health 0.42 (dc offset 1830), healing" },
+  { "at": "2026-11-29T13:41:07Z", "device_id": "FF0000000000000000000A01", "station": "Кабинет", "process": "cheshire-audiod", "level": "ERROR", "text": "models: intonation: load: unexpected model version 3 (want 4)" },
+  { "at": "2026-11-29T13:38:51Z", "device_id": "R00000000TEST1", "station": "Спальня", "process": "cheshired", "level": "WARN", "text": "playback: underrun on stream spotify (2 periods)" },
+  { "at": "2026-11-29T12:02:19Z", "device_id": "FF0000000000000000000A01", "station": "Кабинет", "process": "cheshired", "level": "WARN", "text": "uplink: queue full, dropped 12 frames" },
+  { "at": "2026-11-29T09:14:55Z", "device_id": "R00000000TEST1", "station": "Спальня", "process": "cheshire-display", "level": "WARN", "text": "display: i2c write nack at 0x70, retry 1" }
+]

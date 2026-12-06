@@ -1,0 +1,2975 @@
+[
+  {
+    "key": "cmd/alice-agent.Asker",
+    "pkg": "cmd/alice-agent",
+    "name": "Asker",
+    "pos": "cmd/alice-agent/alice.go:66",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeBrain",
+        "pkg": "cmd/alice-agent",
+        "test": true,
+        "pos": "cmd/alice-agent/alice_test.go:17"
+      },
+      {
+        "type": "Agent",
+        "pkg": "internal/agent",
+        "test": false,
+        "pos": "internal/agent/agent.go:207"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/alice-agent"
+    ],
+    "test_consumers": [
+      "cmd/alice-agent"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/alice-agent.Stations",
+    "pkg": "cmd/alice-agent",
+    "name": "Stations",
+    "pos": "cmd/alice-agent/alice.go:72",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeStations",
+        "pkg": "cmd/alice-agent",
+        "test": true,
+        "pos": "cmd/alice-agent/alice_test.go:42"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/hass",
+        "test": false,
+        "pos": "internal/hass/client.go:27"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/alice-agent"
+    ],
+    "test_consumers": [
+      "cmd/alice-agent"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/alice-models.tfliteModelLibrary",
+    "pkg": "cmd/alice-models",
+    "name": "tfliteModelLibrary",
+    "pos": "cmd/alice-models/main.go:27",
+    "exported": false,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeTFLiteModelLibrary",
+        "pkg": "cmd/alice-models",
+        "test": true,
+        "pos": "cmd/alice-models/main_test.go:13"
+      },
+      {
+        "type": "Library",
+        "pkg": "internal/audio/tflite",
+        "test": false,
+        "pos": "internal/audio/tflite/stub.go:10"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/alice-models"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.alertFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "alertFace",
+    "pos": "cmd/cheshire-audiod/faces.go:59",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Player",
+        "pkg": "internal/audio/output",
+        "test": false,
+        "pos": "internal/audio/output/player.go:91"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.caScorer",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "caScorer",
+    "pos": "cmd/cheshire-audiod/counteractivation.go:36",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "spotterAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:23"
+      },
+      {
+        "type": "caSpotter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/counteractivation_test.go:16"
+      },
+      {
+        "type": "Spotter",
+        "pkg": "internal/audio/yevil",
+        "test": false,
+        "pos": "internal/audio/yevil/stub.go:21"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "cmd/cheshire-audiod.captureFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "captureFace",
+    "pos": "cmd/cheshire-audiod/faces.go:11",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "captureRing",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/capturering.go:42"
+      },
+      {
+        "type": "ringSource",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/capturering_test.go:13"
+      },
+      {
+        "type": "readOnlySource",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/capturering_test.go:144"
+      },
+      {
+        "type": "fakeCapture",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:23"
+      },
+      {
+        "type": "brokenCapture",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:516"
+      },
+      {
+        "type": "reopenFake",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/heal_test.go:90"
+      },
+      {
+        "type": "Capture",
+        "pkg": "internal/audio/alsa",
+        "test": false,
+        "pos": "internal/audio/alsa/stub.go:18"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "cmd/cheshire-audiod.commModeFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "commModeFace",
+    "pos": "cmd/cheshire-audiod/noise_reducer.go:71",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "vqeAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:11"
+      },
+      {
+        "type": "diagnosticVQE",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/diag_test.go:11"
+      },
+      {
+        "type": "fakeVQE",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:63"
+      },
+      {
+        "type": "VQE",
+        "pkg": "internal/audio/yevil",
+        "test": false,
+        "pos": "internal/audio/yevil/stub.go:15"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "cmd/cheshire-audiod.playingFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "playingFace",
+    "pos": "cmd/cheshire-audiod/faces.go:45",
+    "exported": false,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakePlaying",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:205"
+      },
+      {
+        "type": "fakeMediaPlaying",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:211"
+      },
+      {
+        "type": "fakeTTSPlaying",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/self_wake_test.go:212"
+      },
+      {
+        "type": "Player",
+        "pkg": "internal/audio/output",
+        "test": false,
+        "pos": "internal/audio/output/player.go:91"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.rnntFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "rnntFace",
+    "pos": "cmd/cheshire-audiod/faces.go:38",
+    "exported": false,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeRNNT",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/asr_test.go:14"
+      },
+      {
+        "type": "Engine",
+        "pkg": "internal/audio/rnnt",
+        "test": false,
+        "pos": "internal/audio/rnnt/engine.go:42"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.spotterFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "spotterFace",
+    "pos": "cmd/cheshire-audiod/faces.go:25",
+    "exported": false,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "spotterAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:23"
+      },
+      {
+        "type": "caSpotter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/counteractivation_test.go:16"
+      },
+      {
+        "type": "fakeSpotter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:148"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.stopFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "stopFace",
+    "pos": "cmd/cheshire-audiod/faces.go:65",
+    "exported": false,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeStopper",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:217"
+      },
+      {
+        "type": "Player",
+        "pkg": "internal/audio/output",
+        "test": false,
+        "pos": "internal/audio/output/player.go:91"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.traitsFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "traitsFace",
+    "pos": "cmd/cheshire-audiod/voiceprint.go:61",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeTraits",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/voiceprint_test.go:204"
+      },
+      {
+        "type": "Classifier",
+        "pkg": "internal/audio/biotraits",
+        "test": false,
+        "pos": "internal/audio/biotraits/biotraits.go:65"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.usFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "usFace",
+    "pos": "cmd/cheshire-audiod/ultrasound.go:34",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeMeter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/ultrasound_test.go:16"
+      },
+      {
+        "type": "Meter",
+        "pkg": "internal/audio/ultrasound",
+        "test": false,
+        "pos": "internal/audio/ultrasound/ultrasound.go:56"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.voiceprintFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "voiceprintFace",
+    "pos": "cmd/cheshire-audiod/voiceprint.go:51",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "ecapaVoiceprint",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/voiceprint_model.go:17"
+      },
+      {
+        "type": "fakeVoiceprint",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/voiceprint_test.go:20"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.volFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "volFace",
+    "pos": "cmd/cheshire-audiod/faces.go:73",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeVolume",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/voice_test.go:12"
+      },
+      {
+        "type": "Player",
+        "pkg": "internal/audio/output",
+        "test": false,
+        "pos": "internal/audio/output/player.go:91"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-audiod.vqeDiagnostics",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "vqeDiagnostics",
+    "pos": "cmd/cheshire-audiod/diag.go:98",
+    "exported": false,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "vqeAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:11"
+      },
+      {
+        "type": "diagnosticVQE",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/diag_test.go:11"
+      },
+      {
+        "type": "VQE",
+        "pkg": "internal/audio/yevil",
+        "test": false,
+        "pos": "internal/audio/yevil/stub.go:15"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "cmd/cheshire-audiod.vqeFace",
+    "pkg": "cmd/cheshire-audiod",
+    "name": "vqeFace",
+    "pos": "cmd/cheshire-audiod/faces.go:17",
+    "exported": false,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "vqeAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:11"
+      },
+      {
+        "type": "diagnosticVQE",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/diag_test.go:11"
+      },
+      {
+        "type": "fakeVQE",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:63"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "test_consumers": [
+      "cmd/cheshire-audiod"
+    ],
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshire-hub.currentSettings",
+    "pkg": "cmd/cheshire-hub",
+    "name": "currentSettings",
+    "pos": "cmd/cheshire-hub/tools.go:139",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "stateSource",
+        "pkg": "cmd/cheshire-hub",
+        "test": false,
+        "pos": "cmd/cheshire-hub/state.go:51"
+      },
+      {
+        "type": "fakeCurrent",
+        "pkg": "cmd/cheshire-hub",
+        "test": true,
+        "pos": "cmd/cheshire-hub/tools_test.go:242"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub"
+    ],
+    "test_consumers": null,
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshired.audioLink",
+    "pkg": "cmd/cheshired",
+    "name": "audioLink",
+    "pos": "cmd/cheshired/daemon.go:29",
+    "exported": false,
+    "methods": 10,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeAudio",
+        "pkg": "cmd/cheshired",
+        "test": true,
+        "pos": "cmd/cheshired/fakes_test.go:85"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/station/audioclient",
+        "test": false,
+        "pos": "internal/station/audioclient/client.go:58"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes",
+      "fat"
+    ]
+  },
+  {
+    "key": "cmd/cheshired.audiodSupervisor",
+    "pkg": "cmd/cheshired",
+    "name": "audiodSupervisor",
+    "pos": "cmd/cheshired/audiod.go:21",
+    "exported": false,
+    "methods": 4,
+    "embeds": 1,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Supervisor",
+        "pkg": "internal/station/supervisor",
+        "test": false,
+        "pos": "internal/station/supervisor/supervisor.go:99"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl"
+    ]
+  },
+  {
+    "key": "cmd/cheshired.restartCounter",
+    "pkg": "cmd/cheshired",
+    "name": "restartCounter",
+    "pos": "cmd/cheshired/audiod.go:27",
+    "exported": false,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeSup",
+        "pkg": "cmd/cheshired",
+        "test": true,
+        "pos": "cmd/cheshired/main_test.go:73"
+      },
+      {
+        "type": "Supervisor",
+        "pkg": "internal/station/supervisor",
+        "test": false,
+        "pos": "internal/station/supervisor/supervisor.go:99"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "cmd/cheshired.sessionSender",
+    "pkg": "cmd/cheshired",
+    "name": "sessionSender",
+    "pos": "cmd/cheshired/daemon.go:120",
+    "exported": false,
+    "methods": 4,
+    "embeds": 1,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeHub",
+        "pkg": "cmd/cheshired",
+        "test": true,
+        "pos": "cmd/cheshired/fakes_test.go:11"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/station/session",
+        "test": false,
+        "pos": "internal/station/session/session.go:127"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/agent/llm.Generations",
+    "pkg": "internal/agent/llm",
+    "name": "Generations",
+    "pos": "internal/agent/llm/trace.go:46",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "generations",
+        "pkg": "internal/agent",
+        "test": false,
+        "pos": "internal/agent/genai.go:27"
+      }
+    ],
+    "prod_consumers": [
+      "internal/agent/llm"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl"
+    ]
+  },
+  {
+    "key": "internal/audio/biotraits.graph",
+    "pkg": "internal/audio/biotraits",
+    "name": "graph",
+    "pos": "internal/audio/biotraits/biotraits.go:57",
+    "exported": false,
+    "methods": 4,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeClf",
+        "pkg": "internal/audio/biotraits",
+        "test": true,
+        "pos": "internal/audio/biotraits/biotraits_test.go:11"
+      },
+      {
+        "type": "Model",
+        "pkg": "internal/audio/tflite",
+        "test": false,
+        "pos": "internal/audio/tflite/stub.go:13"
+      }
+    ],
+    "prod_consumers": [
+      "internal/audio/biotraits"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/audio/ecapa.graph",
+    "pkg": "internal/audio/ecapa",
+    "name": "graph",
+    "pos": "internal/audio/ecapa/ecapa.go:27",
+    "exported": false,
+    "methods": 5,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeGraph",
+        "pkg": "internal/audio/ecapa",
+        "test": true,
+        "pos": "internal/audio/ecapa/ecapa_test.go:64"
+      },
+      {
+        "type": "Model",
+        "pkg": "internal/audio/tflite",
+        "test": false,
+        "pos": "internal/audio/tflite/stub.go:13"
+      }
+    ],
+    "prod_consumers": [
+      "internal/audio/ecapa"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/audio/output.Decoder",
+    "pkg": "internal/audio/output",
+    "name": "Decoder",
+    "pos": "internal/audio/output/decode.go:11",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "decoderAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:95"
+      },
+      {
+        "type": "Decoder",
+        "pkg": "internal/audio/opus",
+        "test": false,
+        "pos": "internal/audio/opus/stub.go:15"
+      },
+      {
+        "type": "fakeDecoder",
+        "pkg": "internal/audio/output",
+        "test": true,
+        "pos": "internal/audio/output/output_test.go:164"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod",
+      "internal/audio/output"
+    ],
+    "test_consumers": [
+      "internal/audio/output"
+    ],
+    "placement": "consumer-side",
+    "flags": null
+  },
+  {
+    "key": "internal/audio/output.Opener",
+    "pkg": "internal/audio/output",
+    "name": "Opener",
+    "pos": "internal/audio/output/player.go:53",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "alsaOpenerAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:101"
+      },
+      {
+        "type": "stubOpener",
+        "pkg": "internal/audio/output",
+        "test": true,
+        "pos": "internal/audio/output/output_test.go:35"
+      }
+    ],
+    "prod_consumers": [
+      "internal/audio/output"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/audio/output.Writer",
+    "pkg": "internal/audio/output",
+    "name": "Writer",
+    "pos": "internal/audio/output/player.go:47",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Playback",
+        "pkg": "internal/audio/alsa",
+        "test": false,
+        "pos": "internal/audio/alsa/stub.go:25"
+      },
+      {
+        "type": "stubWriter",
+        "pkg": "internal/audio/output",
+        "test": true,
+        "pos": "internal/audio/output/output_test.go:17"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod",
+      "internal/audio/output"
+    ],
+    "test_consumers": [
+      "internal/audio/output"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/audio/output.underrunCounter",
+    "pkg": "internal/audio/output",
+    "name": "underrunCounter",
+    "pos": "internal/audio/output/player.go:59",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Playback",
+        "pkg": "internal/audio/alsa",
+        "test": false,
+        "pos": "internal/audio/alsa/stub.go:25"
+      },
+      {
+        "type": "stubWriter",
+        "pkg": "internal/audio/output",
+        "test": true,
+        "pos": "internal/audio/output/output_test.go:17"
+      }
+    ],
+    "prod_consumers": [
+      "internal/audio/output"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/audio/turn.Encoder",
+    "pkg": "internal/audio/turn",
+    "name": "Encoder",
+    "pos": "internal/audio/turn/frames.go:27",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "encoderAdapter",
+        "pkg": "cmd/cheshire-audiod",
+        "test": false,
+        "pos": "cmd/cheshire-audiod/adapters.go:75"
+      },
+      {
+        "type": "fakeEncoder",
+        "pkg": "cmd/cheshire-audiod",
+        "test": true,
+        "pos": "cmd/cheshire-audiod/engine_test.go:197"
+      },
+      {
+        "type": "fakeEncoder",
+        "pkg": "internal/audio/turn",
+        "test": true,
+        "pos": "internal/audio/turn/turn_test.go:12"
+      },
+      {
+        "type": "pcmEncoder",
+        "pkg": "internal/audio/turn",
+        "test": true,
+        "pos": "internal/audio/turn/turn_test.go:365"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-audiod",
+      "internal/audio/turn"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/auth.Backend",
+    "pkg": "internal/auth",
+    "name": "Backend",
+    "pos": "internal/auth/account.go:88",
+    "exported": true,
+    "methods": 23,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Conn",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:53"
+      },
+      {
+        "type": "Store",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:62"
+      },
+      {
+        "type": "Tx",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:68"
+      }
+    ],
+    "prod_consumers": [
+      "internal/auth",
+      "internal/store"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "fat"
+    ]
+  },
+  {
+    "key": "internal/hub.MemoryBackend",
+    "pkg": "internal/hub",
+    "name": "MemoryBackend",
+    "pos": "internal/hub/persist.go:39",
+    "exported": true,
+    "methods": 4,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fileMemory",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/memory.go:110"
+      },
+      {
+        "type": "memState",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/persist_test.go:12"
+      },
+      {
+        "type": "Adapter",
+        "pkg": "internal/store/hubstate",
+        "test": false,
+        "pos": "internal/store/hubstate/hubstate.go:24"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/store/hubstate"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/hub.OwnerBackend",
+    "pkg": "internal/hub",
+    "name": "OwnerBackend",
+    "pos": "internal/hub/persist.go:48",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fileOwners",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/owners.go:70"
+      },
+      {
+        "type": "memState",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/persist_test.go:12"
+      },
+      {
+        "type": "Adapter",
+        "pkg": "internal/store/hubstate",
+        "test": false,
+        "pos": "internal/store/hubstate/hubstate.go:24"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/store/hubstate"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/hub.StateSource",
+    "pkg": "internal/hub",
+    "name": "StateSource",
+    "pos": "internal/hub/persist.go:68",
+    "exported": true,
+    "methods": 2,
+    "embeds": 1,
+    "generic": false,
+    "impls": [
+      {
+        "type": "stateSource",
+        "pkg": "cmd/cheshire-hub",
+        "test": false,
+        "pos": "cmd/cheshire-hub/state.go:51"
+      },
+      {
+        "type": "stateSource",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/registry_test.go:116"
+      },
+      {
+        "type": "stateSource",
+        "pkg": "internal/store/admin",
+        "test": false,
+        "pos": "internal/store/admin/settings.go:322"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": [
+      "cmd/cheshire-hub"
+    ],
+    "placement": "consumer-side",
+    "flags": null
+  },
+  {
+    "key": "internal/hub.StationBackend",
+    "pkg": "internal/hub",
+    "name": "StationBackend",
+    "pos": "internal/hub/registry.go:43",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "memStations",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/registry_test.go:13"
+      },
+      {
+        "type": "Adapter",
+        "pkg": "internal/store/hubstate",
+        "test": false,
+        "pos": "internal/store/hubstate/hubstate.go:24"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/store/hubstate"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/hub.TurnAgent",
+    "pkg": "internal/hub",
+    "name": "TurnAgent",
+    "pos": "internal/hub/hub.go:26",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Agent",
+        "pkg": "internal/agent",
+        "test": false,
+        "pos": "internal/agent/agent.go:207"
+      },
+      {
+        "type": "captureAgent",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/hadevices_test.go:25"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/hub.TurnTools",
+    "pkg": "internal/hub",
+    "name": "TurnTools",
+    "pos": "internal/hub/turntools.go:16",
+    "exported": true,
+    "methods": 10,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "turnTools",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/turntools.go:44"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "producer-side",
+    "flags": [
+      "single-impl",
+      "fat"
+    ]
+  },
+  {
+    "key": "internal/hub.VoiceBackend",
+    "pkg": "internal/hub",
+    "name": "VoiceBackend",
+    "pos": "internal/hub/persist.go:24",
+    "exported": true,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "memState",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/persist_test.go:12"
+      },
+      {
+        "type": "fileVoices",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/voices.go:116"
+      },
+      {
+        "type": "Adapter",
+        "pkg": "internal/store/hubstate",
+        "test": false,
+        "pos": "internal/store/hubstate/hubstate.go:24"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/store/hubstate"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/hub.downlinkStream",
+    "pkg": "internal/hub",
+    "name": "downlinkStream",
+    "pos": "internal/hub/session.go:36",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "StationServiceConnectServerStream",
+        "pkg": "gen/go/cheshire/station/v1/stationv1connect",
+        "test": false,
+        "pos": "gen/go/cheshire/station/v1/stationv1connect/station.connect.go:112"
+      },
+      {
+        "type": "uiRecordingDownlink",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/fakes_test.go:10"
+      },
+      {
+        "type": "sessionPort",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/musicstations.go:45"
+      },
+      {
+        "type": "updateSink",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/update_test.go:80"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/hub.haDeviceLookup",
+    "pkg": "internal/hub",
+    "name": "haDeviceLookup",
+    "pos": "internal/hub/hadevices.go:23",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Client",
+        "pkg": "internal/hass",
+        "test": false,
+        "pos": "internal/hass/client.go:27"
+      },
+      {
+        "type": "fakeLookup",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/hadevices_test.go:12"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/hub.haFace",
+    "pkg": "internal/hub",
+    "name": "haFace",
+    "pos": "internal/hub/haface.go:15",
+    "exported": false,
+    "methods": 10,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "recordingHA",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/connect_test.go:150"
+      },
+      {
+        "type": "haNop",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/haface.go:28"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/hub/hamqtt",
+        "test": false,
+        "pos": "internal/hub/hamqtt/client.go:57"
+      },
+      {
+        "type": "fakeHA",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/session_test.go:290"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": [
+      "fat"
+    ]
+  },
+  {
+    "key": "internal/hub.turnSink",
+    "pkg": "internal/hub",
+    "name": "turnSink",
+    "pos": "internal/hub/hub.go:106",
+    "exported": false,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "nopSink",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/hub.go:110"
+      },
+      {
+        "type": "recordingSink",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/turn_journal_test.go:27"
+      },
+      {
+        "type": "Emitter",
+        "pkg": "internal/turnlog",
+        "test": false,
+        "pos": "internal/turnlog/emit.go:19"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/hub/hamqtt.Hub",
+    "pkg": "internal/hub/hamqtt",
+    "name": "Hub",
+    "pos": "internal/hub/hamqtt/client.go:23",
+    "exported": true,
+    "methods": 8,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "haHub",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/haface.go:62"
+      },
+      {
+        "type": "fakeHub",
+        "pkg": "internal/hub/hamqtt",
+        "test": true,
+        "pos": "internal/hub/hamqtt/hamqtt_test.go:21"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub/hamqtt"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes",
+      "fat"
+    ]
+  },
+  {
+    "key": "internal/hub/hamqtt.broker",
+    "pkg": "internal/hub/hamqtt",
+    "name": "broker",
+    "pos": "internal/hub/hamqtt/client.go:82",
+    "exported": false,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "pahoBroker",
+        "pkg": "internal/hub/hamqtt",
+        "test": false,
+        "pos": "internal/hub/hamqtt/client.go:207"
+      },
+      {
+        "type": "fakeBroker",
+        "pkg": "internal/hub/hamqtt",
+        "test": true,
+        "pos": "internal/hub/hamqtt/hamqtt_test.go:85"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub/hamqtt"
+    ],
+    "test_consumers": null,
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/hub/hubtools.Hub",
+    "pkg": "internal/hub/hubtools",
+    "name": "Hub",
+    "pos": "internal/hub/hubtools/hubtools.go:24",
+    "exported": true,
+    "methods": 9,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "hubToolsPort",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/intercom.go:19"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/hub/hubtools"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl",
+      "fat"
+    ]
+  },
+  {
+    "key": "internal/hub/music.Station",
+    "pkg": "internal/hub/music",
+    "name": "Station",
+    "pos": "internal/hub/music/stations.go:21",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "recordingStation",
+        "pkg": "internal/hub/music",
+        "test": true,
+        "pos": "internal/hub/music/fakes_test.go:48"
+      },
+      {
+        "type": "gatedDownlink",
+        "pkg": "internal/hub/music",
+        "test": true,
+        "pos": "internal/hub/music/pump_test.go:16"
+      },
+      {
+        "type": "sessionPort",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/musicstations.go:45"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/hub/music"
+    ],
+    "test_consumers": [
+      "internal/hub/music"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/hub/music.Stations",
+    "pkg": "internal/hub/music",
+    "name": "Stations",
+    "pos": "internal/hub/music/stations.go:34",
+    "exported": true,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeStations",
+        "pkg": "internal/hub/music",
+        "test": true,
+        "pos": "internal/hub/music/fakes_test.go:20"
+      },
+      {
+        "type": "roomStations",
+        "pkg": "internal/hub/music",
+        "test": true,
+        "pos": "internal/hub/music/tools_test.go:72"
+      },
+      {
+        "type": "musicStations",
+        "pkg": "internal/hub",
+        "test": false,
+        "pos": "internal/hub/musicstations.go:23"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/hub/music"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/hub/music.TokenStore",
+    "pkg": "internal/hub/music",
+    "name": "TokenStore",
+    "pos": "internal/hub/music/auth.go:77",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "FileTokens",
+        "pkg": "internal/hub/music",
+        "test": false,
+        "pos": "internal/hub/music/auth.go:84"
+      },
+      {
+        "type": "Adapter",
+        "pkg": "internal/store/hubstate",
+        "test": false,
+        "pos": "internal/store/hubstate/hubstate.go:24"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub",
+      "internal/hub/music",
+      "internal/store/hubstate"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/hub/music.WebAPI",
+    "pkg": "internal/hub/music",
+    "name": "WebAPI",
+    "pos": "internal/hub/music/supervisor.go:22",
+    "exported": true,
+    "methods": 6,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeAPI",
+        "pkg": "internal/hub/music",
+        "test": true,
+        "pos": "internal/hub/music/fakes_test.go:96"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/spotify",
+        "test": false,
+        "pos": "internal/spotify/spotify.go:26"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub/music"
+    ],
+    "test_consumers": [
+      "internal/hub/music"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes",
+      "fat"
+    ]
+  },
+  {
+    "key": "internal/mcpreg.Store",
+    "pkg": "internal/mcpreg",
+    "name": "Store",
+    "pos": "internal/mcpreg/mcpreg.go:139",
+    "exported": true,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "MemStore",
+        "pkg": "internal/mcpreg",
+        "test": false,
+        "pos": "internal/mcpreg/memstore.go:11"
+      },
+      {
+        "type": "Conn",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:53"
+      },
+      {
+        "type": "Store",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:62"
+      },
+      {
+        "type": "Tx",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:68"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/mcpclient",
+      "internal/store"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/mcpreg.ToolSwitches",
+    "pkg": "internal/mcpreg",
+    "name": "ToolSwitches",
+    "pos": "internal/mcpreg/mcpreg.go:130",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "MemToolSwitches",
+        "pkg": "internal/mcpreg",
+        "test": false,
+        "pos": "internal/mcpreg/memstore.go:55"
+      },
+      {
+        "type": "Conn",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:53"
+      },
+      {
+        "type": "Store",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:62"
+      },
+      {
+        "type": "Tx",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/store.go:68"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/mcpclient"
+    ],
+    "test_consumers": [
+      "internal/store"
+    ],
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/providers.Checker",
+    "pkg": "internal/providers",
+    "name": "Checker",
+    "pos": "internal/providers/providers.go:176",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Chat",
+        "pkg": "internal/agent/llm",
+        "test": false,
+        "pos": "internal/agent/llm/chat.go:36"
+      },
+      {
+        "type": "Claude",
+        "pkg": "internal/agent/llm",
+        "test": false,
+        "pos": "internal/agent/llm/claude.go:53"
+      },
+      {
+        "type": "NotConfiguredLLM",
+        "pkg": "internal/providers",
+        "test": false,
+        "pos": "internal/providers/llm.go:185"
+      }
+    ],
+    "prod_consumers": [
+      "internal/providers"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/providers.SettingsReader",
+    "pkg": "internal/providers",
+    "name": "SettingsReader",
+    "pos": "internal/providers/api.go:32",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "stateSource",
+        "pkg": "cmd/cheshire-hub",
+        "test": false,
+        "pos": "cmd/cheshire-hub/state.go:51"
+      },
+      {
+        "type": "fakeCurrent",
+        "pkg": "cmd/cheshire-hub",
+        "test": true,
+        "pos": "cmd/cheshire-hub/tools_test.go:242"
+      },
+      {
+        "type": "liveReader",
+        "pkg": "internal/providers",
+        "test": true,
+        "pos": "internal/providers/api_test.go:352"
+      },
+      {
+        "type": "storedReader",
+        "pkg": "internal/providers",
+        "test": true,
+        "pos": "internal/providers/api_test.go:385"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/providers"
+    ],
+    "test_consumers": [
+      "cmd/cheshire-hub"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/providers.SettingsWriter",
+    "pkg": "internal/providers",
+    "name": "SettingsWriter",
+    "pos": "internal/providers/api.go:25",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "stateSource",
+        "pkg": "cmd/cheshire-hub",
+        "test": false,
+        "pos": "cmd/cheshire-hub/state.go:51"
+      },
+      {
+        "type": "fakeWriter",
+        "pkg": "internal/providers",
+        "test": true,
+        "pos": "internal/providers/api_test.go:107"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/providers"
+    ],
+    "test_consumers": [
+      "cmd/cheshire-hub"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/providers.StoredReader",
+    "pkg": "internal/providers",
+    "name": "StoredReader",
+    "pos": "internal/providers/api.go:38",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "stateSource",
+        "pkg": "cmd/cheshire-hub",
+        "test": false,
+        "pos": "cmd/cheshire-hub/state.go:51"
+      },
+      {
+        "type": "storedReader",
+        "pkg": "internal/providers",
+        "test": true,
+        "pos": "internal/providers/api_test.go:385"
+      }
+    ],
+    "prod_consumers": [
+      "internal/providers"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/settings.Source",
+    "pkg": "internal/settings",
+    "name": "Source",
+    "pos": "internal/settings/settings.go:26",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "stateSource",
+        "pkg": "cmd/cheshire-hub",
+        "test": false,
+        "pos": "cmd/cheshire-hub/state.go:51"
+      },
+      {
+        "type": "fakeCurrent",
+        "pkg": "cmd/cheshire-hub",
+        "test": true,
+        "pos": "cmd/cheshire-hub/tools_test.go:242"
+      },
+      {
+        "type": "stateSource",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/registry_test.go:116"
+      },
+      {
+        "type": "overlay",
+        "pkg": "internal/providers",
+        "test": false,
+        "pos": "internal/providers/api.go:246"
+      },
+      {
+        "type": "fakeWriter",
+        "pkg": "internal/providers",
+        "test": true,
+        "pos": "internal/providers/api_test.go:107"
+      },
+      {
+        "type": "SourceFunc",
+        "pkg": "internal/settings",
+        "test": false,
+        "pos": "internal/settings/settings.go:31"
+      },
+      {
+        "type": "Map",
+        "pkg": "internal/settings",
+        "test": false,
+        "pos": "internal/settings/settings.go:39"
+      },
+      {
+        "type": "stateSource",
+        "pkg": "internal/store/admin",
+        "test": false,
+        "pos": "internal/store/admin/settings.go:322"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/agent",
+      "internal/hub",
+      "internal/mcpserver",
+      "internal/providers",
+      "internal/settings",
+      "internal/store",
+      "internal/store/admin",
+      "internal/store/legacy"
+    ],
+    "test_consumers": [
+      "cmd/cheshire-hub",
+      "internal/hub",
+      "internal/providers"
+    ],
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/speech.Named",
+    "pkg": "internal/speech",
+    "name": "Named",
+    "pos": "internal/speech/provider.go:38",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Chat",
+        "pkg": "internal/agent/llm",
+        "test": false,
+        "pos": "internal/agent/llm/chat.go:36"
+      },
+      {
+        "type": "Claude",
+        "pkg": "internal/agent/llm",
+        "test": false,
+        "pos": "internal/agent/llm/claude.go:53"
+      },
+      {
+        "type": "NotConfiguredLLM",
+        "pkg": "internal/providers",
+        "test": false,
+        "pos": "internal/providers/llm.go:185"
+      },
+      {
+        "type": "NotConfiguredSTT",
+        "pkg": "internal/providers",
+        "test": false,
+        "pos": "internal/providers/speech.go:179"
+      },
+      {
+        "type": "NotConfiguredTTS",
+        "pkg": "internal/providers",
+        "test": false,
+        "pos": "internal/providers/speech.go:188"
+      },
+      {
+        "type": "OpenAITTS",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/openai_tts.go:29"
+      },
+      {
+        "type": "wsSynthesizer",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/provider.go:66"
+      },
+      {
+        "type": "Speaches",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/speaches.go:24"
+      }
+    ],
+    "prod_consumers": [
+      "internal/speech"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/speech.SynthSession",
+    "pkg": "internal/speech",
+    "name": "SynthSession",
+    "pos": "internal/speech/provider.go:31",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "openAISession",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/openai_tts.go:64"
+      },
+      {
+        "type": "TTSSession",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/tts.go:107"
+      }
+    ],
+    "prod_consumers": [
+      "internal/providers",
+      "internal/speech"
+    ],
+    "test_consumers": null,
+    "placement": "producer-side",
+    "flags": null
+  },
+  {
+    "key": "internal/speech.Synthesizer",
+    "pkg": "internal/speech",
+    "name": "Synthesizer",
+    "pos": "internal/speech/provider.go:25",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "NotConfiguredTTS",
+        "pkg": "internal/providers",
+        "test": false,
+        "pos": "internal/providers/speech.go:188"
+      },
+      {
+        "type": "OpenAITTS",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/openai_tts.go:29"
+      },
+      {
+        "type": "wsSynthesizer",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/provider.go:66"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/hub",
+      "internal/providers",
+      "internal/speech"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/speech.Transcriber",
+    "pkg": "internal/speech",
+    "name": "Transcriber",
+    "pos": "internal/speech/provider.go:20",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "NotConfiguredSTT",
+        "pkg": "internal/providers",
+        "test": false,
+        "pos": "internal/providers/speech.go:179"
+      },
+      {
+        "type": "Speaches",
+        "pkg": "internal/speech",
+        "test": false,
+        "pos": "internal/speech/speaches.go:24"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshire-hub",
+      "internal/hub",
+      "internal/providers",
+      "internal/speech"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/station/alarm.Output",
+    "pkg": "internal/station/alarm",
+    "name": "Output",
+    "pos": "internal/station/alarm/controller.go:16",
+    "exported": true,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeAudio",
+        "pkg": "cmd/cheshired",
+        "test": true,
+        "pos": "cmd/cheshired/fakes_test.go:85"
+      },
+      {
+        "type": "fakeOut",
+        "pkg": "internal/station/alarm",
+        "test": true,
+        "pos": "internal/station/alarm/controller_test.go:18"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/station/audioclient",
+        "test": false,
+        "pos": "internal/station/audioclient/client.go:58"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/alarm"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/audioclient.Handler",
+    "pkg": "internal/station/audioclient",
+    "name": "Handler",
+    "pos": "internal/station/audioclient/client.go:40",
+    "exported": true,
+    "methods": 12,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "audioEvents",
+        "pkg": "cmd/cheshired",
+        "test": false,
+        "pos": "cmd/cheshired/audioevents.go:21"
+      },
+      {
+        "type": "recorder",
+        "pkg": "internal/station/audioclient",
+        "test": true,
+        "pos": "internal/station/audioclient/client_test.go:21"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/audioclient"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes",
+      "fat"
+    ]
+  },
+  {
+    "key": "internal/station/bct3236.Bus",
+    "pkg": "internal/station/bct3236",
+    "name": "Bus",
+    "pos": "internal/station/bct3236/bct3236.go:57",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "i2cBus",
+        "pkg": "internal/station/bct3236",
+        "test": false,
+        "pos": "internal/station/bct3236/bct3236.go:83"
+      },
+      {
+        "type": "fakeBus",
+        "pkg": "internal/station/bct3236",
+        "test": true,
+        "pos": "internal/station/bct3236/bct3236_test.go:12"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/bct3236"
+    ],
+    "test_consumers": null,
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/clock.Screen",
+    "pkg": "internal/station/clock",
+    "name": "Screen",
+    "pos": "internal/station/clock/controller.go:36",
+    "exported": true,
+    "methods": 5,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Display",
+        "pkg": "internal/station/clock",
+        "test": false,
+        "pos": "internal/station/clock/clock.go:54"
+      },
+      {
+        "type": "fakeScreen",
+        "pkg": "internal/station/clock",
+        "test": true,
+        "pos": "internal/station/clock/controller_test.go:137"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired",
+      "internal/station/clock"
+    ],
+    "test_consumers": null,
+    "placement": "producer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/leds.Framebuffer",
+    "pkg": "internal/station/leds",
+    "name": "Framebuffer",
+    "pos": "internal/station/leds/leds.go:90",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fileFramebuffer",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/leds.go:94"
+      },
+      {
+        "type": "fakeFB",
+        "pkg": "internal/station/leds",
+        "test": true,
+        "pos": "internal/station/leds/leds_test.go:14"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/leds"
+    ],
+    "test_consumers": null,
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/leds.Scene",
+    "pkg": "internal/station/leds",
+    "name": "Scene",
+    "pos": "internal/station/leds/scene.go:12",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "equalizerScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/equalizer.go:44"
+      },
+      {
+        "type": "flagScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/flags.go:15"
+      },
+      {
+        "type": "moodScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/mood.go:10"
+      },
+      {
+        "type": "policeScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:120"
+      },
+      {
+        "type": "fireScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:152"
+      },
+      {
+        "type": "auroraScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:168"
+      },
+      {
+        "type": "toggleScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:189"
+      },
+      {
+        "type": "pulseScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:209"
+      },
+      {
+        "type": "rainScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:245"
+      },
+      {
+        "type": "sparkleScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:272"
+      },
+      {
+        "type": "cometScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:45"
+      },
+      {
+        "type": "rainbowScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:73"
+      },
+      {
+        "type": "chaseScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/presets.go:91"
+      },
+      {
+        "type": "staticScene",
+        "pkg": "internal/station/leds",
+        "test": true,
+        "pos": "internal/station/leds/renderer_test.go:13"
+      },
+      {
+        "type": "onceScene",
+        "pkg": "internal/station/leds",
+        "test": true,
+        "pos": "internal/station/leds/renderer_test.go:19"
+      },
+      {
+        "type": "speakingScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/scene.go:124"
+      },
+      {
+        "type": "blinkScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/scene.go:137"
+      },
+      {
+        "type": "flashScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/scene.go:158"
+      },
+      {
+        "type": "offScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/scene.go:178"
+      },
+      {
+        "type": "idleScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/scene.go:39"
+      },
+      {
+        "type": "waveScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/scene.go:55"
+      },
+      {
+        "type": "steadyScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/scene.go:71"
+      },
+      {
+        "type": "ringingScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/status.go:25"
+      },
+      {
+        "type": "offlineScene",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/status.go:50"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired",
+      "internal/station/leds"
+    ],
+    "test_consumers": [
+      "cmd/cheshired",
+      "internal/station/leds"
+    ],
+    "placement": "producer-side",
+    "flags": null
+  },
+  {
+    "key": "internal/station/leds.Shower",
+    "pkg": "internal/station/leds",
+    "name": "Shower",
+    "pos": "internal/station/leds/renderer.go:22",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "nullRing",
+        "pkg": "cmd/cheshired",
+        "test": true,
+        "pos": "cmd/cheshired/daemon_test.go:206"
+      },
+      {
+        "type": "Ring",
+        "pkg": "internal/station/bct3236",
+        "test": false,
+        "pos": "internal/station/bct3236/bct3236.go:173"
+      },
+      {
+        "type": "Ring",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/leds.go:130"
+      },
+      {
+        "type": "Logo",
+        "pkg": "internal/station/leds",
+        "test": false,
+        "pos": "internal/station/leds/leds.go:152"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired",
+      "internal/station/leds"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/station/logforward.Sender",
+    "pkg": "internal/station/logforward",
+    "name": "Sender",
+    "pos": "internal/station/logforward/logforward.go:29",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeHub",
+        "pkg": "cmd/cheshired",
+        "test": true,
+        "pos": "cmd/cheshired/fakes_test.go:11"
+      },
+      {
+        "type": "fakeHub",
+        "pkg": "internal/station/logforward",
+        "test": true,
+        "pos": "internal/station/logforward/logforward_test.go:16"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/station/session",
+        "test": false,
+        "pos": "internal/station/session/session.go:127"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired",
+      "internal/station/logforward"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/session.Handler",
+    "pkg": "internal/station/session",
+    "name": "Handler",
+    "pos": "internal/station/session/session.go:110",
+    "exported": true,
+    "methods": 4,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "daemon",
+        "pkg": "cmd/cheshired",
+        "test": false,
+        "pos": "cmd/cheshired/daemon.go:42"
+      },
+      {
+        "type": "recordingStation",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/harness_test.go:77"
+      },
+      {
+        "type": "stationFake",
+        "pkg": "internal/station/session",
+        "test": true,
+        "pos": "internal/station/session/session_test.go:109"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/session"
+    ],
+    "test_consumers": [
+      "internal/hub"
+    ],
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/supervisor.Clock",
+    "pkg": "internal/station/supervisor",
+    "name": "Clock",
+    "pos": "internal/station/supervisor/supervisor.go:36",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "realClock",
+        "pkg": "internal/station/supervisor",
+        "test": false,
+        "pos": "internal/station/supervisor/supervisor.go:41"
+      },
+      {
+        "type": "fakeClock",
+        "pkg": "internal/station/supervisor",
+        "test": true,
+        "pos": "internal/station/supervisor/supervisor_test.go:17"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/supervisor"
+    ],
+    "test_consumers": null,
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/supervisor.Process",
+    "pkg": "internal/station/supervisor",
+    "name": "Process",
+    "pos": "internal/station/supervisor/supervisor.go:25",
+    "exported": true,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "execProcess",
+        "pkg": "internal/station/supervisor",
+        "test": false,
+        "pos": "internal/station/supervisor/exec.go:43"
+      },
+      {
+        "type": "fakeProc",
+        "pkg": "internal/station/supervisor",
+        "test": true,
+        "pos": "internal/station/supervisor/supervisor_test.go:48"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/supervisor"
+    ],
+    "test_consumers": [
+      "internal/station/supervisor"
+    ],
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/timers.Clock",
+    "pkg": "internal/station/timers",
+    "name": "Clock",
+    "pos": "internal/station/timers/scheduler.go:19",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "RealClock",
+        "pkg": "internal/station/timers",
+        "test": false,
+        "pos": "internal/station/timers/scheduler.go:28"
+      },
+      {
+        "type": "fakeClock",
+        "pkg": "internal/station/timers",
+        "test": true,
+        "pos": "internal/station/timers/timers_test.go:17"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/timers"
+    ],
+    "test_consumers": null,
+    "placement": "package-internal",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/station/timers.Stopper",
+    "pkg": "internal/station/timers",
+    "name": "Stopper",
+    "pos": "internal/station/timers/scheduler.go:25",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeTimer",
+        "pkg": "internal/station/timers",
+        "test": true,
+        "pos": "internal/station/timers/timers_test.go:23"
+      }
+    ],
+    "prod_consumers": [
+      "internal/station/timers"
+    ],
+    "test_consumers": [
+      "internal/station/timers"
+    ],
+    "placement": "consumer-side (no module impl)",
+    "flags": [
+      "test-only-impls"
+    ]
+  },
+  {
+    "key": "internal/station/uplink.Sender",
+    "pkg": "internal/station/uplink",
+    "name": "Sender",
+    "pos": "internal/station/uplink/queue.go:33",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "fakeHub",
+        "pkg": "cmd/cheshired",
+        "test": true,
+        "pos": "cmd/cheshired/fakes_test.go:11"
+      },
+      {
+        "type": "Client",
+        "pkg": "internal/station/session",
+        "test": false,
+        "pos": "internal/station/session/session.go:127"
+      },
+      {
+        "type": "fakeHub",
+        "pkg": "internal/station/uplink",
+        "test": true,
+        "pos": "internal/station/uplink/queue_test.go:12"
+      },
+      {
+        "type": "failAfter",
+        "pkg": "internal/station/uplink",
+        "test": true,
+        "pos": "internal/station/uplink/queue_test.go:240"
+      }
+    ],
+    "prod_consumers": [
+      "cmd/cheshired",
+      "internal/station/uplink"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  },
+  {
+    "key": "internal/store.querier",
+    "pkg": "internal/store",
+    "name": "querier",
+    "pos": "internal/store/store.go:46",
+    "exported": false,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": null,
+    "prod_consumers": [
+      "internal/store"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side (no module impl)",
+    "flags": [
+      "no-impl-in-module"
+    ]
+  },
+  {
+    "key": "internal/todo.Backend",
+    "pkg": "internal/todo",
+    "name": "Backend",
+    "pos": "internal/todo/todo.go:38",
+    "exported": true,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Client",
+        "pkg": "internal/hass",
+        "test": false,
+        "pos": "internal/hass/client.go:27"
+      }
+    ],
+    "prod_consumers": [
+      "internal/todo"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl"
+    ]
+  },
+  {
+    "key": "internal/turnlog.Recorder",
+    "pkg": "internal/turnlog",
+    "name": "Recorder",
+    "pos": "internal/turnlog/store.go:20",
+    "exported": true,
+    "methods": 1,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "TurnJournal",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/turns.go:165"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "other",
+    "flags": [
+      "single-impl"
+    ]
+  },
+  {
+    "key": "internal/turnlog.Store",
+    "pkg": "internal/turnlog",
+    "name": "Store",
+    "pos": "internal/turnlog/store.go:9",
+    "exported": true,
+    "methods": 3,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "failingStore",
+        "pkg": "internal/hub",
+        "test": true,
+        "pos": "internal/hub/uiapi_test.go:295"
+      },
+      {
+        "type": "TurnJournal",
+        "pkg": "internal/store",
+        "test": false,
+        "pos": "internal/store/turns.go:165"
+      },
+      {
+        "type": "Memory",
+        "pkg": "internal/turnlog",
+        "test": false,
+        "pos": "internal/turnlog/store.go:32"
+      }
+    ],
+    "prod_consumers": [
+      "internal/hub"
+    ],
+    "test_consumers": null,
+    "placement": "mixed",
+    "flags": null
+  },
+  {
+    "key": "internal/weather.HomeSource",
+    "pkg": "internal/weather",
+    "name": "HomeSource",
+    "pos": "internal/weather/weather.go:29",
+    "exported": true,
+    "methods": 2,
+    "embeds": 0,
+    "generic": false,
+    "impls": [
+      {
+        "type": "Client",
+        "pkg": "internal/hass",
+        "test": false,
+        "pos": "internal/hass/client.go:27"
+      },
+      {
+        "type": "fakeHome",
+        "pkg": "internal/weather",
+        "test": true,
+        "pos": "internal/weather/home_test.go:19"
+      }
+    ],
+    "prod_consumers": [
+      "internal/weather"
+    ],
+    "test_consumers": null,
+    "placement": "consumer-side",
+    "flags": [
+      "single-impl+fakes"
+    ]
+  }
+]

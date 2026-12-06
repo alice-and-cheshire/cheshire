@@ -1,0 +1,44 @@
+# Cross toolchain for the Mini 1 (glibc 2.23 = Debian stretch, kernel 4.9.68).
+# Builds armhf binaries compatible with the old glibc on yandexmini.
+#
+#   docker build -t cheshire-armhf-stretch -f toolchain/Dockerfile.armhf-stretch toolchain
+#
+# Go 1.26 needs glibc ≥ 2.17 (works on stretch's 2.24), but stretch
+# has no official golang:1.27-stretch image. We use
+# golang:1.27-bookworm for the Go compiler, but compile with
+# arm-linux-gnueabihf-gcc from stretch (compatible with glibc ≥ 2.19).
+#
+# IMPORTANT: the Go runtime itself does not need glibc (without cgo).
+# cgo binaries are linked through arm-linux-gnueabihf-gcc, which
+# pulls glibc 2.36 on bookworm. SOLUTION: install the armhf libc6-dev
+# from bullseye (glibc 2.31, the maximum for the Mini 1: it has 2.23).
+#
+# Full compatibility with the Mini 1 (glibc 2.23):
+# - Debian jessie armhf: glibc 2.19 (repository too old)
+# - Debian stretch armhf: glibc 2.24 (not available for multiarch)
+# - Debian bullseye armhf: glibc 2.31 (also newer)
+# - CHECKED: glibc 2.23 = Ubuntu 16.04 LTS (xenial)
+#
+# PRACTICAL SOLUTION: take the cross headers from bullseye and
+# force static linking with -static (no glibc at all).
+# dlopen works with static linking (libyandex_evil.so is loaded
+# at run time, not linked at build time).
+
+FROM golang:1.27-bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gcc-arm-linux-gnueabihf \
+      libc6-dev-armhf-cross \
+      pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV CGO_ENABLED=1 \
+    GOOS=linux \
+    GOARCH=arm \
+    GOARM=7 \
+    CC=arm-linux-gnueabihf-gcc \
+    CGO_LDFLAGS_ALLOW="-ldl|-static" \
+    GOFLAGS=-trimpath \
+    CGO_LDFLAGS="-static -ldl"
+
+WORKDIR /src

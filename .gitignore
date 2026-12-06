@@ -1,0 +1,50 @@
+# compiled binaries (built into images or device bundles, not committed)
+/bin/
+/cheshired
+/cheshire-*
+/yevil-check
+/cmd/*/cheshire-*
+/cmd/*/cheshired
+/cmd/*/yevil-check
+/cmd/*/*-check
+/cmd/*/*-dump
+/cmd/*/*-probe
+/cmd/*/update-key
+
+# Proprietary Yandex libraries and models: each user copies them from their own
+# device. Never commit or publish them.
+/firmware/blobs/
+
+# build output: rootfs, device bundles, update signing key, Soloist
+/out/
+*.img
+*.img.gz
+
+# web UI dependencies (the built dist under internal/hub/ui/dist is committed)
+node_modules/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# docker compose settings of a local hub (secrets)
+/.env
+
+# Voice recordings and evaluation data are personal: turn dumps, grabs, speech-eval sets
+# (docs/speech-quality.md). They never go to git, wherever they are written.
+*.pcm
+*.wav
+*.ogg
+*.opus
+refs.txt
+
+# Keys of any kind (the update signing key lives in out/, which is ignored as a whole)
+*.key
+
+# Editors and test coverage
+.idea/
+.vscode/
+web/coverage/

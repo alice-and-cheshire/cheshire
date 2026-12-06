@@ -1,0 +1,72 @@
+# Cheshire: what is removed from the stock .50 rootfs
+# (docs/design.md §4.1, docs/plan.md phase 2).
+#
+# Format: one path per line, relative to the rootfs root (leading "/"),
+# "#" starts a comment, empty lines are ignored. A trailing "/" means
+# "directory, recursively" (the same as without it: removed with rm -rf).
+# Paths missing in the stock firmware are not an error: build-rootfs.sh prints a WARN
+# (for example, avahi is absent in .50, so the warning is expected).
+
+# --- The whole Yandex stack -------------------------------------------------
+# All their daemons (quasar_launcher2, maind in all roles, bulbik, updatesd,
+# mediad, telemetry, fluent-bitd, onboot/run/reboot), libraries (libyandex_evil,
+# libtflite, libbegemot) and models (spotter/vqe/asr, sounds, ledpatterns).
+# For phase 4, libyandex_evil.so + the models come back to /data/cheshire from
+# a backup (design.md §8: blobs/ never go into git), and dlopen loads them from there.
+/system/vendor/quasar/
+/etc/init.d/S97quasar
+# the quasar PATH tail in every shell session
+/etc/profile.d/quasar.sh
+# dbus policy of their daemons (the daemons themselves are gone)
+/usr/share/dbus-1/system.d/ru.yandex.quasar.conf
+
+# --- unbound: Yandex DNS (77.88.8.x) → resolv.conf from NAMESERVER -------
+/etc/init.d/S70unbound
+/usr/sbin/unbound
+/usr/sbin/unbound-anchor
+/usr/sbin/unbound-checkconf
+/usr/sbin/unbound-control
+/usr/sbin/unbound-control-setup
+/usr/sbin/unbound-host
+/etc/unbound/
+/usr/share/unbound/
+# rw overlay of /etc/unbound (S01rw-dirs: without /etc/unbound there is nothing to bind)
+/etc/rw-dirs.d/unbound.conf
+
+# --- adbd / yandex-debugctl: Yandex's debug channels -----------------------
+/etc/init.d/S95yandex-debugctl
+/usr/bin/adbd
+/usr/bin/yandex-debugctl
+/etc/yandex-debugctl.conf
+# tools used only by the removed S95
+/usr/sbin/yandex-elevator
+/usr/sbin/yandex-elevator-check
+
+# --- TEE: OP-TEE was needed for their OTA and keymaster ---------------------
+# (build-rootfs.sh itself cuts the /dev/tee line out of fstab)
+/etc/init.d/S49teeinit
+/usr/bin/keymaster_svc
+/bin/tee-supplicant
+/tee/
+
+# --- OTA tools --------------------------------------------------------------
+# (device_ota_update.sh goes away with /system/vendor/quasar)
+/usr/bin/yandex-apply-ota
+/usr/bin/apply_packed_ota
+/etc/yandex-ota.conf
+
+# --- Yandex mDNS ------------------------------------------------------------
+# Firmware .50 does not have them (checked by searching the image), so a WARN at build time
+# is expected; kept for future versions of the stock firmware.
+/etc/avahi/
+/usr/lib/avahi/
+
+# --- stock console wrapper ---------------------------------------------------
+# The Cheshire inittab uses a plain /sbin/getty (see overlay/etc/inittab)
+/sbin/getty_rabbit_hole
+
+# NOT removed (these are tools of local S scripts, not daemons or channels):
+#   /usr/bin/yandex-wifichipmodel, /usr/bin/yandex-waitfile  — S40wifi
+#   /usr/bin/yandex-apply-dtb-overlay                          — S93i2ctop
+#   /usr/bin/yandex-get-localization                           — S39w1_wifi_ant_config
+#   /usr/share/yandex/cucumber-w02mics-errata.txt.gz          — microphone errata (phase 4)

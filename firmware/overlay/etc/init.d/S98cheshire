@@ -1,0 +1,84 @@
+#!/bin/sh
+# Cheshire: our applications (design.md §4.1). The binaries are not in the rootfs: they
+# live in /data/cheshire/bin (slots, §4.7) and are brought by chctl provision.
+# Until they are there, the script does not fail but prints a warning: the station
+# stays reachable your own way and as a BT speaker anyway.
+#
+# Starts only cheshired: it starts and restarts cheshire-audiod itself
+# (design §4.2, internal/station/supervisor). A second audiod started from here would fight
+# it for the microphone and the socket. stop also stops audiod by the old pid file,
+# in case the station was updated from a previous version of this script.
+#
+# The token is a file (cheshired -token-file), not argv: any process on the station
+# can read /proc/*/cmdline. The hub address and the station name are in
+# $DATA/identity/cheshired.env as VAR=value lines (CHESHIRE_HUB,
+# CHESHIRE_DEVICE, CHESHIRE_ROOM, …): cheshired has no defaults of its own
+# for them and does not start without them.
+
+DATA=/data/cheshire
+RUN=/run/cheshire
+LOGS="$DATA/logs"
+DAEMONS="cheshired"
+TOKEN_FILE="$DATA/identity/token"
+ENV_FILE="$DATA/identity/cheshired.env"
+
+start() {
+  mkdir -p "$RUN" "$DATA" "$LOGS" "$DATA/bin"
+  if [ -f "$ENV_FILE" ]; then
+    set -a
+    # shellcheck disable=SC1090 # the station's file, not in the repository
+    . "$ENV_FILE"
+    set +a
+  else
+    echo "S98cheshire: no $ENV_FILE, cheshired will not know the hub address" >&2
+  fi
+  for name in $DAEMONS; do
+    bin="$DATA/bin/$name"
+    if [ -f "$RUN/$name.pid" ] && kill -0 "$(cat "$RUN/$name.pid")" 2>/dev/null; then
+      echo "$name is already running (pid $(cat "$RUN/$name.pid"))"
+      continue
+    fi
+    if [ -x "$bin" ]; then
+      args=""
+      if [ "$name" = cheshired ] && [ -f "$TOKEN_FILE" ]; then
+        args="-token-file $TOKEN_FILE"
+      fi
+      # shellcheck disable=SC2086 # args is empty or two words
+      nohup "$bin" $args >>"$LOGS/$name.log" 2>&1 &
+      echo $! >"$RUN/$name.pid"
+      echo "started $name (pid $(cat "$RUN/$name.pid"))"
+    else
+      echo "S98cheshire: no $bin, skipping (chctl provision)" >&2
+    fi
+  done
+}
+
+stop() {
+  for name in $DAEMONS cheshire-audiod; do
+    if [ -f "$RUN/$name.pid" ]; then
+      kill "$(cat "$RUN/$name.pid")" 2>/dev/null || true
+      rm -f "$RUN/$name.pid"
+      echo "stopped $name"
+    fi
+  done
+}
+
+case "$1" in
+  start)
+    start
+    ;;
+  stop)
+    stop
+    ;;
+  restart)
+    stop
+    sleep 1
+    start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac
+
+exit $?

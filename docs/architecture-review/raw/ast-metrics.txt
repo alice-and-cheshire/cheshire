@@ -1,0 +1,62 @@
+  ⚠ 5 files could not be analyzed. Use the --verbose option to get details
+
+
+Maintainability
+  Maintainability index              71  (moderate)
+    without comments (avg / max)     68.23 / 97.76
+    comment weight (avg / max)       2.00 / 44.46
+  Classes below the 65 threshold     164 of 316 measured
+
+Bug probability (Halstead)
+  Estimated delivered bugs           27.95
+    per class (avg / max)            0.09 / 0.52
+  Volume (avg)                       127.23
+  Difficulty (avg)                   3.94
+  Effort (avg)                       1881.26
+  Estimated time to write (total)    19.1 h
+
+Coupling
+  Efferent coupling (avg)            2.88
+  Instability (avg)                  0.00
+  Lack of cohesion, LCOM4 (avg / max) 1.15 / 8.00
+
+Complexity
+  Cyclomatic complexity (total)      15257
+    per class (avg / max)            5.89 / 101.00
+    per method (avg / max)           3.96 / 50.00
+
+Size
+  Files                              446
+    production                       446
+    test                             0
+  Production lines of code (LOC)     66175
+    comment lines (CLOC)             9662
+    logical lines (LLOC)             24450
+  Classes                            659
+  Methods                            2873
+  Functions                          1806
+  LOC per method (avg)               14.18
+
+Hotspots (top 5 of 446 files at risk)
+  11.00  internal/station/leds/presets.go  (MI 62)
+  8.00  internal/station/leds/scene.go  (MI 80)
+  6.00  cmd/cheshire-audiod/adapters.go  (MI 66)
+  5.00  internal/providers/speech.go  (MI 63)
+  5.00  internal/spotify/spotify.go  (MI 57)
+
+       
+Reports
+--------------------------------
+
+📁 These reports have been generated:
+
+  ✔ docs/architecture-review/raw/ast-metrics.json (file)
+
+        The JSON report allows scripts to parse the results programmatically.
+
+
+💡 We noticed that you haven't yet created a configuration file. You can create a .ast-metrics.yaml configuration file by running: ast-metrics init
+
+
+🌟 If you like AST Metrics, please consider starring the project on GitHub: https://github.com/ast-metrics/ast-metrics/. Thanks!
+

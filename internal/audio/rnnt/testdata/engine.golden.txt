@@ -1,0 +1,57 @@
+== asr
+push 0: "" <nil>
+push 33: "t345 t661 t249 t233 t209 t683 t634 t244 t992 t693 t990 t178 t991 t823 t312 t354 t294 t765 t449" <nil>
+push 66: "t345 t661 t249 t233 t209 t683 t634 t244 t992 t693 t990 t178 t991 t823 t312 t354 t294 t765 t449 t326 t259 t507 t825 t124 t753 t926 t301 t487 t161 t13 t430 t645 t42 t75 t998 t156 t455 t277 t690" <nil>
+push 99: "t345 t661 t249 t233 t209 t683 t634 t244 t992 t693 t990 t178 t991 t823 t312 t354 t294 t765 t449 t326 t259 t507 t825 t124 t753 t926 t301 t487 t161 t13 t430 t645 t42 t75 t998 t156 t455 t277 t690 t271 t788 t851 t280 t178 t549 t242 t872 t274 t516 t274 t464 t356 t296 t49 t629 t611 t171 t882 t421" <nil>
+push 132: "" <nil>
+flush: "t345 t661 t249 t233 t209 t683 t634 t244 t992 t693 t990 t178 t991 t823 t312 t354 t294 t765 t449 t326 t259 t507 t825 t124 t753 t926 t301 t487 t161 t13 t430 t645 t42 t75 t998 t156 t455 t277 t690 t271 t788 t851 t280 t178 t549 t242 t872 t274 t516 t274 t464 t356 t296 t49 t629 t611 t171 t882 t421 t347 t663 t243 t367 t155 t510 t210 t537 t193 t39 t439 t693 t449 t417 t920 t162" <nil>
+eou: 0 results
+graphs: hash b921a742275b65f0, calls encoder=24 decoder=387 joint=462, encoder frames 38
+== asr+eou
+push 0: "" <nil>
+push 33: "t697 t893 t584 t657 t296 t188 t994 t16 t337" <nil>
+push 66: "t697 t893 t584 t657 t296 t188 t994 t16 t337 t906 t406 t30 t988 t764 t404 t482 t56 t406 t881" <nil>
+push 99: "" <nil>
+flush: "t697 t893 t584 t657 t296 t188 t994 t16 t337 t906 t406 t30 t988 t764 t404 t482 t56 t406 t881 t598 t566 t924 t548 t347 t812" <nil>
+eou: 101 results
+graphs: hash fff61d9ae5feb6f0, calls encoder=21 decoder=137 joint=214, encoder frames 26
+== eou-only
+push 0: "" <nil>
+push 33: "" <nil>
+push 66: "" <nil>
+flush: "" <nil>
+eou: 80 results
+graphs: hash 731a0ce1ba414e99, calls encoder=14 decoder=0 joint=0, encoder frames 0
+== endpoint
+push 0: "" <nil>
+push 33: "t376 t756 t852 t771 t116 t142 t708" <nil>
+push 66: "t376 t756 t852 t771 t116 t142 t708" <nil>
+push 99: "t376 t756 t852 t771 t116 t142 t708" <nil>
+push 132: "" <nil>
+flush: "t376 t756 t852 t771 t116 t142 t138" <nil>
+eou: 0 results
+graphs: hash 8e4210995dd5fce1, calls encoder=24 decoder=47 joint=70, encoder frames 8
+== encoder-output-2
+push 0: "" <nil>
+push 33: "t235 t521 t474 t9 t407 t291 t706 t405 t967" <nil>
+flush: "t235 t521 t474 t9 t407 t291 t706 t405 t967 t67 t437 t663 t275 t952" <nil>
+eou: 0 results
+graphs: hash 57aff99b2a5df29d, calls encoder=12 decoder=82 joint=126, encoder frames 15
+== error 51 frames: "" rnnt: chunk has 51 frames; chunk 1, encoder frames 0
+== error short frame: "" rnnt: fbank frame has 79 values; chunk 1, encoder frames 0
+== error fresh -1: "" rnnt: -1 new fbank frames of 52; chunk 1, encoder frames 0
+== error fresh 53: "" rnnt: 53 new fbank frames of 52; chunk 1, encoder frames 0
+== error encoder SetInput0: "" fake: refused; chunk 1, encoder frames 0
+== error encoder SetInput1: "" fake: refused; chunk 1, encoder frames 0
+== error encoder SetInput2: "" fake: refused; chunk 1, encoder frames 0
+== error encoder Invoke: "" rnnt encoder: fake: refused; chunk 1, encoder frames 0
+== error encoder Output1: "" fake: refused; chunk 1, encoder frames 0
+== error encoder Output0: "" fake: refused; chunk 1, encoder frames 0
+== error encoder Output2: "" fake: refused; chunk 2, encoder frames 0
+== error short kv cache: "" rnnt: KV cache: 409599 values, err=<nil>; chunk 1, encoder frames 0
+== error short encoded: "" rnnt: encoder output: 5119 values, err=<nil>; chunk 1, encoder frames 0
+== error short eou encoded: "" rnnt: EOU encoder output: 5119 values, err=<nil>; chunk 2, encoder frames 0
+== error eou encoder Invoke: "" rnnt eou encoder: fake: refused; chunk 2, encoder frames 0
+== error eou fbank SetInput0: "" fake: refused; chunk 2, encoder frames 0
+== error decoder ResizeInput0: "" fake: refused; chunk 2, encoder frames 0
+== error joint Invoke: "" rnnt joint batch: fake: refused; chunk 2, encoder frames 0

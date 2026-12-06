@@ -1,0 +1,54 @@
+# OpenTelemetry Collector for the compose profile "otel" (docker-compose.yml, docs/self-hosting.md).
+#
+# What arrives here and from where:
+#   traces  - the hub's OTLP export, gRPC on 4317 or HTTP on 4318
+#             (spans turn, stt, agent.run, llm.call, tool, mcp.call, tts, selftest, ...)
+#   logs    - the turn journal: one OTLP log record per turn, scope "cheshire/hub/turns"
+#   metrics - scraped from the hub's Prometheus endpoint /metrics (the hub does not push metrics);
+#             station metrics arrive at the hub over the station stream and are part of it
+#
+# Everything goes to the debug exporter, i.e. the collector's own log:
+#   docker compose logs -f otel-collector
+# Replace or extend the exporters to forward somewhere real (any OTLP backend, Tempo, Loki,
+# ClickHouse, Prometheus remote write, ...). collector-jaeger.yaml is the same file plus Jaeger.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      # OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf and the endpoint http://otel-collector:4318
+      http:
+        endpoint: 0.0.0.0:4318
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: cheshire-hub
+          scrape_interval: 30s
+          static_configs:
+            - targets: ["hub:9090"]
+
+processors:
+  batch: {}
+
+exporters:
+  debug:
+    # basic: one line per batch; detailed: every span, record and data point.
+    verbosity: ${env:OTELCOL_DEBUG_VERBOSITY}
+
+service:
+  telemetry:
+    logs:
+      level: info
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug]
+    metrics:
+      receivers: [prometheus]
+      processors: [batch]
+      exporters: [debug]

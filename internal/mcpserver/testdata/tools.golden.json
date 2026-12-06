@@ -1,0 +1,121 @@
+[
+  {
+    "name": "calc",
+    "server_info": {
+      "name": "cheshire-calc",
+      "title": "Калькулятор",
+      "version": "dev"
+    },
+    "tools": [
+      {
+        "annotations": {
+          "idempotentHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Точный счёт — не считай в уме. action=eval: арифметика и проценты (expr цифрами); action=convert: единицы (длина, масса, объём и кухонные меры, скорость, площадь, время, температура) (value, from, to; валюты — инструменты курсов валют, если подключены); action=until: сколько времени до часа или даты (at); action=add: какое будет время через minutes минут (base, minutes). Переведи речь в выражение сам: «семнадцать умножить на двадцать три» → expr «17*23», «сколько минут в трёх с половиной часах» → convert 3.5 h→min, «через сколько будет семь утра» → until at «07:00».",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "description": "eval — выражение; convert — единицы измерения; until — сколько осталось до времени или даты; add — время плюс минуты.",
+              "type": "string"
+            },
+            "at": {
+              "description": "until: цель — «07:00», «2027-01-01» или «2026-12-24 18:00»; время без даты — ближайшее такое впереди.",
+              "type": "string"
+            },
+            "base": {
+              "description": "until и add: от какого момента считать (те же форматы); пусто — сейчас.",
+              "type": "string"
+            },
+            "expr": {
+              "description": "eval: выражение цифрами, десятичная точка: 17*23, 3.5*60, 200*15% (процент от числа), 1200-15% (минус пятнадцать процентов), (2+3)^2, sqrt(2), min(3, 4).",
+              "type": "string"
+            },
+            "from": {
+              "description": "convert: из чего — код единицы (km, m, cm, mm, mi, ft, in, kg, g, lb, oz, l, ml, cup, glass (стакан 250 мл), tbsp, tsp, km/h, m/s, mph, kn, m2, ha, are (сотка), s, min, h, day, week, c, f, k). Валюты — не сюда, а в инструменты курсов валют.",
+              "type": "string"
+            },
+            "minutes": {
+              "description": "add: сколько минут прибавить (отрицательное — отнять): 3 часа 45 минут — 225.",
+              "type": "integer"
+            },
+            "to": {
+              "description": "convert: во что, коды те же.",
+              "type": "string"
+            },
+            "value": {
+              "description": "convert: сколько переводить.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
+        },
+        "name": "calc",
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "type": "string"
+            },
+            "days": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            },
+            "error": {
+              "type": "string"
+            },
+            "hours": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            },
+            "minutes": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "ok": {
+              "type": "boolean"
+            },
+            "past": {
+              "type": "boolean"
+            },
+            "result": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            },
+            "total_minutes": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            },
+            "unit": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "type": "object"
+        }
+      }
+    ]
+  }
+]

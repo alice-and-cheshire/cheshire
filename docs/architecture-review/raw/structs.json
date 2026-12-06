@@ -1,0 +1,4270 @@
+[
+  {
+    "pkg": "internal/hub",
+    "name": "Hub",
+    "pos": "internal/hub/hub.go:30",
+    "fields": 41,
+    "methods": 166,
+    "lcom4": 5,
+    "lcom_hs": 0.97,
+    "methods_touching_no_field": 7,
+    "lcom4_core": 8,
+    "cross_cutting_fields": [
+      "cfg",
+      "log",
+      "metrics",
+      "mu"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "AlarmControlTurn",
+          "CancelEnrollment",
+          "CommandToTurnStation",
+          "Connect",
+          "DND",
+          "DevicesText",
+          "DisplayToTurnStation",
+          "KnownDevice",
+          "RefreshInventory",
+          "ScheduleOwners",
+          "SetMetrics",
+          "SetMusic",
+          "SetTurnJournal",
+          "ShowDisplay",
+          "StartDNDSchedule",
+          "StartEnrollment",
+          "StartHADevices",
+          "StartInventory",
+          "StartMQTT",
+          "StartSelfTest",
+          "StartUpdatePolling",
+          "TurnTimers",
+          "UIHandler",
+          "alarmControl",
+          "alarmControlDevice",
+          "announce",
+          "announceAll",
+          "announceOne",
+          "announceStopwatch",
+          "announceTimer",
+          "answerEnded",
+          "answerLight",
+          "askAgent",
+          "askNextSample",
+          "attach",
+          "buildTurn",
+          "bundleVersion",
+          "cancelKind",
+          "cancelSleepTimer",
+          "childMode",
+          "childScore",
+          "commandUI",
+          "continueEnrollment",
+          "detach",
+          "deviceByNode",
+          "dndOnVolume",
+          "dndRoute",
+          "dndTick",
+          "dndVolume",
+          "dndVolumeLocked",
+          "dndWindowFor",
+          "endDrawing",
+          "enrollmentStatus",
+          "fallback",
+          "finishEnrollment",
+          "finishTurn",
+          "forgetPerson",
+          "haDeviceID",
+          "haFace",
+          "handleAlarm",
+          "handleAnnounce",
+          "handleDND",
+          "handleDisplay",
+          "handleHistory",
+          "handleListen",
+          "handleLogs",
+          "handleNoise",
+          "handleOverview",
+          "handleSleep",
+          "handleStop",
+          "handleTurn",
+          "handleTurnAudio",
+          "handleTurns",
+          "handleUpdate",
+          "handleVoiceCancel",
+          "handleVoiceChild",
+          "handleVoiceDelete",
+          "handleVoiceEnroll",
+          "handleVoiceMemoryDelete",
+          "handleVoices",
+          "handleVolume",
+          "handshake",
+          "hubBlock",
+          "identify",
+          "keepWelcome",
+          "listTurns",
+          "localTime",
+          "logTurn",
+          "matchSpeaker",
+          "maybeOffer",
+          "noPrintPhrase",
+          "noiseColor",
+          "noiseFinished",
+          "noteChildMode",
+          "noteScheduleCommand",
+          "notifyHA",
+          "offerToOutdated",
+          "offerUpdate",
+          "onAlarmStopped",
+          "onTimerFired",
+          "onTimersListed",
+          "onlineInOrder",
+          "openListen",
+          "openReplyWindow",
+          "overview",
+          "personalize",
+          "placeStations",
+          "playChime",
+          "playPCM",
+          "pumpNoise",
+          "recordAgent",
+          "recordTelemetry",
+          "recordTurn",
+          "refreshBundle",
+          "rememberLastTurn",
+          "resolveHADevices",
+          "resolvePlaces",
+          "ringRoute",
+          "ringingChanged",
+          "ringingFromList",
+          "runSelfTest",
+          "runSleepTimer",
+          "runTurn",
+          "say",
+          "sayAnswer",
+          "scheduleOwnerName",
+          "sendDrawingEnd",
+          "sendStop",
+          "sendToStation",
+          "sendVolume",
+          "setDND",
+          "setNoiseGain",
+          "setSleepTimer",
+          "setStationState",
+          "setVolume",
+          "sleepTimerAt",
+          "snapshotSession",
+          "snapshotSessions",
+          "speakAnswer",
+          "speakOnce",
+          "startEnrollment",
+          "startNoise",
+          "stationBlock",
+          "stationVolume",
+          "stopEverything",
+          "stopMedia",
+          "stopNoise",
+          "stopTTS",
+          "synthesize",
+          "touch",
+          "tracer",
+          "transcribe",
+          "tryWeatherDirect",
+          "ultrasoundAt",
+          "unverified",
+          "viewLocked",
+          "voiceRoute",
+          "voiceThresholds",
+          "warmPhrases"
+        ],
+        "fields": [
+          "MediaStopped",
+          "VoiceCmd",
+          "bundle",
+          "dnd",
+          "enroll",
+          "fallbacks",
+          "ha",
+          "haDev",
+          "helloTimeout",
+          "inv",
+          "journal",
+          "keepalive",
+          "livenessEvery",
+          "media",
+          "memory",
+          "music",
+          "owners",
+          "phrases",
+          "reg",
+          "rings",
+          "selfTest",
+          "sessions",
+          "startedAt",
+          "stationLogs",
+          "stt",
+          "stuckSend",
+          "timersMirror",
+          "tp",
+          "tts",
+          "turnSink",
+          "turnStore",
+          "turnWrites",
+          "uplinkSilence",
+          "views",
+          "voices"
+        ]
+      },
+      {
+        "methods": [
+          "MusicStations"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "TurnMeta"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "TurnTools"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "DrawToTurnStation"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "SetAgent"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "HubTools"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "Metrics"
+        ],
+        "fields": null
+      }
+    ],
+    "files": {
+      "alarmroute.go": {
+        "methods": 1,
+        "fields": [
+          "rings"
+        ]
+      },
+      "alarms.go": {
+        "methods": 7,
+        "fields": [
+          "rings",
+          "timersMirror"
+        ]
+      },
+      "announce.go": {
+        "methods": 3,
+        "fields": null
+      },
+      "childmode.go": {
+        "methods": 4,
+        "fields": [
+          "voices"
+        ]
+      },
+      "connect.go": {
+        "methods": 3,
+        "fields": [
+          "helloTimeout",
+          "keepalive",
+          "livenessEvery",
+          "reg",
+          "stuckSend",
+          "uplinkSilence"
+        ]
+      },
+      "dnd.go": {
+        "methods": 10,
+        "fields": [
+          "dnd",
+          "reg",
+          "sessions",
+          "views"
+        ]
+      },
+      "dndroute.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "drawing.go": {
+        "methods": 4,
+        "fields": null
+      },
+      "fallback.go": {
+        "methods": 1,
+        "fields": [
+          "fallbacks",
+          "phrases"
+        ]
+      },
+      "hadevices.go": {
+        "methods": 3,
+        "fields": [
+          "haDev",
+          "reg"
+        ]
+      },
+      "haface.go": {
+        "methods": 2,
+        "fields": [
+          "ha"
+        ]
+      },
+      "hub.go": {
+        "methods": 18,
+        "fields": [
+          "ha",
+          "inv",
+          "reg",
+          "rings",
+          "sessions",
+          "turnSink",
+          "turnStore",
+          "voices"
+        ]
+      },
+      "intercom.go": {
+        "methods": 3,
+        "fields": [
+          "reg"
+        ]
+      },
+      "light.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "livestream.go": {
+        "methods": 3,
+        "fields": [
+          "phrases",
+          "tts"
+        ]
+      },
+      "mcp.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "musicstations.go": {
+        "methods": 2,
+        "fields": [
+          "MediaStopped",
+          "VoiceCmd",
+          "music"
+        ]
+      },
+      "noise.go": {
+        "methods": 6,
+        "fields": [
+          "media"
+        ]
+      },
+      "notify.go": {
+        "methods": 5,
+        "fields": [
+          "reg"
+        ]
+      },
+      "owners.go": {
+        "methods": 3,
+        "fields": [
+          "owners",
+          "voices"
+        ]
+      },
+      "persona.go": {
+        "methods": 2,
+        "fields": [
+          "memory",
+          "owners",
+          "voices"
+        ]
+      },
+      "phrases.go": {
+        "methods": 2,
+        "fields": [
+          "phrases",
+          "tts"
+        ]
+      },
+      "selftest.go": {
+        "methods": 2,
+        "fields": [
+          "phrases",
+          "selfTest",
+          "stt",
+          "tts"
+        ]
+      },
+      "session.go": {
+        "methods": 3,
+        "fields": [
+          "VoiceCmd"
+        ]
+      },
+      "sleep.go": {
+        "methods": 5,
+        "fields": [
+          "VoiceCmd",
+          "media"
+        ]
+      },
+      "speaker.go": {
+        "methods": 12,
+        "fields": [
+          "enroll",
+          "reg",
+          "views",
+          "voices"
+        ]
+      },
+      "stationview.go": {
+        "methods": 6,
+        "fields": [
+          "views"
+        ]
+      },
+      "timers.go": {
+        "methods": 3,
+        "fields": [
+          "owners",
+          "rings",
+          "timersMirror"
+        ]
+      },
+      "trace.go": {
+        "methods": 1,
+        "fields": [
+          "tp"
+        ]
+      },
+      "turn.go": {
+        "methods": 6,
+        "fields": [
+          "enroll",
+          "rings",
+          "stt"
+        ]
+      },
+      "turnmeta.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "turnreport.go": {
+        "methods": 6,
+        "fields": [
+          "journal",
+          "turnSink",
+          "turnStore",
+          "turnWrites",
+          "views"
+        ]
+      },
+      "turntools.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "ui.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "uiapi_actions.go": {
+        "methods": 11,
+        "fields": null
+      },
+      "uiapi_overview.go": {
+        "methods": 5,
+        "fields": [
+          "fallbacks",
+          "inv",
+          "journal",
+          "music",
+          "phrases",
+          "reg",
+          "rings",
+          "selfTest",
+          "sessions",
+          "startedAt",
+          "timersMirror",
+          "turnStore",
+          "views"
+        ]
+      },
+      "uiapi_turns.go": {
+        "methods": 5,
+        "fields": [
+          "journal",
+          "stationLogs",
+          "turnStore"
+        ]
+      },
+      "uiapi_voices.go": {
+        "methods": 6,
+        "fields": [
+          "memory",
+          "voices"
+        ]
+      },
+      "update.go": {
+        "methods": 6,
+        "fields": [
+          "bundle"
+        ]
+      },
+      "weatherroute.go": {
+        "methods": 1,
+        "fields": null
+      }
+    }
+  },
+  {
+    "pkg": "internal/store",
+    "name": "Conn",
+    "pos": "internal/store/store.go:53",
+    "fields": 5,
+    "methods": 78,
+    "lcom4": 1,
+    "lcom_hs": 0.96,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "now"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "APITokenByHash",
+          "AllFacts",
+          "BrokenCredentials",
+          "CheckSecrets",
+          "CountTurns",
+          "CountUsers",
+          "Counts",
+          "CreateAPIToken",
+          "CreateSession",
+          "CreateUser",
+          "Credential",
+          "DeleteAPIToken",
+          "DeleteExpiredSessions",
+          "DeleteMCPServer",
+          "DeleteMeta",
+          "DeletePerson",
+          "DeleteSession",
+          "DeleteSetting",
+          "DeleteStation",
+          "DeleteTurnsBefore",
+          "DeleteUser",
+          "DeleteUserSessions",
+          "GetTurn",
+          "HasSecrets",
+          "IdentityByKey",
+          "InstallationID",
+          "LinkIdentity",
+          "ListAPITokens",
+          "ListIdentities",
+          "ListMCPServers",
+          "ListPeople",
+          "ListTurns",
+          "ListUsers",
+          "MCPToolsOff",
+          "Meta",
+          "People",
+          "PersonExists",
+          "PutCredential",
+          "PutMCPServer",
+          "PutSetting",
+          "PutStation",
+          "PutTurn",
+          "PutTurns",
+          "ReplaceFacts",
+          "ReplaceScheduleOwners",
+          "ReplaceStations",
+          "SavePerson",
+          "ScheduleOwners",
+          "SchemaVersion",
+          "SessionByHash",
+          "SetLastSeen",
+          "SetMCPToolsOff",
+          "SetMeta",
+          "Setting",
+          "SettingRows",
+          "Settings",
+          "Stations",
+          "TouchAPIToken",
+          "TouchSession",
+          "UpdateUser",
+          "UserByID",
+          "UserByName",
+          "atomically",
+          "checkKnownTables",
+          "columns",
+          "countRows",
+          "exec",
+          "fixSequences",
+          "identityColumns",
+          "open",
+          "openMap",
+          "query",
+          "queryRow",
+          "rebind",
+          "seal",
+          "sealMap",
+          "tableDigest",
+          "tableNames"
+        ],
+        "fields": [
+          "box",
+          "db",
+          "dialect",
+          "q"
+        ]
+      }
+    ],
+    "files": {
+      "copy.go": {
+        "methods": 7,
+        "fields": [
+          "dialect"
+        ]
+      },
+      "copyverify.go": {
+        "methods": 2,
+        "fields": null
+      },
+      "credentials.go": {
+        "methods": 3,
+        "fields": null
+      },
+      "mcpservers.go": {
+        "methods": 7,
+        "fields": null
+      },
+      "memory.go": {
+        "methods": 2,
+        "fields": null
+      },
+      "meta.go": {
+        "methods": 4,
+        "fields": null
+      },
+      "migrate.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "owners.go": {
+        "methods": 2,
+        "fields": null
+      },
+      "people.go": {
+        "methods": 6,
+        "fields": null
+      },
+      "secret.go": {
+        "methods": 2,
+        "fields": [
+          "box"
+        ]
+      },
+      "sessions.go": {
+        "methods": 11,
+        "fields": null
+      },
+      "settings.go": {
+        "methods": 5,
+        "fields": null
+      },
+      "stations.go": {
+        "methods": 4,
+        "fields": null
+      },
+      "store.go": {
+        "methods": 6,
+        "fields": [
+          "box",
+          "db",
+          "dialect",
+          "q"
+        ]
+      },
+      "turns.go": {
+        "methods": 6,
+        "fields": null
+      },
+      "users.go": {
+        "methods": 10,
+        "fields": null
+      }
+    }
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "engine",
+    "pos": "cmd/cheshire-audiod/engine.go:133",
+    "fields": 57,
+    "methods": 58,
+    "lcom4": 1,
+    "lcom_hs": 0.96,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "diag",
+      "engineModels",
+      "log",
+      "muted",
+      "noiseFloor",
+      "nr",
+      "selfWake",
+      "sound",
+      "stats",
+      "turn"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "SetMute",
+          "StartListening",
+          "StopListening",
+          "applyConfig",
+          "applyControl",
+          "beamUplink",
+          "beginTick",
+          "captureFailed",
+          "clock",
+          "countSubhit",
+          "diagnose",
+          "directionDegrees",
+          "drainWakeSpotter",
+          "emit",
+          "emitFrame",
+          "endTurn",
+          "fault",
+          "feedCommandModel",
+          "feedIntonationEndpoint",
+          "feedIntonationInterruption",
+          "feedIntonationModels",
+          "feedModelVAD",
+          "feedSelfWakeGuard",
+          "feedWakeExtras",
+          "feedWakeSpotter",
+          "finishTurn",
+          "guarding",
+          "healCheck",
+          "healLimiter",
+          "heardInPlayback",
+          "keepPCM",
+          "logMicHealth",
+          "newTickBuffers",
+          "nextWakeID",
+          "nrBeginTick",
+          "nrFail",
+          "nrSpeechEnhancement",
+          "nrUplink",
+          "nrWindow",
+          "openWake",
+          "openWakeScored",
+          "prepareInput",
+          "pushPrerollPCM",
+          "readOutputs",
+          "rejectWake",
+          "resolvePendingWake",
+          "run",
+          "selectedCommand",
+          "speechChannel",
+          "speechStep",
+          "startListening",
+          "takePrerollPCM",
+          "tick",
+          "voiceCommand",
+          "voiceCommandFrom",
+          "wakeCAScore",
+          "wakeHeard",
+          "watchSpeechUnderTTS"
+        ],
+        "fields": [
+          "aecScaled",
+          "asr",
+          "caFailures",
+          "caScore",
+          "cap",
+          "capChans",
+          "captureFails",
+          "captureRetry",
+          "cfg",
+          "chunk",
+          "cmdWords",
+          "commandContext",
+          "ctrl",
+          "diagEvery",
+          "emitLogAt",
+          "enc",
+          "exitFn",
+          "faults",
+          "healLim",
+          "healMon",
+          "healReopen",
+          "idleCutter",
+          "interruptFeed",
+          "intonationFeed",
+          "lastMicHealth",
+          "listening",
+          "micsN",
+          "now",
+          "out",
+          "period",
+          "playing",
+          "preroll",
+          "prerollPCM",
+          "sp",
+          "spkN",
+          "spotterFeed",
+          "stopFeed",
+          "stopper",
+          "ttsPeak",
+          "ttsPeakPeriods",
+          "us",
+          "vadFeed",
+          "vol",
+          "vp",
+          "vqe",
+          "wakeSeq",
+          "woke"
+        ]
+      }
+    ],
+    "files": {
+      "control.go": {
+        "methods": 11,
+        "fields": [
+          "asr",
+          "cfg",
+          "ctrl",
+          "preroll",
+          "stopper",
+          "us",
+          "vp",
+          "wakeSeq",
+          "woke"
+        ]
+      },
+      "counteractivation.go": {
+        "methods": 1,
+        "fields": [
+          "caFailures",
+          "caScore",
+          "sp"
+        ]
+      },
+      "diag.go": {
+        "methods": 3,
+        "fields": [
+          "cap",
+          "diagEvery",
+          "healMon",
+          "lastMicHealth",
+          "period",
+          "playing",
+          "us",
+          "vqe"
+        ]
+      },
+      "engine.go": {
+        "methods": 4,
+        "fields": [
+          "asr",
+          "emitLogAt",
+          "now",
+          "out",
+          "vp"
+        ]
+      },
+      "faults.go": {
+        "methods": 1,
+        "fields": [
+          "faults"
+        ]
+      },
+      "heal.go": {
+        "methods": 2,
+        "fields": [
+          "cap",
+          "exitFn",
+          "healLim",
+          "healMon",
+          "healReopen"
+        ]
+      },
+      "intonation_model.go": {
+        "methods": 3,
+        "fields": [
+          "interruptFeed",
+          "intonationFeed",
+          "stopper"
+        ]
+      },
+      "noise_reducer.go": {
+        "methods": 5,
+        "fields": null
+      },
+      "pipeline.go": {
+        "methods": 14,
+        "fields": [
+          "aecScaled",
+          "asr",
+          "cap",
+          "capChans",
+          "captureFails",
+          "captureRetry",
+          "cfg",
+          "chunk",
+          "diagEvery",
+          "enc",
+          "exitFn",
+          "idleCutter",
+          "listening",
+          "micsN",
+          "playing",
+          "preroll",
+          "prerollPCM",
+          "sp",
+          "spkN",
+          "spotterFeed",
+          "us",
+          "vp",
+          "vqe",
+          "woke"
+        ]
+      },
+      "self_wake.go": {
+        "methods": 6,
+        "fields": null
+      },
+      "uplink.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "vad_model.go": {
+        "methods": 1,
+        "fields": [
+          "vadFeed"
+        ]
+      },
+      "voice.go": {
+        "methods": 5,
+        "fields": [
+          "cmdWords",
+          "commandContext",
+          "stopFeed",
+          "stopper",
+          "ttsPeak",
+          "ttsPeakPeriods",
+          "vol"
+        ]
+      },
+      "wake_models.go": {
+        "methods": 1,
+        "fields": null
+      }
+    }
+  },
+  {
+    "pkg": "cmd/cheshired",
+    "name": "daemon",
+    "pos": "cmd/cheshired/daemon.go:42",
+    "fields": 41,
+    "methods": 55,
+    "lcom4": 1,
+    "lcom_hs": 0.96,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 3,
+    "cross_cutting_fields": [
+      "aud",
+      "clock",
+      "log",
+      "mu",
+      "now",
+      "ringer",
+      "sm",
+      "timers",
+      "up"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "Command",
+          "SetSession",
+          "Welcome",
+          "alarmControl",
+          "applyState",
+          "applyUpdate",
+          "cancelTimer",
+          "collectTelemetry",
+          "currentSession",
+          "displayBoot",
+          "freshAudioStats",
+          "hello",
+          "ledScene",
+          "listedTimers",
+          "loadTimers",
+          "models",
+          "nextLocalStream",
+          "offlineTurn",
+          "onButton",
+          "onVolumeChanged",
+          "pickScene",
+          "playClip",
+          "refreshScene",
+          "reportTelemetry",
+          "requestTelemetry",
+          "restartDaemons",
+          "ringStopped",
+          "runCommand",
+          "runInput",
+          "runLED",
+          "runStateTicker",
+          "runTelemetry",
+          "sceneFor",
+          "sendEvent",
+          "sendTimerFired",
+          "sendTimers",
+          "sendUp",
+          "setMute",
+          "setTimer",
+          "setUpdateState",
+          "setVolume",
+          "signalOffline",
+          "startListening",
+          "startRing",
+          "tickState",
+          "timerFired",
+          "toggleMute",
+          "updateState",
+          "volumeDelta",
+          "waitQuiet",
+          "wakeWords",
+          "watchUpdate"
+        ],
+        "fields": [
+          "answerScene",
+          "audioStats",
+          "audioStatsAt",
+          "counters",
+          "falseWakes",
+          "idleScene",
+          "lightSensor",
+          "loc",
+          "localStreams",
+          "mediaStreams",
+          "offlineSince",
+          "offlineUntil",
+          "ready",
+          "render",
+          "sampler",
+          "session",
+          "startedAt",
+          "stopAudiod",
+          "sys",
+          "telemetryNow",
+          "turns",
+          "update",
+          "updateMu",
+          "volume",
+          "volumeKnown"
+        ]
+      },
+      {
+        "methods": [
+          "Audio",
+          "trace"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "Display"
+        ],
+        "fields": null
+      }
+    ],
+    "files": {
+      "audioevents.go": {
+        "methods": 4,
+        "fields": [
+          "audioStats",
+          "audioStatsAt",
+          "ready"
+        ]
+      },
+      "buttons.go": {
+        "methods": 2,
+        "fields": null
+      },
+      "commands.go": {
+        "methods": 8,
+        "fields": [
+          "mediaStreams",
+          "turns",
+          "volume",
+          "volumeKnown"
+        ]
+      },
+      "daemon.go": {
+        "methods": 7,
+        "fields": [
+          "session"
+        ]
+      },
+      "ledstate.go": {
+        "methods": 8,
+        "fields": [
+          "answerScene",
+          "idleScene",
+          "lightSensor",
+          "offlineSince",
+          "offlineUntil",
+          "render"
+        ]
+      },
+      "offline.go": {
+        "methods": 2,
+        "fields": [
+          "offlineSince",
+          "offlineUntil"
+        ]
+      },
+      "ringing.go": {
+        "methods": 6,
+        "fields": [
+          "localStreams"
+        ]
+      },
+      "session.go": {
+        "methods": 1,
+        "fields": null
+      },
+      "telemetry.go": {
+        "methods": 4,
+        "fields": [
+          "counters",
+          "falseWakes",
+          "lightSensor",
+          "sampler",
+          "startedAt",
+          "sys",
+          "telemetryNow",
+          "volume"
+        ]
+      },
+      "timers.go": {
+        "methods": 6,
+        "fields": [
+          "loc"
+        ]
+      },
+      "updateflow.go": {
+        "methods": 7,
+        "fields": [
+          "stopAudiod",
+          "update",
+          "updateMu"
+        ]
+      }
+    }
+  },
+  {
+    "pkg": "internal/telemetry",
+    "name": "Metrics",
+    "pos": "internal/telemetry/telemetry.go:29",
+    "fields": 10,
+    "methods": 54,
+    "lcom4": 5,
+    "lcom_hs": 0.9,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 41,
+    "cross_cutting_fields": [
+      "feat",
+      "mu",
+      "ops",
+      "turn"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "AddFalseWakes",
+          "RecordStationTelemetry",
+          "SetStationFirmware",
+          "SetStationOnline",
+          "observeStations",
+          "observeTelemetry",
+          "stationLocked"
+        ],
+        "fields": [
+          "station",
+          "stations"
+        ]
+      },
+      {
+        "methods": [
+          "AddSoloistCrash",
+          "AddSpotifyFrames",
+          "AddSpotifyRestart",
+          "RecordSpotifySend"
+        ],
+        "fields": [
+          "spotify"
+        ]
+      },
+      {
+        "methods": [
+          "RecordInventoryRefresh",
+          "SetBundleVersion",
+          "SetMQTTConnected",
+          "observeOps"
+        ],
+        "fields": [
+          "opsState"
+        ]
+      },
+      {
+        "methods": [
+          "Meter",
+          "Shutdown"
+        ],
+        "fields": [
+          "provider"
+        ]
+      },
+      {
+        "methods": [
+          "RecordTTS"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "SetAlarmsRinging"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "RecordLLM"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "RecordUtterance"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddTTSFallback"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddSpeakerMatch"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "Handler"
+        ],
+        "fields": [
+          "handler"
+        ]
+      },
+      {
+        "methods": [
+          "SetPhraseCache"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "RecordSelfTest"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "SetSelfTestRun"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddUpdateOffer"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddNoise"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddFollowup"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddNotification"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddTurnCancel"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddAlarmStopped"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddDNDDropped"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddWeatherDirect"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "RecordSTT"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "SetDND"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddAnnouncement"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddEnrollment"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddTurnEnd"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddLocalIntent"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddChildMode"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddMQTTDrop"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "RecordSessionEnd"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "RecordTurn"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "RecordTool"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddSpeakerTraits"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddPersonalMemory"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "SetVoiceProfiles"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddSleepTimer"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddAlarmControl"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddManifestFailure"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddStationLogLines"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "AddTimerFired"
+        ],
+        "fields": null
+      }
+    ],
+    "files": {
+      "features.go": {
+        "methods": 18,
+        "fields": null
+      },
+      "meter.go": {
+        "methods": 1,
+        "fields": [
+          "provider"
+        ]
+      },
+      "ops.go": {
+        "methods": 11,
+        "fields": [
+          "opsState"
+        ]
+      },
+      "spotify.go": {
+        "methods": 4,
+        "fields": [
+          "spotify"
+        ]
+      },
+      "station.go": {
+        "methods": 6,
+        "fields": [
+          "station",
+          "stations"
+        ]
+      },
+      "telemetry.go": {
+        "methods": 2,
+        "fields": [
+          "handler",
+          "provider"
+        ]
+      },
+      "turn.go": {
+        "methods": 12,
+        "fields": null
+      }
+    }
+  },
+  {
+    "pkg": "internal/audio/output",
+    "name": "Player",
+    "pos": "internal/audio/output/player.go:91",
+    "fields": 24,
+    "methods": 32,
+    "lcom4": 1,
+    "lcom_hs": 0.92,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 9,
+    "cross_cutting_fields": [
+      "emit",
+      "liveHad",
+      "log",
+      "meta",
+      "mix",
+      "mu",
+      "now",
+      "volume",
+      "w"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "Add",
+          "Frame",
+          "Run",
+          "SetTickCounter",
+          "Stats",
+          "Stop",
+          "StopSpeech",
+          "StopSpeechAndMedia",
+          "channelStreams",
+          "closeDevice",
+          "countUnderruns",
+          "ensureOpen",
+          "feedSpectrum",
+          "formatOf",
+          "interruptLive",
+          "liveTick",
+          "maybeClose",
+          "reapStuck",
+          "resetLive",
+          "stopChannel",
+          "tick",
+          "trackFinished"
+        ],
+        "fields": [
+          "errs",
+          "holdOpen",
+          "idleSince",
+          "lastTick",
+          "liveEOS",
+          "nd",
+          "open",
+          "prev",
+          "reaped",
+          "spec",
+          "specRun",
+          "tickN",
+          "underrunBase",
+          "underruns"
+        ]
+      },
+      {
+        "methods": [
+          "SetVolume",
+          "VolStep",
+          "setVolumeEmit"
+        ],
+        "fields": [
+          "store"
+        ]
+      },
+      {
+        "methods": [
+          "Playing"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "PlayingTTS"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "Sounding"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "Alerting"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "SetListening"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "Volume"
+        ],
+        "fields": null
+      },
+      {
+        "methods": [
+          "SetEmitter"
+        ],
+        "fields": null
+      }
+    ]
+  },
+  {
+    "pkg": "internal/auth",
+    "name": "Service",
+    "pos": "internal/auth/service.go:58",
+    "fields": 9,
+    "methods": 30,
+    "lcom4": 1,
+    "lcom_hs": 0.78,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "b",
+      "log",
+      "mode",
+      "now",
+      "oidc"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "Bootstrap",
+          "Identify",
+          "Mount",
+          "Protect",
+          "TokenUser",
+          "createUser",
+          "handleLogin",
+          "handleLogout",
+          "handleMe",
+          "handleOIDCCallback",
+          "handleOIDCLogin",
+          "handlePassword",
+          "handleSetup",
+          "handleTokenCreate",
+          "handleTokenDelete",
+          "handleTokens",
+          "handleUserDelete",
+          "handleUserSave",
+          "handleUsers",
+          "keepsAdmin",
+          "me",
+          "needsSetup",
+          "newOIDCUser",
+          "oidcAccount",
+          "oidcUser",
+          "sessionAccount",
+          "setupAdmin",
+          "startSession",
+          "userOf"
+        ],
+        "fields": [
+          "limiter",
+          "proxies",
+          "setupMu",
+          "setupToken"
+        ]
+      },
+      {
+        "methods": [
+          "Mode"
+        ],
+        "fields": null
+      }
+    ]
+  },
+  {
+    "pkg": "internal/hass",
+    "name": "Client",
+    "pos": "internal/hass/client.go:27",
+    "fields": 6,
+    "methods": 25,
+    "lcom4": 1,
+    "lcom_hs": 0.96,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "Token",
+      "URL"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "Active",
+          "Areas",
+          "CallService",
+          "CallServiceResponse",
+          "Command",
+          "Configured",
+          "Conversation",
+          "Converse",
+          "CurrentWeather",
+          "DailyForecast",
+          "Devices",
+          "DevicesByIdentifier",
+          "EntityAliases",
+          "EntityAliasesBatch",
+          "HomeLocation",
+          "Registry",
+          "SetEntityAliases",
+          "TodoItems",
+          "TodoLists",
+          "call",
+          "loadRegistry",
+          "registryCached",
+          "states",
+          "wsDial"
+        ],
+        "fields": [
+          "HTTP",
+          "regAt",
+          "regMu",
+          "registry"
+        ]
+      },
+      {
+        "methods": [
+          "MCPTransport"
+        ],
+        "fields": null
+      }
+    ]
+  },
+  {
+    "pkg": "internal/spotify",
+    "name": "Client",
+    "pos": "internal/spotify/spotify.go:26",
+    "fields": 7,
+    "methods": 24,
+    "lcom4": 1,
+    "lcom_hs": 0.98,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "clusters": [
+      {
+        "methods": [
+          "Control",
+          "Devices",
+          "Like",
+          "NowPlaying",
+          "Play",
+          "RefreshToken",
+          "Search",
+          "Unlike",
+          "do",
+          "ensureToken",
+          "get",
+          "likedPage",
+          "likedSample",
+          "playContext",
+          "playGuess",
+          "playLiked",
+          "playList",
+          "playTrack",
+          "post",
+          "put",
+          "reqBody",
+          "searchPage",
+          "start",
+          "trackQueue"
+        ],
+        "fields": [
+          "clientID",
+          "clientSecret",
+          "expires",
+          "http",
+          "mu",
+          "refreshToken",
+          "token"
+        ]
+      }
+    ]
+  },
+  {
+    "pkg": "internal/hub/music",
+    "name": "Spotify",
+    "pos": "internal/hub/music/supervisor.go:32",
+    "fields": 17,
+    "methods": 24,
+    "lcom4": 1,
+    "lcom_hs": 0.93,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "log",
+      "mu",
+      "running",
+      "stations"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "API",
+          "DeviceName",
+          "OnMediaStopped",
+          "OnVoiceCommand",
+          "Restart",
+          "Start",
+          "Status",
+          "control",
+          "controlTool",
+          "ensureAll",
+          "findDevice",
+          "kickCh",
+          "loop",
+          "now",
+          "pauseSoloist",
+          "play",
+          "resolveTarget",
+          "setMediaStream",
+          "spawn",
+          "stationByRoom",
+          "stats",
+          "targetDevice",
+          "voiceCommand",
+          "watchConnect"
+        ],
+        "fields": [
+          "apiKey",
+          "auth",
+          "cancel",
+          "connectPeriod",
+          "dataDir",
+          "kick",
+          "mediaStream",
+          "metrics",
+          "pause",
+          "runtimeRoot",
+          "soloistPath",
+          "streams",
+          "webAPI"
+        ]
+      }
+    ]
+  },
+  {
+    "pkg": "internal/audio/stats",
+    "name": "Collector",
+    "pos": "internal/audio/stats/stats.go:19",
+    "fields": 26,
+    "methods": 20,
+    "lcom4": 1,
+    "lcom_hs": 0.95,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "voiceprints"
+    ],
+    "clusters": [
+      {
+        "methods": [
+          "Counteractivation",
+          "DoA",
+          "EmitDropped",
+          "Fault",
+          "Interruption",
+          "NoiseReducerFailure",
+          "NoiseReducerTurn",
+          "RNNT",
+          "Snapshot",
+          "SpeakerTraits",
+          "SpotterFed",
+          "StopwordFed",
+          "TurnEnd",
+          "VoiceCommand",
+          "Voiceprint",
+          "Voiceprints",
+          "Wake",
+          "WakeRejected",
+          "WakeSubhit",
+          "with"
+        ],
+        "fields": [
+          "caFailures",
+          "caLast",
+          "caScores",
+          "commands",
+          "doaLast",
+          "emitDropped",
+          "faults",
+          "interruptions",
+          "mu",
+          "nrFailures",
+          "nrTurns",
+          "rejections",
+          "rnntDecodes",
+          "rnntFailures",
+          "rnntLastMs",
+          "spotterDropped",
+          "spotterSubmitted",
+          "startedAt",
+          "stopDropped",
+          "stopSubmitted",
+          "subhits",
+          "traits",
+          "traitsFailures",
+          "turnEnds",
+          "wakes"
+        ]
+      }
+    ]
+  },
+  {
+    "pkg": "internal/store/admin",
+    "name": "Handler",
+    "pos": "internal/store/admin/admin.go:25",
+    "fields": 8,
+    "methods": 19,
+    "lcom4": 1,
+    "lcom_hs": 0.83,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "env",
+      "log",
+      "reg",
+      "st"
+    ]
+  },
+  {
+    "pkg": "internal/hub/hamqtt",
+    "name": "Client",
+    "pos": "internal/hub/hamqtt/client.go:57",
+    "fields": 8,
+    "methods": 18,
+    "lcom4": 1,
+    "lcom_hs": 0.88,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "log"
+    ]
+  },
+  {
+    "pkg": "internal/station/update",
+    "name": "Updater",
+    "pos": "internal/station/update/update.go:51",
+    "fields": 3,
+    "methods": 18,
+    "lcom4": 1,
+    "lcom_hs": 0.94,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/alarm",
+    "name": "Controller",
+    "pos": "internal/station/alarm/controller.go:62",
+    "fields": 4,
+    "methods": 16,
+    "lcom4": 1,
+    "lcom_hs": 0.67,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 3,
+    "cross_cutting_fields": [
+      "cfg",
+      "cur",
+      "mu"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "stationConn",
+    "pos": "internal/hub/connect.go:243",
+    "fields": 7,
+    "methods": 15,
+    "lcom4": 1,
+    "lcom_hs": 0.62,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "ctx",
+      "h",
+      "reply",
+      "rx",
+      "sess"
+    ]
+  },
+  {
+    "pkg": "internal/station/audioclient",
+    "name": "Client",
+    "pos": "internal/station/audioclient/client.go:58",
+    "fields": 5,
+    "methods": 15,
+    "lcom4": 1,
+    "lcom_hs": 0.91,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "log"
+    ]
+  },
+  {
+    "pkg": "internal/station/clock",
+    "name": "Controller",
+    "pos": "internal/station/clock/controller.go:59",
+    "fields": 14,
+    "methods": 14,
+    "lcom4": 1,
+    "lcom_hs": 0.84,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "mu",
+      "now",
+      "over",
+      "screen"
+    ]
+  },
+  {
+    "pkg": "internal/audio/turn",
+    "name": "Turn",
+    "pos": "internal/audio/turn/turn.go:42",
+    "fields": 23,
+    "methods": 14,
+    "lcom4": 1,
+    "lcom_hs": 0.95,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 3,
+    "cross_cutting_fields": [
+      "closed"
+    ]
+  },
+  {
+    "pkg": "internal/store/hubstate",
+    "name": "Adapter",
+    "pos": "internal/store/hubstate/hubstate.go:24",
+    "fields": 5,
+    "methods": 14,
+    "lcom4": 5,
+    "lcom_hs": 0.86,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 13,
+    "cross_cutting_fields": [
+      "st"
+    ]
+  },
+  {
+    "pkg": "internal/station/sysinfo",
+    "name": "Reader",
+    "pos": "internal/station/sysinfo/sysinfo.go:17",
+    "fields": 3,
+    "methods": 14,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/mcpclient",
+    "name": "conn",
+    "pos": "internal/mcpclient/conn.go:30",
+    "fields": 15,
+    "methods": 13,
+    "lcom4": 1,
+    "lcom_hs": 0.89,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "m",
+      "mu"
+    ]
+  },
+  {
+    "pkg": "internal/mcpclient",
+    "name": "Manager",
+    "pos": "internal/mcpclient/manager.go:72",
+    "fields": 13,
+    "methods": 13,
+    "lcom4": 2,
+    "lcom_hs": 0.85,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 7,
+    "cross_cutting_fields": [
+      "conns",
+      "mu",
+      "opts",
+      "registry",
+      "tools"
+    ]
+  },
+  {
+    "pkg": "internal/audio/yevil",
+    "name": "Library",
+    "pos": "internal/audio/yevil/stub.go:11",
+    "fields": 0,
+    "methods": 13,
+    "lcom4": 13,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 13,
+    "lcom4_core": 13
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "Agent",
+    "pos": "internal/agent/agent.go:207",
+    "fields": 14,
+    "methods": 12,
+    "lcom4": 1,
+    "lcom_hs": 0.93,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/weather",
+    "name": "Service",
+    "pos": "internal/weather/weather.go:38",
+    "fields": 11,
+    "methods": 12,
+    "lcom4": 1,
+    "lcom_hs": 0.94,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/mixer",
+    "name": "Mixer",
+    "pos": "internal/audio/mixer/mixer.go:130",
+    "fields": 8,
+    "methods": 12,
+    "lcom4": 1,
+    "lcom_hs": 0.73,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 5,
+    "cross_cutting_fields": [
+      "byID",
+      "mu",
+      "streams"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "Registry",
+    "pos": "internal/hub/registry.go:56",
+    "fields": 6,
+    "methods": 12,
+    "lcom4": 1,
+    "lcom_hs": 0.85,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "mu"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "voiceStore",
+    "pos": "internal/hub/voices.go:79",
+    "fields": 5,
+    "methods": 12,
+    "lcom4": 1,
+    "lcom_hs": 0.67,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 7,
+    "cross_cutting_fields": [
+      "mu",
+      "profiles"
+    ]
+  },
+  {
+    "pkg": "internal/hub/music",
+    "name": "Auth",
+    "pos": "internal/hub/music/auth.go:33",
+    "fields": 13,
+    "methods": 12,
+    "lcom4": 2,
+    "lcom_hs": 0.92,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "mu"
+    ]
+  },
+  {
+    "pkg": "cmd/cheshired",
+    "name": "audioEvents",
+    "pos": "cmd/cheshired/audioevents.go:21",
+    "fields": 1,
+    "methods": 12,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 12,
+    "cross_cutting_fields": [
+      "d"
+    ]
+  },
+  {
+    "pkg": "internal/hub/music",
+    "name": "pump",
+    "pos": "internal/hub/music/pump.go:68",
+    "fields": 18,
+    "methods": 11,
+    "lcom4": 1,
+    "lcom_hs": 0.76,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "deviceID",
+      "lastFrame",
+      "name",
+      "now",
+      "pending",
+      "prime",
+      "s",
+      "state",
+      "stats"
+    ]
+  },
+  {
+    "pkg": "internal/station/timers",
+    "name": "Scheduler",
+    "pos": "internal/station/timers/scheduler.go:41",
+    "fields": 6,
+    "methods": 11,
+    "lcom4": 1,
+    "lcom_hs": 0.73,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "clock",
+      "entries",
+      "mu"
+    ]
+  },
+  {
+    "pkg": "internal/calc",
+    "name": "parser",
+    "pos": "internal/calc/expr.go:76",
+    "fields": 4,
+    "methods": 11,
+    "lcom4": 1,
+    "lcom_hs": 0.6,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "depth",
+      "pos",
+      "src"
+    ]
+  },
+  {
+    "pkg": "internal/station/clock",
+    "name": "Display",
+    "pos": "internal/station/clock/clock.go:54",
+    "fields": 8,
+    "methods": 11,
+    "lcom4": 1,
+    "lcom_hs": 0.95,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/session",
+    "name": "Client",
+    "pos": "internal/station/session/session.go:127",
+    "fields": 9,
+    "methods": 11,
+    "lcom4": 1,
+    "lcom_hs": 0.9,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 3,
+    "cross_cutting_fields": [
+      "cfg",
+      "connected",
+      "mu"
+    ]
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "callLog",
+    "pos": "internal/agent/calls.go:35",
+    "fields": 5,
+    "methods": 11,
+    "lcom4": 1,
+    "lcom_hs": 0.74,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 5,
+    "cross_cutting_fields": [
+      "byID",
+      "mu",
+      "order",
+      "private"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "hubToolsPort",
+    "pos": "internal/hub/intercom.go:19",
+    "fields": 1,
+    "methods": 10,
+    "lcom4": 1,
+    "lcom_hs": 0.11,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 8,
+    "cross_cutting_fields": [
+      "h"
+    ]
+  },
+  {
+    "pkg": "internal/agent/llm",
+    "name": "Chat",
+    "pos": "internal/agent/llm/chat.go:36",
+    "fields": 4,
+    "methods": 10,
+    "lcom4": 3,
+    "lcom_hs": 0.81,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 5,
+    "cross_cutting_fields": [
+      "baseURL",
+      "name"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "turnTools",
+    "pos": "internal/hub/turntools.go:44",
+    "fields": 1,
+    "methods": 10,
+    "lcom4": 3,
+    "lcom_hs": 0.22,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 10,
+    "cross_cutting_fields": [
+      "h"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "haNop",
+    "pos": "internal/hub/haface.go:28",
+    "fields": 0,
+    "methods": 10,
+    "lcom4": 10,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 10,
+    "lcom4_core": 10
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "memoryStore",
+    "pos": "internal/hub/memory.go:76",
+    "fields": 5,
+    "methods": 10,
+    "lcom4": 1,
+    "lcom_hs": 0.62,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 5,
+    "cross_cutting_fields": [
+      "backend",
+      "mu",
+      "owner",
+      "people"
+    ]
+  },
+  {
+    "pkg": "internal/audio/models",
+    "name": "scanner",
+    "pos": "internal/audio/models/scan.go:43",
+    "fields": 5,
+    "methods": 10,
+    "lcom4": 1,
+    "lcom_hs": 0.93,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "inventory"
+    ]
+  },
+  {
+    "pkg": "internal/providers",
+    "name": "API",
+    "pos": "internal/providers/api.go:91",
+    "fields": 7,
+    "methods": 10,
+    "lcom4": 1,
+    "lcom_hs": 0.92,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/mcpclient",
+    "name": "api",
+    "pos": "internal/mcpclient/api.go:109",
+    "fields": 4,
+    "methods": 9,
+    "lcom4": 1,
+    "lcom_hs": 0.56,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "log",
+      "m",
+      "mu",
+      "src"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "stationSession",
+    "pos": "internal/hub/session.go:41",
+    "fields": 20,
+    "methods": 9,
+    "lcom4": 5,
+    "lcom_hs": 1.01,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 7,
+    "cross_cutting_fields": [
+      "offerMu",
+      "offeredAt"
+    ]
+  },
+  {
+    "pkg": "internal/store",
+    "name": "Store",
+    "pos": "internal/store/store.go:62",
+    "fields": 2,
+    "methods": 9,
+    "lcom4": 2,
+    "lcom_hs": 0.56,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 7,
+    "cross_cutting_fields": [
+      "Conn"
+    ]
+  },
+  {
+    "pkg": "internal/audio/rnnt",
+    "name": "Engine",
+    "pos": "internal/audio/rnnt/engine.go:42",
+    "fields": 17,
+    "methods": 9,
+    "lcom4": 1,
+    "lcom_hs": 0.84,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2,
+    "cross_cutting_fields": [
+      "beam",
+      "cfg",
+      "chunkPos",
+      "eou",
+      "pending",
+      "pendingNew"
+    ]
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "captureRing",
+    "pos": "cmd/cheshire-audiod/capturering.go:42",
+    "fields": 13,
+    "methods": 9,
+    "lcom4": 1,
+    "lcom_hs": 0.86,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "full",
+      "src",
+      "stop"
+    ]
+  },
+  {
+    "pkg": "internal/mcpclient",
+    "name": "mcpTool",
+    "pos": "internal/mcpclient/tools.go:143",
+    "fields": 4,
+    "methods": 8,
+    "lcom4": 4,
+    "lcom_hs": 0.82,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 5,
+    "cross_cutting_fields": [
+      "c",
+      "exposed"
+    ]
+  },
+  {
+    "pkg": "internal/anekdot",
+    "name": "Service",
+    "pos": "internal/anekdot/anekdot.go:55",
+    "fields": 7,
+    "methods": 8,
+    "lcom4": 1,
+    "lcom_hs": 0.94,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/supervisor",
+    "name": "Supervisor",
+    "pos": "internal/station/supervisor/supervisor.go:99",
+    "fields": 8,
+    "methods": 8,
+    "lcom4": 1,
+    "lcom_hs": 0.82,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "cfg",
+      "stop"
+    ]
+  },
+  {
+    "pkg": "internal/transport",
+    "name": "Transport",
+    "pos": "internal/transport/tool.go:32",
+    "fields": 4,
+    "methods": 8,
+    "lcom4": 1,
+    "lcom_hs": 0.82,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "API"
+    ]
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "ultrasoundTap",
+    "pos": "cmd/cheshire-audiod/ultrasound.go:45",
+    "fields": 19,
+    "methods": 8,
+    "lcom4": 1,
+    "lcom_hs": 0.86,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1,
+    "cross_cutting_fields": [
+      "disabled",
+      "mu"
+    ]
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "haHub",
+    "pos": "internal/hub/haface.go:62",
+    "fields": 1,
+    "methods": 8,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 8,
+    "cross_cutting_fields": [
+      "h"
+    ]
+  },
+  {
+    "pkg": "internal/audio/yevil",
+    "name": "VQEConfig",
+    "pos": "internal/audio/yevil/stub.go:13",
+    "fields": 0,
+    "methods": 8,
+    "lcom4": 8,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 8,
+    "lcom4_core": 8
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "Inventory",
+    "pos": "internal/hub/inventory.go:56",
+    "fields": 10,
+    "methods": 7,
+    "lcom4": 1,
+    "lcom_hs": 0.85,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/tflite",
+    "name": "Model",
+    "pos": "internal/audio/tflite/stub.go:13",
+    "fields": 2,
+    "methods": 7,
+    "lcom4": 7,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 5,
+    "lcom4_core": 7
+  },
+  {
+    "pkg": "internal/station/uplink",
+    "name": "Queue",
+    "pos": "internal/station/uplink/queue.go:46",
+    "fields": 7,
+    "methods": 7,
+    "lcom4": 1,
+    "lcom_hs": 0.79,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "scheduleOwners",
+    "pos": "internal/hub/owners.go:39",
+    "fields": 4,
+    "methods": 7,
+    "lcom4": 1,
+    "lcom_hs": 0.54,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/ecapa",
+    "name": "Engine",
+    "pos": "internal/audio/ecapa/ecapa.go:36",
+    "fields": 6,
+    "methods": 7,
+    "lcom4": 1,
+    "lcom_hs": 0.83,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/yevil",
+    "name": "VQE",
+    "pos": "internal/audio/yevil/stub.go:15",
+    "fields": 0,
+    "methods": 7,
+    "lcom4": 7,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 7,
+    "lcom4_core": 7
+  },
+  {
+    "pkg": "internal/agent/llm",
+    "name": "Claude",
+    "pos": "internal/agent/llm/claude.go:53",
+    "fields": 3,
+    "methods": 7,
+    "lcom4": 2,
+    "lcom_hs": 0.78,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "cmd/alice-agent",
+    "name": "Skill",
+    "pos": "cmd/alice-agent/alice.go:79",
+    "fields": 14,
+    "methods": 7,
+    "lcom4": 1,
+    "lcom_hs": 0.89,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/alsa",
+    "name": "Capture",
+    "pos": "internal/audio/alsa/stub.go:18",
+    "fields": 5,
+    "methods": 6,
+    "lcom4": 6,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 3,
+    "lcom4_core": 6
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "phraseCache",
+    "pos": "internal/hub/phrases.go:74",
+    "fields": 9,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.8,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/timers",
+    "name": "Record",
+    "pos": "internal/station/timers/store.go:26",
+    "fields": 7,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.86,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "schedules",
+    "pos": "internal/agent/stationtools/schedule.go:72",
+    "fields": 5,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.92,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/leds",
+    "name": "AutoBrightness",
+    "pos": "internal/station/leds/brightness.go:58",
+    "fields": 11,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.98,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "fileMemory",
+    "pos": "internal/hub/memory.go:110",
+    "fields": 2,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.9,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/turnlog",
+    "name": "Memory",
+    "pos": "internal/turnlog/store.go:32",
+    "fields": 4,
+    "methods": 6,
+    "lcom4": 2,
+    "lcom_hs": 0.6,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/audio/fbank",
+    "name": "Computer",
+    "pos": "internal/audio/fbank/fbank.go:42",
+    "fields": 17,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.86,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/logforward",
+    "name": "Sink",
+    "pos": "internal/station/logforward/logforward.go:35",
+    "fields": 5,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.64,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/ultrasound",
+    "name": "Meter",
+    "pos": "internal/audio/ultrasound/ultrasound.go:56",
+    "fields": 9,
+    "methods": 6,
+    "lcom4": 1,
+    "lcom_hs": 0.84,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/store",
+    "name": "TurnJournal",
+    "pos": "internal/store/turns.go:165",
+    "fields": 1,
+    "methods": 6,
+    "lcom4": 2,
+    "lcom_hs": 0.4,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/audio/heal",
+    "name": "Limiter",
+    "pos": "internal/audio/heal/limiter.go:28",
+    "fields": 4,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/leds",
+    "name": "Renderer",
+    "pos": "internal/station/leds/renderer.go:30",
+    "fields": 10,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 0.7,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/opus",
+    "name": "Encoder",
+    "pos": "internal/audio/opus/stub.go:13",
+    "fields": 0,
+    "methods": 5,
+    "lcom4": 5,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 5,
+    "lcom4_core": 5
+  },
+  {
+    "pkg": "internal/providers",
+    "name": "NotConfiguredLLM",
+    "pos": "internal/providers/llm.go:185",
+    "fields": 1,
+    "methods": 5,
+    "lcom4": 4,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 3,
+    "lcom4_core": 4
+  },
+  {
+    "pkg": "internal/audio/yevil",
+    "name": "Spotter",
+    "pos": "internal/audio/yevil/stub.go:21",
+    "fields": 0,
+    "methods": 5,
+    "lcom4": 5,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 5,
+    "lcom4_core": 5
+  },
+  {
+    "pkg": "internal/audio/opus",
+    "name": "Library",
+    "pos": "internal/audio/opus/stub.go:11",
+    "fields": 0,
+    "methods": 5,
+    "lcom4": 5,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 5,
+    "lcom4_core": 5
+  },
+  {
+    "pkg": "internal/auth",
+    "name": "oidcLogin",
+    "pos": "internal/auth/oidc.go:51",
+    "fields": 4,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 0.69,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/tflite",
+    "name": "Library",
+    "pos": "internal/audio/tflite/stub.go:10",
+    "fields": 0,
+    "methods": 5,
+    "lcom4": 5,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 5,
+    "lcom4_core": 5
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "generations",
+    "pos": "internal/agent/genai.go:27",
+    "fields": 5,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 0.8,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/telemetry",
+    "name": "builder",
+    "pos": "internal/telemetry/telemetry.go:109",
+    "fields": 2,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/state",
+    "name": "Machine",
+    "pos": "internal/station/state/state.go:153",
+    "fields": 7,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 0.71,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/rnnt",
+    "name": "EOU",
+    "pos": "internal/audio/rnnt/eou.go:24",
+    "fields": 9,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 0.72,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/todo",
+    "name": "Lists",
+    "pos": "internal/todo/todo.go:45",
+    "fields": 1,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 0.25,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/transport",
+    "name": "Client",
+    "pos": "internal/transport/bvg.go:42",
+    "fields": 4,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/input",
+    "name": "Manager",
+    "pos": "internal/station/input/manager.go:27",
+    "fields": 10,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": 0.88,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "vqeAdapter",
+    "pos": "cmd/cheshire-audiod/adapters.go:11",
+    "fields": 1,
+    "methods": 5,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/calc",
+    "name": "Calculator",
+    "pos": "internal/calc/tool.go:19",
+    "fields": 1,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/rnnt",
+    "name": "Beam",
+    "pos": "internal/audio/rnnt/beam.go:15",
+    "fields": 7,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.76,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/events",
+    "name": "Events",
+    "pos": "internal/events/tool.go:49",
+    "fields": 2,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.83,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/tracing",
+    "name": "traceHandler",
+    "pos": "internal/tracing/tracing.go:211",
+    "fields": 1,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/events",
+    "name": "Client",
+    "pos": "internal/events/sources.go:46",
+    "fields": 6,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 1.11,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "OggMuxer",
+    "pos": "internal/speech/ogg.go:77",
+    "fields": 7,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.62,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/currency",
+    "name": "Rates",
+    "pos": "internal/currency/currency.go:21",
+    "fields": 8,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.96,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/alsa",
+    "name": "Playback",
+    "pos": "internal/audio/alsa/stub.go:25",
+    "fields": 2,
+    "methods": 4,
+    "lcom4": 4,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 4
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "timers",
+    "pos": "internal/hub/timers.go:19",
+    "fields": 2,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hass",
+    "name": "wsConn",
+    "pos": "internal/hass/ws.go:39",
+    "fields": 2,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.67,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "rings",
+    "pos": "internal/hub/alarms.go:45",
+    "fields": 2,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.33,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/mcpreg",
+    "name": "Server",
+    "pos": "internal/mcpreg/mcpreg.go:37",
+    "fields": 19,
+    "methods": 4,
+    "lcom4": 2,
+    "lcom_hs": 0.93,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/audio/biotraits",
+    "name": "Classifier",
+    "pos": "internal/audio/biotraits/biotraits.go:65",
+    "fields": 5,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.6,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/auth",
+    "name": "limiter",
+    "pos": "internal/auth/limiter.go:18",
+    "fields": 2,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.33,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "spotterAdapter",
+    "pos": "cmd/cheshire-audiod/adapters.go:23",
+    "fields": 3,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.78,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "turnReport",
+    "pos": "internal/hub/turnreport.go:26",
+    "fields": 31,
+    "methods": 4,
+    "lcom4": 3,
+    "lcom_hs": 1.24,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 3
+  },
+  {
+    "pkg": "internal/audio/ecapa",
+    "name": "Voiceprints",
+    "pos": "internal/audio/ecapa/identify.go:10",
+    "fields": 3,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.67,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "Speaches",
+    "pos": "internal/speech/speaches.go:24",
+    "fields": 7,
+    "methods": 4,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "cmd/cheshire-hub",
+    "name": "stateSource",
+    "pos": "cmd/cheshire-hub/state.go:51",
+    "fields": 3,
+    "methods": 4,
+    "lcom4": 2,
+    "lcom_hs": 0.89,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "AliasCommander",
+    "pos": "internal/agent/alias.go:32",
+    "fields": 4,
+    "methods": 4,
+    "lcom4": 1,
+    "lcom_hs": 0.92,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/heal",
+    "name": "Monitor",
+    "pos": "internal/audio/heal/monitor.go:30",
+    "fields": 4,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-hub",
+    "name": "hubGuard",
+    "pos": "cmd/cheshire-hub/userhub.go:25",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "Config",
+    "pos": "internal/hub/config.go:46",
+    "fields": 41,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 1.43,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/settings",
+    "name": "Key",
+    "pos": "internal/settings/catalog.go:57",
+    "fields": 10,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 1.15,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "envelope",
+    "pos": "internal/hub/endspeech.go:117",
+    "fields": 4,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "endSilence",
+    "pos": "internal/hub/endspeech.go:61",
+    "fields": 9,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.67,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "voiceprintWorker",
+    "pos": "cmd/cheshire-audiod/voiceprint.go:76",
+    "fields": 8,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "fileVoices",
+    "pos": "internal/hub/voices.go:116",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/alsa",
+    "name": "Library",
+    "pos": "internal/audio/alsa/stub.go:16",
+    "fields": 0,
+    "methods": 3,
+    "lcom4": 3,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 3,
+    "lcom4_core": 3
+  },
+  {
+    "pkg": "internal/station/supervisor",
+    "name": "execProcess",
+    "pos": "internal/station/supervisor/exec.go:43",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "noiseReducer",
+    "pos": "cmd/cheshire-audiod/noise_reducer.go:76",
+    "fields": 14,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 1.14,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/telemetry",
+    "name": "modelGauges",
+    "pos": "internal/telemetry/station_models.go:35",
+    "fields": 5,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "liveStream",
+    "pos": "internal/hub/livestream.go:33",
+    "fields": 4,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.25,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "liveWriter",
+    "pos": "internal/hub/livestream.go:165",
+    "fields": 6,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "musicStations",
+    "pos": "internal/hub/musicstations.go:23",
+    "fields": 1,
+    "methods": 3,
+    "lcom4": 2,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/audio/rnnt",
+    "name": "Dictionary",
+    "pos": "internal/audio/rnnt/dictionary.go:16",
+    "fields": 1,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub/hamqtt",
+    "name": "pahoBroker",
+    "pos": "internal/hub/hamqtt/client.go:207",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/logforward",
+    "name": "Tee",
+    "pos": "internal/station/logforward/logforward.go:142",
+    "fields": 3,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "AlarmCommander",
+    "pos": "internal/agent/stationtools/alarm.go:22",
+    "fields": 6,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.92,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "HomeControl",
+    "pos": "internal/agent/homecontrol.go:37",
+    "fields": 3,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.83,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/rnnt",
+    "name": "Greedy",
+    "pos": "internal/audio/rnnt/greedy.go:35",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "sentenceStream",
+    "pos": "internal/agent/sentences.go:14",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/ipc",
+    "name": "Client",
+    "pos": "internal/station/ipc/ipc.go:115",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 2,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/audio/spectrum",
+    "name": "Analyzer",
+    "pos": "internal/audio/spectrum/spectrum.go:30",
+    "fields": 17,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.74,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/llm",
+    "name": "llmCall",
+    "pos": "internal/agent/llm/trace.go:63",
+    "fields": 6,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.83,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/llm",
+    "name": "streamAccumulator",
+    "pos": "internal/agent/llm/chatstream.go:121",
+    "fields": 7,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "turnDump",
+    "pos": "cmd/cheshire-audiod/turndump.go:85",
+    "fields": 8,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "ReminderCommander",
+    "pos": "internal/agent/stationtools/alarm.go:133",
+    "fields": 5,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.9,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/stats",
+    "name": "Step",
+    "pos": "internal/audio/stats/stats.go:224",
+    "fields": 3,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/mcpreg",
+    "name": "MemStore",
+    "pos": "internal/mcpreg/memstore.go:11",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/yevil",
+    "name": "MultiConf",
+    "pos": "internal/audio/yevil/stub.go:19",
+    "fields": 0,
+    "methods": 3,
+    "lcom4": 3,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 3,
+    "lcom4_core": 3
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "TTSSession",
+    "pos": "internal/speech/tts.go:107",
+    "fields": 4,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/turnmeta",
+    "name": "Turn",
+    "pos": "internal/turnmeta/turnmeta.go:17",
+    "fields": 8,
+    "methods": 3,
+    "lcom4": 3,
+    "lcom_hs": 1.31,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 3
+  },
+  {
+    "pkg": "internal/audio/turn",
+    "name": "Preroll",
+    "pos": "internal/audio/turn/frames.go:66",
+    "fields": 2,
+    "methods": 3,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "openAISession",
+    "pos": "internal/speech/openai_tts.go:64",
+    "fields": 1,
+    "methods": 3,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/mcpreg",
+    "name": "MemToolSwitches",
+    "pos": "internal/mcpreg/memstore.go:55",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/providers",
+    "name": "NotConfiguredSTT",
+    "pos": "internal/providers/speech.go:179",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "OpenAITTS",
+    "pos": "internal/speech/openai_tts.go:29",
+    "fields": 6,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 2,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/providers",
+    "name": "NotConfiguredTTS",
+    "pos": "internal/providers/speech.go:188",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/providers",
+    "name": "TTSConfig",
+    "pos": "internal/providers/speech.go:88",
+    "fields": 8,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "TTS",
+    "pos": "internal/speech/tts.go:27",
+    "fields": 6,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "wsSynthesizer",
+    "pos": "internal/speech/provider.go:66",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/speech",
+    "name": "resampler",
+    "pos": "internal/speech/resample.go:11",
+    "fields": 5,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.6,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "Drawing",
+    "pos": "internal/agent/stationtools/draw.go:65",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "displayTools",
+    "pos": "internal/agent/stationtools/draw.go:201",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "Display",
+    "pos": "internal/agent/stationtools/display.go:18",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/spotify",
+    "name": "SearchItem",
+    "pos": "internal/spotify/spotify.go:85",
+    "fields": 4,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1.25,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "People",
+    "pos": "internal/agent/stationtools/schedule.go:47",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "TimerCommander",
+    "pos": "internal/agent/stationtools/timer.go:20",
+    "fields": 5,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/bct3236",
+    "name": "Device",
+    "pos": "internal/station/bct3236/bct3236.go:129",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/bct3236",
+    "name": "i2cBus",
+    "pos": "internal/station/bct3236/bct3236.go:83",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/llm",
+    "name": "callIDs",
+    "pos": "internal/agent/llm/claude_request.go:214",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.5,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "Tavily",
+    "pos": "internal/agent/tavily.go:22",
+    "fields": 4,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/input",
+    "name": "gestureDetector",
+    "pos": "internal/station/input/detector.go:33",
+    "fields": 6,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/mcpclient",
+    "name": "toolset",
+    "pos": "internal/mcpclient/tools.go:134",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 1,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/mcpclient",
+    "name": "Sources",
+    "pos": "internal/mcpclient/api.go:29",
+    "fields": 8,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1.38,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/ipc",
+    "name": "Server",
+    "pos": "internal/station/ipc/ipc.go:146",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/ipc",
+    "name": "Conn",
+    "pos": "internal/station/ipc/ipc.go:30",
+    "fields": 3,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.67,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "StopwatchCommander",
+    "pos": "internal/agent/stationtools/timer.go:104",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/leds",
+    "name": "fileFramebuffer",
+    "pos": "internal/station/leds/leds.go:94",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent/stationtools",
+    "name": "VolumeCommander",
+    "pos": "internal/agent/stationtools/volume.go:17",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/leds",
+    "name": "Spectrum",
+    "pos": "internal/station/leds/equalizer.go:14",
+    "fields": 4,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub/music",
+    "name": "procLog",
+    "pos": "internal/hub/music/proclog.go:23",
+    "fields": 5,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub/music",
+    "name": "FileTokens",
+    "pos": "internal/hub/music/auth.go:84",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/agent",
+    "name": "turn",
+    "pos": "internal/agent/run.go:37",
+    "fields": 8,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/session",
+    "name": "connPath",
+    "pos": "internal/station/session/session.go:392",
+    "fields": 5,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/alsa",
+    "name": "Config",
+    "pos": "internal/audio/alsa/alsa.go:69",
+    "fields": 7,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "enrollments",
+    "pos": "internal/hub/speaker.go:78",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/supervisor",
+    "name": "realClock",
+    "pos": "internal/station/supervisor/supervisor.go:41",
+    "fields": 0,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "dndWindow",
+    "pos": "internal/hub/dnd.go:179",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "wakeArbiter",
+    "pos": "internal/hub/arbiter.go:68",
+    "fields": 5,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.8,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/timers",
+    "name": "Store",
+    "pos": "internal/station/timers/store.go:45",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "historyRing",
+    "pos": "internal/hub/uplink_telemetry.go:143",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/station/timers",
+    "name": "RealClock",
+    "pos": "internal/station/timers/scheduler.go:28",
+    "fields": 0,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/audio/models",
+    "name": "Issue",
+    "pos": "internal/audio/models/models.go:67",
+    "fields": 3,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.67,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "dumpTrack",
+    "pos": "cmd/cheshire-audiod/turndump.go:46",
+    "fields": 7,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.86,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "socketServer",
+    "pos": "cmd/cheshire-audiod/ipcsrv.go:23",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/store",
+    "name": "SecretBox",
+    "pos": "internal/store/secret.go:35",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "vqeOutputs",
+    "pos": "cmd/cheshire-audiod/vqe_outputs.go:12",
+    "fields": 4,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/store",
+    "name": "TargetState",
+    "pos": "internal/store/copy.go:49",
+    "fields": 3,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1.33,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "controlQueue",
+    "pos": "cmd/cheshire-audiod/control.go:19",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "cmd/cheshire-audiod",
+    "name": "asrWorker",
+    "pos": "cmd/cheshire-audiod/asr.go:39",
+    "fields": 5,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.8,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/opus",
+    "name": "Decoder",
+    "pos": "internal/audio/opus/stub.go:15",
+    "fields": 0,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "internal/audio/output",
+    "name": "VolumeStore",
+    "pos": "internal/audio/output/volume.go:16",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "logRing",
+    "pos": "internal/hub/uplink_telemetry.go:60",
+    "fields": 4,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/telemetry",
+    "name": "opsInstruments",
+    "pos": "internal/telemetry/ops.go:11",
+    "fields": 12,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.75,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/telemetry",
+    "name": "stationInstruments",
+    "pos": "internal/telemetry/station.go:19",
+    "fields": 33,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.06,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "convMemo",
+    "pos": "internal/hub/persona.go:84",
+    "fields": 3,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 0.33,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "fileOwners",
+    "pos": "internal/hub/owners.go:70",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "sessionPort",
+    "pos": "internal/hub/musicstations.go:45",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "fallbackCounts",
+    "pos": "internal/hub/fallback.go:13",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "Service",
+    "pos": "internal/hub/service.go:16",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/hub",
+    "name": "selfTestState",
+    "pos": "internal/hub/selftest.go:67",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/currency",
+    "name": "Tool",
+    "pos": "internal/currency/currency.go:205",
+    "fields": 1,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "internal/audio/yevil",
+    "name": "SpotterConf",
+    "pos": "internal/audio/yevil/stub.go:17",
+    "fields": 0,
+    "methods": 2,
+    "lcom4": 2,
+    "lcom_hs": -1,
+    "methods_touching_no_field": 2,
+    "lcom4_core": 2
+  },
+  {
+    "pkg": "cmd/alice-agent",
+    "name": "Request",
+    "pos": "cmd/alice-agent/alice.go:32",
+    "fields": 3,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": 1.33,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  },
+  {
+    "pkg": "tools/speech-eval",
+    "name": "sttClient",
+    "pos": "tools/speech-eval/main.go:292",
+    "fields": 2,
+    "methods": 2,
+    "lcom4": 1,
+    "lcom_hs": -0,
+    "methods_touching_no_field": 0,
+    "lcom4_core": 1
+  }
+]

@@ -1,0 +1,23 @@
+../../internal/agent/env_model.go:9:2: import 'github.com/alice-and-cheshire/cheshire/internal/providers' is not allowed from list 'agent': the model is injected (agent.Config.Model); building it is composition (cmd/) (depguard)
+	"github.com/alice-and-cheshire/cheshire/internal/providers"
+	^
+../../internal/agent/stationtools/draw.go:21:2: import 'github.com/alice-and-cheshire/cheshire/internal/station/clock' is not allowed from list 'agent': station-side code; shared display rules belong in a shared package (plan step 3) (depguard)
+	"github.com/alice-and-cheshire/cheshire/internal/station/clock"
+	^
+../../internal/anekdot/anekdot.go:26:2: import 'github.com/alice-and-cheshire/cheshire/internal/speech' is not allowed from list 'integrations': text helpers live in internal/rutext (plan step 2), not in the speech client (depguard)
+	"github.com/alice-and-cheshire/cheshire/internal/speech"
+	^
+../../internal/hub/config.go:20:2: import 'github.com/alice-and-cheshire/cheshire/internal/providers' is not allowed from list 'hub': the hub gets STT/TTS/LLM and their status injected; it does not build them (depguard)
+	"github.com/alice-and-cheshire/cheshire/internal/providers"
+	^
+../../internal/hub/config_speech.go:14:2: import 'github.com/alice-and-cheshire/cheshire/internal/providers' is not allowed from list 'hub': the hub gets STT/TTS/LLM and their status injected; it does not build them (depguard)
+	"github.com/alice-and-cheshire/cheshire/internal/providers"
+	^
+../../internal/hub/endspeech.go:21:2: import 'github.com/alice-and-cheshire/cheshire/internal/audio/vad' is not allowed from list 'hub': audio-side code; shared DSP belongs in a shared package (plan step 3) (depguard)
+	"github.com/alice-and-cheshire/cheshire/internal/audio/vad"
+	^
+../../internal/hub/selftest.go:19:2: import 'github.com/alice-and-cheshire/cheshire/internal/providers' is not allowed from list 'hub': the hub gets STT/TTS/LLM and their status injected; it does not build them (depguard)
+	"github.com/alice-and-cheshire/cheshire/internal/providers"
+	^
+7 issues:
+* depguard: 7

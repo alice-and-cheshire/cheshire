@@ -1,0 +1,11 @@
+.git
+docs
+**/*.md
+firmware/blobs
+# The UI build on the host and its dependencies: the image gets the already built internal/hub/ui/dist.
+web/node_modules
+# Build directory: rootfs, bundles, signing key. Only Soloist is needed (cmd/cheshire-hub/Dockerfile).
+out/*
+!out/soloist
+# Settings and secrets of the local compose.
+.env

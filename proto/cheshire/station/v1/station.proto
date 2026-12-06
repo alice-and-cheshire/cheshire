@@ -1,0 +1,625 @@
+syntax = "proto3";
+
+// Station ↔ hub. A station dials the hub and keeps one bidirectional stream
+// open: control, events, telemetry and audio in both directions share it.
+// Draft v1, see docs/design.md §6.
+package cheshire.station.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1;stationv1";
+
+service StationService {
+  // Connect is the station session. The first uplink message must be Hello,
+  // the first downlink message is Welcome. The device token travels in the
+  // "authorization: Bearer <token>" header.
+  //
+  // Pairing: a station that sets Hello.pairing and has no token the hub
+  // accepts (none yet, or a revoked one) gets PairingCode instead of Welcome.
+  // The stream then carries nothing but PairingCode repeats until an admin
+  // approves the code in the hub UI: the hub sends StationToken and ends the
+  // stream, and the station reconnects with the new token. A code expires
+  // after PairingCode.valid_for; the hub ends the stream and the station
+  // reconnects for a new one.
+  rpc Connect(stream Uplink) returns (stream Downlink);
+}
+
+message Uplink {
+  oneof msg {
+    Hello hello = 1;
+    AudioFrame audio = 2;
+    Event event = 3;
+    CommandResult result = 4;
+    Telemetry telemetry = 5;
+    LogBatch logs = 6;
+  }
+}
+
+message Downlink {
+  oneof msg {
+    Welcome welcome = 1;
+    AudioFrame audio = 2;
+    Command command = 3;
+    DisplayShow display = 4;
+    // Only on a pairing stream, in place of Welcome; repeated with the same
+    // code when the hub has its spoken form ready.
+    PairingCode pairing = 5;
+    // The station's new token at the end of a pairing stream. The station
+    // keeps it for the next connection. Stations also accept it in a live
+    // session, but the hub never sends it there: a rotated token is shown to
+    // the admin and the session on the old token is ended.
+    StationToken token = 6;
+  }
+}
+
+// DisplayShow is a frame for the clock's segment display (Midi: 4 digits,
+// a colon, a degree sign; Capabilities.clock_display). It is shown over
+// the clock for the given time, then the clock comes back.
+message DisplayShow {
+  string text = 1;       // glyphs: digits, letters (Latin/transliteration), ' ', ':', '-', '°'
+  bool scroll = 2;      // scrolling text: a window of 4 digit places moves over the text
+  string animation = 4;  // a small dot picture: rain|snow|sun|pulse; empty means none
+  int32 duration_ms = 3; // how long to show it; 0 means until the next command
+  repeated DisplayFrame frames = 5; // a drawing: one frame stays, several loop
+  int32 frame_ms = 6;    // period of a drawing frame; 0 means the normal display tick
+  // Not a new frame but the end of the drawing: it goes dark after duration_ms (0 means at once).
+  // The text and the other display commands are not affected.
+  bool expire = 7;
+}
+
+// DisplayFrame is a frame of a drawing: names of the lit segments (clock.Segments, for example
+// a1, g4, deg). A name this station does not have lights nothing.
+message DisplayFrame {
+  repeated string segments = 1;
+}
+
+// --- Handshake -------------------------------------------------------------
+
+message Hello {
+  string device_id = 1; // serial number, e.g. R00000000TEST1
+  string platform = 2; // "cucumber"
+  string firmware_version = 3; // app bundle version
+  string rootfs_version = 4;
+  string boot_id = 5; // changes on every boot: tells reconnects from reboots
+  Capabilities capabilities = 6;
+  // The station can be paired from the hub UI: without a token the hub
+  // accepts it asks for a PairingCode instead of being refused, and it takes
+  // StationToken in a live session. Old stations leave it false and are
+  // refused as before.
+  bool pairing = 7;
+  // Hardware model from the device tree, for the "waiting for pairing" list;
+  // empty when unknown.
+  string model = 8;
+}
+
+// PairingCode — what the station shows and says until an admin approves it.
+message PairingCode {
+  string code = 1; // 6 digits
+  google.protobuf.Duration valid_for = 2; // from now: speaker clocks may be wrong
+  // The code spoken by the hub's TTS (PCM, voice_format); empty when the hub
+  // has no voice. The station plays it on arrival and on a button press.
+  bytes voice = 3;
+  Format voice_format = 4;
+}
+
+// StationToken — the station's token from now on (Downlink.token).
+message StationToken {
+  string token = 1;
+  string station_name = 2;
+  string room = 3;
+}
+
+message Capabilities {
+  repeated Codec uplink_codecs = 1;
+  repeated Codec downlink_codecs = 2;
+  repeated string wake_words = 3; // what the station can listen for
+  bool clock_display = 4;
+}
+
+message Welcome {
+  string station_name = 1;
+  string room = 2;
+  Format uplink_format = 3; // what the station must send
+  StationConfig config = 4;
+  google.protobuf.Timestamp server_time = 5;
+}
+
+message StationConfig {
+  string wake_word = 1;
+  float wake_sensitivity = 2; // 0..1, engine-specific mapping
+  google.protobuf.Duration followup_window = 3; // listen without a wake word after an answer
+  google.protobuf.Duration max_utterance = 4;
+  uint32 default_volume = 5; // 0..100
+}
+
+// --- Audio -----------------------------------------------------------------
+
+enum Codec {
+  CODEC_UNSPECIFIED = 0;
+  CODEC_PCM_S16LE = 1;
+  CODEC_OPUS = 2; // raw Opus packets, one per frame, no container
+}
+
+message Format {
+  Codec codec = 1;
+  uint32 sample_rate = 2;
+  uint32 channels = 3;
+  uint32 frame_ms = 4;
+}
+
+// AudioFrame belongs to a stream announced earlier: uplink streams by
+// Event.WakeDetected / Event.ListeningStarted, downlink streams by
+// Command.PlayStream. Kept small on purpose, it is sent every 20 ms.
+message AudioFrame {
+  uint32 stream_id = 1;
+  uint32 seq = 2;
+  bytes data = 3;
+  bool last = 4; // no more frames for this stream
+  // Frame RMS in int16 units, the same as in the station's VAD. 0 = not
+  // measured (preroll frames, old audiod): the hub's end-of-phrase detector
+  // skips such frames. Needed for the end-of-utterance decision on the hub
+  // (docs/plan.md, phase 5): the station streams, the hub closes the turn on silence.
+  uint32 vad_rms = 5;
+}
+
+enum Channel {
+  CHANNEL_UNSPECIFIED = 0;
+  CHANNEL_TTS = 1; // ducks media
+  CHANNEL_EARCON = 2;
+  CHANNEL_MEDIA = 3;
+  CHANNEL_ALERT = 4; // alarms and timers: plays over everything
+}
+
+// --- Station → hub ---------------------------------------------------------
+
+enum State {
+  STATE_UNSPECIFIED = 0;
+  STATE_IDLE = 1;
+  STATE_LISTENING = 2;
+  STATE_THINKING = 3;
+  STATE_SPEAKING = 4;
+  STATE_MUTED = 5;
+  STATE_ERROR = 6;
+}
+
+message Event {
+  google.protobuf.Timestamp at = 1;
+  oneof kind {
+    WakeDetected wake = 2;
+    ListeningStarted listening = 3;
+    SpeechEnded speech_ended = 4;
+    StateChanged state = 5;
+    ButtonPressed button = 6;
+    PlaybackFinished playback_finished = 7;
+    TimerFired timer_fired = 8;
+    VolumeChanged volume = 9;
+    StopwatchStopped stopwatch = 10; // a new field old versions did not have: safe
+    TimersListed timers = 11; // stations send it on Connect: the hub keeps the list
+    VoiceCommand voice_command = 12; // local remote: a word of the command model
+    AlarmStopped alarm_stopped = 13;
+  }
+}
+
+// VoiceCommand is a word recognised by the local command model
+// (spotter_models/command, the stock remote): «дальше»/«громче»/«стоп»...
+// Caught on the station WITHOUT a turn to the cloud (a noise-robust model);
+// the hub executes it: media through the Web API on the station's soloist device,
+// volume has already been applied locally by the station (the event is for HA).
+message VoiceCommand {
+  // next | prev | pause | resume | stop | louder | quieter | like | dislike
+  string command = 1;
+  // the phrase as recognised (words.txt), for diagnostics
+  string phrase = 2;
+}
+
+// A turn starts with a wake word; its audio (pre-roll included) follows on
+// stream_id in `format`.
+message WakeDetected {
+  uint32 turn_id = 1;
+  uint32 stream_id = 2;
+  Format format = 3;
+  string wake_word = 4;
+  float score = 5;
+  float direction_deg = 6; // DoA from VQE when available
+  google.protobuf.Duration preroll = 7;
+  bool barge_in = 8; // heard while the station was speaking
+  // Local counter-activation (client_fallback from libyandex_evil) on the confirmed
+  // word: higher means the voice is louder and closer; the station-type correction makes the number
+  // comparable between the Midi and the Mini (which of the neighbouring stations answers). Absent: not
+  // computed (turned off, model error, a word without full confirmation).
+  optional float ca_score = 9;
+}
+
+// A turn without a wake word: follow-up window, button, StartListening.
+message ListeningStarted {
+  uint32 turn_id = 1;
+  uint32 stream_id = 2;
+  Format format = 3;
+  ListenReason reason = 4;
+}
+
+enum ListenReason {
+  LISTEN_REASON_UNSPECIFIED = 0;
+  LISTEN_REASON_FOLLOWUP = 1;
+  LISTEN_REASON_BUTTON = 2;
+  LISTEN_REASON_HUB = 3;
+}
+
+message SpeechEnded {
+  uint32 turn_id = 1;
+  EndReason reason = 2;
+  // Opt-in local RNNT. Empty = use the regular Whisper on the hub.
+  string transcript = 3;
+  // Which detector closed the turn: rms_vad | neural_vad | intonation | hub | max_length | no_speech | cancelled.
+  string detector = 4;
+  google.protobuf.Duration duration = 5; // from the turn opening to its end
+  uint32 frames = 6; // how many frames went upstream
+  google.protobuf.Duration rnnt_decode = 7; // 0 means RNNT did not run
+  // Voiceprint of the utterance (ECAPA, L2-normalised, float32 LE): who spoke.
+  // Empty: no model, speech shorter than the threshold, or voiceprints are off.
+  bytes voiceprint = 8;
+  // Gender and age from the voiceprint (the stock bio_lingware classifiers). Absent:
+  // no model, turned off, speech shorter than the threshold, or no voiceprint computed.
+  SpeakerTraits traits = 9;
+  // How the turn's upstream sound was processed: "" means not at all (the AEC channel as is),
+  // blend means half and half with the VQE neural noise suppressor, wet means the noise suppressor only.
+  string speech_enhancement = 10;
+  // What computed the voiceprint: voiceprints of different versions have the same length (512) but are not comparable;
+  // the hub compares and averages only with profiles of the same version. "" means firmware before
+  // 2026-11-29 (the ECAPA head over the mean frame).
+  string voiceprint_model = 11;
+}
+
+// SpeakerTraits are the scores of the stock age/gender classifiers on the voiceprint of one
+// utterance. Only a soft hint for an unknown voice: a known profile matters more.
+message SpeakerTraits {
+  float child_score = 1; // sigmoid age_classifier, P(child); > threshold (0.6) means a child
+  float female_score = 2; // sigmoid gender_classifier, P(female); > threshold (0.55) means a woman
+  bool child = 3;
+  bool female = 4;
+  bool adult_confident = 5; // child_score < confidence_threshold (0.25): confidently adult
+  string model_version = 6; // "next-age-0.2-thr60+next-gender-0.2"
+}
+
+enum EndReason {
+  END_REASON_UNSPECIFIED = 0;
+  END_REASON_SILENCE = 1; // VAD: end of phrase
+  END_REASON_NO_SPEECH = 2; // nothing was said
+  END_REASON_MAX_LENGTH = 3;
+  END_REASON_CANCELLED = 4; // button, mute
+  END_REASON_HUB_SILENCE = 5; // the hub closed the turn on silence (whichever fired first)
+}
+
+message StateChanged {
+  State state = 1;
+}
+
+message ButtonPressed {
+  string button = 1; // "action", "volume_up", "volume_down", "mute", "touch"
+  Gesture gesture = 2;
+}
+
+enum Gesture {
+  GESTURE_UNSPECIFIED = 0;
+  GESTURE_PRESS = 1;
+  GESTURE_LONG = 2;
+  GESTURE_DOUBLE = 3;
+}
+
+message PlaybackFinished {
+  uint32 stream_id = 1;
+  bool interrupted = 2;
+  // The stream was removed because data stopped coming (the station's watchdog), not by a command or the stop word.
+  // The person stopped nothing: the source should not be paused but waited for.
+  bool starved = 3;
+}
+
+message TimerFired {
+  string timer_id = 1;
+  string label = 2;
+  string kind = 3; // timer | alarm | reminder: the hub picks the spoken text
+  // The station rings by itself (a local signal, no hub and no TTS) until stopped
+  // or until the ceiling is reached; the hub may speak a caption over it. Old stations: false.
+  bool ringing = 4;
+  bool snoozed = 5; // this is a repeated ring after a snooze
+}
+
+// AlarmStopped: the ring ended: stopped, snoozed, or the ceiling was reached.
+message AlarmStopped {
+  string timer_id = 1;
+  string kind = 2;
+  bool snoozed = 3;
+  string by = 4; // button | voice | hub | timeout
+  google.protobuf.Timestamp next = 5; // when it rings again (snooze or repeat); empty means never
+}
+
+message VolumeChanged {
+  uint32 level = 1; // 0..100
+  bool muted = 2;
+}
+
+message CommandResult {
+  uint64 command_id = 1;
+  bool ok = 2;
+  string error = 3;
+}
+
+message Telemetry {
+  int32 wifi_rssi_dbm = 1;
+  float soc_temp_c = 2;
+  float cpu_load = 3;
+  uint64 mem_available_bytes = 4;
+  float illuminance_lux = 5;
+  google.protobuf.Duration uptime = 6;
+  uint32 false_wakes = 7; // wakes with END_REASON_NO_SPEECH since the last report
+  // New numbers only at the end: old stations simply do not send these fields.
+  float wifi_rx_mbps = 8; // iw link: current receive rate
+  float wifi_tx_mbps = 9; // iw link: current transmit rate
+  uint64 wifi_tx_retries = 10; // iw station dump: accumulated driver retries
+  uint64 wifi_tx_failed = 11; // iw station dump: accumulated failed sends
+  // uptime (6) is the lifetime of cheshired; system_uptime is /proc/uptime, it shows reboots.
+  google.protobuf.Duration system_uptime = 12;
+  float cpu_percent = 13; // /proc/stat over the report interval, all cores, 0..100; cpu_load (3) is the 1 min loadavg
+  uint64 data_free_bytes = 14; // statfs /data: logs and models live there
+  uint64 data_total_bytes = 15;
+  repeated ProcessStats processes = 16; // cheshired, cheshire-audiod, logrotated
+  AudioStats audio = 17; // the last snapshot from audiod; empty if audiod is not connected
+  repeated ModelStatus models = 18; // what audiod attached at start
+  bool muted = 19;
+  uint32 volume = 20; // 0..100
+  // Session counters accumulated since cheshired started: the hub takes the difference.
+  uint32 hub_reconnects = 21;
+  uint32 audiod_restarts = 22; // how many times the connection to audiod was lost
+  uint64 uplink_dropped = 23; // frames/events dropped from the queue or the journal
+  uint64 logs_dropped = 24; // log lines that did not fit into a batch
+  string update_state = 25; // idle | downloading | trial | confirmed | rolled_back | failed
+  float illuminance_raw = 26; // raw sensor value: 0 lx in the dark is a measurement too
+  bool illuminance_present = 27; // the sensor exists (Midi); the Mini has none
+}
+
+// ProcessStats is one firmware process from /proc/<pid>.
+message ProcessStats {
+  string name = 1;
+  uint64 rss_bytes = 2;
+  float cpu_percent = 3; // over the report interval
+  google.protobuf.Duration uptime = 4;
+  uint32 threads = 5;
+}
+
+// AudioStats is the state of the cheshire-audiod audio path. Counters accumulate since
+// audiod started (started_at is the epoch: a change means a reset), the rest is a snapshot
+// of the last diagnostic window (~10 s).
+message AudioStats {
+  google.protobuf.Timestamp started_at = 1;
+  // capture
+  float chunks_per_sec = 2;
+  uint64 xruns = 3;
+  uint64 lost_chunks = 4;
+  uint32 backlog_max = 5;
+  float tick_avg_ms = 6;
+  float tick_max_ms = 7;
+  float vqe_ms = 8;
+  float spotter_ms = 9;
+  float stopword_ms = 10;
+  // levels, int16 RMS
+  float mic_rms = 11;
+  float speaker_rms = 12;
+  float aec_rms = 13;
+  float noise_floor = 14;
+  repeated float mic_health = 15; // YandexVqeC_GetMicHealthConfidences, 0..1 per microphone
+  bool carrier_alive = 16; // Mini: the PDM carrier on the reference channels
+  uint32 heals = 17; // capture self-heals (reopen/exit) over the life of the rootfs session
+  // delivery to the spotters and upstream
+  uint64 spotter_submitted = 18;
+  uint64 spotter_dropped = 19;
+  uint64 stopword_submitted = 20;
+  uint64 stopword_dropped = 21;
+  uint64 emit_dropped = 22; // events/frames that did not fit into the queue to cheshired
+  // counters by key
+  map<string, uint64> wakes = 23; // confirmed wakes by word: alisa, yandex, yasmina
+  map<string, uint64> wake_subhits = 24; // first stage without confirmation
+  map<string, uint64> turn_ends = 25; // what closed the turn: rms_vad, neural_vad, intonation, hub, max_length, no_speech, cancelled
+  map<string, uint64> voice_commands = 26; // remote word: next, louder, stop...
+  map<string, uint64> faults = 27; // by component
+  uint64 interruptions = 28; // TTS/media interrupted by the stop word or intonation
+  // output
+  uint64 streams_reaped = 29; // the watchdog removed a stream without data
+  uint64 playback_errors = 30; // ALSA open/write errors
+  uint64 playback_underruns = 31;
+  uint32 active_streams = 32;
+  // local ASR
+  uint64 rnnt_decodes = 33;
+  uint64 rnnt_failures = 34;
+  float rnnt_last_ms = 35;
+  float doa_last_deg = 36;
+  // voiceprint and gender/age from it
+  uint64 voiceprints = 37;
+  uint64 voiceprint_failures = 38; // error, timeout, thread busy
+  float voiceprint_last_ms = 39;
+  uint64 speaker_traits = 40;
+  uint64 speaker_traits_failures = 41;
+  // VQE neural noise suppressor on the turn's sound
+  uint64 nr_turns = 42;
+  uint64 nr_failures = 43; // errors after which the noise suppressor is off until a restart
+  float nr_tick_ms = 44; // mean audio thread tick in turns with the noise suppressor, over the window
+  // passive ultrasound meter (Midi, 96 kHz capture)
+  repeated float ultrasound_band_db = 45; // 18-23, 23-30, 30-45 kHz relative to 2-8 kHz, dB, mean over the window
+  float ultrasound_peak_hz = 46; // the most pronounced peak above 18 kHz in the window; 0 means there was no tone
+  uint64 ultrasound_tone_windows = 47; // 100 ms windows with a tone 15+ dB above its neighbours, since start
+  // counter-activation
+  uint64 ca_scores = 48;
+  uint64 ca_failures = 49;
+  float ca_last_score = 50;
+  map<string, uint64> wake_rejections = 51; // rejected wake words by reason: self_playback
+}
+
+// ModelStatus is one Alice model in audiod.
+message ModelStatus {
+  // alisa, yandex, yasmina, command, context:music, vad, intonation, intonation_interruption, rnnt,
+  // voiceprint, speaker-traits, noise-reducer, ultrasound, counteractivation, self-wake-guard
+  string name = 1;
+  // activation | command | vad | intonation | asr | voice-profile | noise-reducer | ultrasound | counteractivation
+  string family = 2;
+  ModelState state = 3;
+  string detail = 4; // model directory or error text
+}
+
+enum ModelState {
+  MODEL_STATE_UNSPECIFIED = 0;
+  MODEL_STATE_ACTIVE = 1;
+  MODEL_STATE_DISABLED = 2; // turned off by env
+  MODEL_STATE_ABSENT = 3; // no files on this platform
+  MODEL_STATE_FAILED = 4; // the files exist, loading failed
+}
+
+message LogBatch {
+  repeated LogLine lines = 1;
+}
+
+message LogLine {
+  google.protobuf.Timestamp at = 1;
+  string process = 2;
+  string level = 3;
+  string text = 4;
+}
+
+// --- Hub → station ---------------------------------------------------------
+
+message Command {
+  uint64 command_id = 1; // echoed in CommandResult
+  oneof kind {
+    PlayStream play = 2;
+    StopStream stop = 3;
+    StartListening listen = 4;
+    StopListening stop_listening = 5;
+    SetVolume volume = 6;
+    LedScene leds = 7;
+    SetTimer set_timer = 8;
+    CancelTimer cancel_timer = 9;
+    // 10–12 have been taken since the first version (configure/update/reboot): renumbering
+    // split the old stations on the wire: the hub sent update as 12, and the stock firmware
+    // decoded it as Reboot (found 2026-10-25; the station was saved only by
+    // a broken reboot()). New fields go only at the end.
+    StationConfig configure = 10;
+    UpdateAvailable update = 11;
+    Reboot reboot = 12;
+    StartStopwatch start_stopwatch = 13;
+    StopStopwatch stop_stopwatch = 14;
+    SetMute set_mute = 15;
+    AlarmControl alarm_control = 16; // stop or snooze a ringing alarm/timer
+  }
+}
+
+// AlarmControl says what to do with a ring: «Алиса, стоп», «отложи на 10 минут»,
+// the HA button. An empty timer_id means the one ringing now.
+message AlarmControl {
+  string timer_id = 1;
+  AlarmAction action = 2;
+  google.protobuf.Duration snooze = 3; // for SNOOZE; 0 means 9 minutes, as in the stock firmware
+}
+
+enum AlarmAction {
+  ALARM_ACTION_UNSPECIFIED = 0;
+  ALARM_ACTION_STOP = 1;
+  ALARM_ACTION_SNOOZE = 2;
+}
+
+// PlayStream announces a downlink stream; frames follow on stream_id.
+message PlayStream {
+  uint32 stream_id = 1;
+  Format format = 2;
+  Channel channel = 3;
+  uint32 turn_id = 4; // 0 when not part of a turn (announcements)
+}
+
+message StopStream {
+  uint32 stream_id = 1; // 0 = everything on the channel
+  Channel channel = 2;
+}
+
+message StartListening {
+  google.protobuf.Duration window = 1; // give up when nobody speaks
+  ListenReason reason = 2;
+}
+
+message StopListening {
+  uint32 turn_id = 1;
+  // Why we close: HUB_SILENCE means the hub decided the phrase has ended;
+  // 0/ABSENT (old hub, button) is treated by the station as CANCELLED.
+  EndReason reason = 2;
+}
+
+message SetVolume {
+  oneof change {
+    uint32 level = 1; // 0..100
+    int32 delta = 2;
+  }
+  optional bool muted = 3;
+}
+
+message LedScene {
+  string scene = 1; // "listening", "thinking", "speaking", "error", "notify", "off"
+  uint32 rgb = 2; // 0xRRGGBB, scene-specific
+  google.protobuf.Duration duration = 3; // 0 = until the next scene
+  // Scene of the next answer: replaces the normal one when the station starts speaking and is removed when it stops.
+  bool for_answer = 4;
+}
+
+message SetTimer {
+  string timer_id = 1;
+  string label = 2;
+  oneof when {
+    google.protobuf.Duration after = 3;
+    google.protobuf.Timestamp at = 4; // alarm
+  }
+  // timer | alarm | reminder: the station keeps alarms and reminders
+  // across reboots (persistence), timers it does not.
+  string kind = 5;
+  // Alarm repeat by weekday, ISO: 1 is Monday … 7 is Sunday.
+  // Empty means once. After ringing the station sets the next time itself (at is
+  // the time of day of the first ring in the station's time zone).
+  repeated uint32 weekdays = 6;
+}
+
+message CancelTimer {
+  string timer_id = 1; // empty = all
+}
+
+// Stopwatch: the station counts up on the display, and stop returns
+// elapsed in a StopwatchStopped event.
+message StartStopwatch {}
+message StopStopwatch {}
+
+// SetMute turns the station's microphone on/off (the button on the case and HA).
+message SetMute {
+  bool muted = 1;
+}
+
+message StopwatchStopped {
+  int32 elapsed_seconds = 1; // from start to stop
+}
+
+// TimersListed lists the station's active timers/alarms/reminders:
+// sent on Connect, so the hub answers «какие будильники?» from fresh data.
+message TimersListed {
+  repeated TimerInfo timers = 1;
+}
+
+message TimerInfo {
+  string id = 1;
+  string kind = 2; // timer | alarm | reminder
+  google.protobuf.Timestamp at = 3; // deadline (for timers: now + remaining)
+  string label = 4;
+  repeated uint32 weekdays = 5; // alarm repeat, like SetTimer.weekdays
+  bool ringing = 6; // ringing right now
+}
+
+message UpdateAvailable {
+  string version = 1;
+  string url = 2; // bundle on the hub
+  bytes sha256 = 3;
+  bytes signature = 4; // ed25519 over sha256
+}
+
+message Reboot {}

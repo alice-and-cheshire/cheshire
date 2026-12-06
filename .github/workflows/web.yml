@@ -1,0 +1,32 @@
+# Web UI: types (and the generated ones matching the Go structs), ESLint (react-hooks), tests,
+# and the committed build in internal/hub/ui/dist matching web/. Locally:
+# `make ui-types web && git diff --exit-code web/src/api/gen internal/hub/ui/dist`.
+name: web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: check, lint, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: generated UI API types are current
+        run: make ui-types && git diff --exit-code web/src/api/gen
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: make web
+      - name: committed build is current
+        run: git diff --exit-code internal/hub/ui/dist

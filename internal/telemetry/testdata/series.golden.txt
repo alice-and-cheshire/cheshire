@@ -1,0 +1,585 @@
+# HELP cheshire_ha_inventory_age_seconds Time since the last successful Home Assistant inventory refresh
+# TYPE cheshire_ha_inventory_age_seconds gauge
+cheshire_ha_inventory_age_seconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} X
+# HELP cheshire_ha_inventory_refreshes_total Home Assistant device inventory refreshes by outcome
+# TYPE cheshire_ha_inventory_refreshes_total counter
+cheshire_ha_inventory_refreshes_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",outcome="error"} 1
+cheshire_ha_inventory_refreshes_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",outcome="ok"} 1
+# HELP cheshire_hub_alarm_controls_total Stop and snooze commands the hub sent, by action and source
+# TYPE cheshire_hub_alarm_controls_total counter
+cheshire_hub_alarm_controls_total{action="snooze",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",source="voice",station="Спальня"} 1
+# HELP cheshire_hub_alarms_ringing Alarms, timers and reminders ringing on a station right now
+# TYPE cheshire_hub_alarms_ringing gauge
+cheshire_hub_alarms_ringing{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_alarms_stopped_total Ringing alarms that ended, by kind, who stopped them and whether snoozed
+# TYPE cheshire_hub_alarms_stopped_total counter
+cheshire_hub_alarms_stopped_total{by="unknown",kind="unknown",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",snoozed="false",station="Спальня"} 1
+cheshire_hub_alarms_stopped_total{by="voice",kind="alarm",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",snoozed="true",station="Спальня"} 1
+# HELP cheshire_hub_announcements_total Phrases spoken outside a turn, by kind
+# TYPE cheshire_hub_announcements_total counter
+cheshire_hub_announcements_total{kind="timer",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_child_mode_total Turns answered in child mode, by reason (profile, voice)
+# TYPE cheshire_hub_child_mode_total counter
+cheshire_hub_child_mode_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",reason="voice",station="Спальня"} 1
+# HELP cheshire_hub_dnd_active Do-not-disturb mode of a station: 1 on, 0 off
+# TYPE cheshire_hub_dnd_active gauge
+cheshire_hub_dnd_active{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_dnd_dropped_total Announcements and notifications dropped because of do-not-disturb, by kind
+# TYPE cheshire_hub_dnd_dropped_total counter
+cheshire_hub_dnd_dropped_total{kind="notify",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_false_wakes_total Wakes nobody followed with speech
+# TYPE cheshire_hub_false_wakes_total counter
+cheshire_hub_false_wakes_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 3
+# HELP cheshire_hub_followup_total Follow-up windows opened and used
+# TYPE cheshire_hub_followup_total counter
+cheshire_hub_followup_total{event="opened",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+cheshire_hub_followup_total{event="used",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_llm_duration_seconds Agent run time by model
+# TYPE cheshire_hub_llm_duration_seconds histogram
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="0.05"} 0
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="0.1"} 0
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="0.2"} 0
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="0.3"} 0
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="0.5"} 0
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="1"} 1
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="2"} 1
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="3"} 1
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="5"} 1
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="10"} 1
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="30"} 1
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="60"} 1
+cheshire_hub_llm_duration_seconds_bucket{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",le="+Inf"} 1
+cheshire_hub_llm_duration_seconds_sum{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1
+cheshire_hub_llm_duration_seconds_count{model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1
+# HELP cheshire_hub_llm_errors_total Failed agent runs by model
+# TYPE cheshire_hub_llm_errors_total counter
+cheshire_hub_llm_errors_total{model="unknown",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1
+# HELP cheshire_hub_llm_tokens_total LLM tokens used by voice turns
+# TYPE cheshire_hub_llm_tokens_total counter
+cheshire_hub_llm_tokens_total{kind="cached",model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 800
+cheshire_hub_llm_tokens_total{kind="input",model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1200
+cheshire_hub_llm_tokens_total{kind="output",model="claude-haiku-5-5",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 40
+# HELP cheshire_hub_local_intents_total Turns answered by Home Assistant local intents without the model
+# TYPE cheshire_hub_local_intents_total counter
+cheshire_hub_local_intents_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_noise_streams_total Noise streams started, by color
+# TYPE cheshire_hub_noise_streams_total counter
+cheshire_hub_noise_streams_total{color="pink",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_notifications_total Home Assistant notifications by outcome (spoken, dnd, failed, offline)
+# TYPE cheshire_hub_notifications_total counter
+cheshire_hub_notifications_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",outcome="spoken",station="Спальня"} 1
+# HELP cheshire_hub_personal_memory_total Personal memory changes by voice, by action (saved, forgotten)
+# TYPE cheshire_hub_personal_memory_total counter
+cheshire_hub_personal_memory_total{action="saved",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1
+# HELP cheshire_hub_phrase_cache_entries Fixed phrases in the cache, by state (cached, missing)
+# TYPE cheshire_hub_phrase_cache_entries gauge
+cheshire_hub_phrase_cache_entries{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="cached"} 20
+cheshire_hub_phrase_cache_entries{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="missing"} 2
+# HELP cheshire_hub_selftest_last_run_timestamp_seconds Unix time of the last self-test
+# TYPE cheshire_hub_selftest_last_run_timestamp_seconds gauge
+cheshire_hub_selftest_last_run_timestamp_seconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1.7e+09
+# HELP cheshire_hub_selftest_latency_seconds Duration of the last self-test stage
+# TYPE cheshire_hub_selftest_latency_seconds gauge
+cheshire_hub_selftest_latency_seconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="roundtrip"} 1
+cheshire_hub_selftest_latency_seconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="tts"} 0.3
+# HELP cheshire_hub_selftest_ok Last self-test result by stage (tts, stt, roundtrip): 1 ok, 0 failed
+# TYPE cheshire_hub_selftest_ok gauge
+cheshire_hub_selftest_ok{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="roundtrip"} 0
+cheshire_hub_selftest_ok{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="tts"} 1
+# HELP cheshire_hub_sleep_timer_total Sleep timers by event (set, fired, cancelled)
+# TYPE cheshire_hub_sleep_timer_total counter
+cheshire_hub_sleep_timer_total{event="set",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_speaker_matches_total Turns by speaker recognition result (known, unknown, no_voiceprint)
+# TYPE cheshire_hub_speaker_matches_total counter
+cheshire_hub_speaker_matches_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",result="known",station="Спальня"} 1
+# HELP cheshire_hub_speaker_traits_total Turns with the station's age/gender estimate, by child and female
+# TYPE cheshire_hub_speaker_traits_total counter
+cheshire_hub_speaker_traits_total{child="true",female="false",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_stt_duration_seconds Speech recognition time by backend (whisper on the hub, rnnt on the station)
+# TYPE cheshire_hub_stt_duration_seconds histogram
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="0.05"} 0
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="0.1"} 0
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="0.2"} 0
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="0.3"} 0
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="0.5"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="1"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="2"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="3"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="5"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="10"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="30"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="60"} 1
+cheshire_hub_stt_duration_seconds_bucket{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai",le="+Inf"} 1
+cheshire_hub_stt_duration_seconds_sum{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai"} 0.4
+cheshire_hub_stt_duration_seconds_count{backend="whisper",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai"} 1
+# HELP cheshire_hub_stt_errors_total Failed speech recognitions by backend
+# TYPE cheshire_hub_stt_errors_total counter
+cheshire_hub_stt_errors_total{backend="rnnt",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="station"} 1
+# HELP cheshire_hub_timers_fired_total Timers, alarms and reminders that fired on stations, by kind
+# TYPE cheshire_hub_timers_fired_total counter
+cheshire_hub_timers_fired_total{kind="alarm",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+cheshire_hub_timers_fired_total{kind="unknown",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_tool_calls_total Agent tool calls by tool
+# TYPE cheshire_hub_tool_calls_total counter
+cheshire_hub_tool_calls_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather"} 1
+cheshire_hub_tool_calls_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer"} 1
+# HELP cheshire_hub_tool_duration_seconds Agent tool call duration by tool
+# TYPE cheshire_hub_tool_duration_seconds histogram
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="0.05"} 0
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="0.1"} 0
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="0.2"} 0
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="0.3"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="0.5"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="1"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="2"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="3"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="5"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="10"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="30"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="60"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather",le="+Inf"} 1
+cheshire_hub_tool_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather"} 0.3
+cheshire_hub_tool_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="0.05"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="0.1"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="0.2"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="0.3"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="0.5"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="1"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="2"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="3"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="5"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="10"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="30"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="60"} 1
+cheshire_hub_tool_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer",le="+Inf"} 1
+cheshire_hub_tool_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer"} 0.02
+cheshire_hub_tool_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="timer"} 1
+# HELP cheshire_hub_tool_errors_total Agent tool calls that returned an error, by tool
+# TYPE cheshire_hub_tool_errors_total counter
+cheshire_hub_tool_errors_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",tool="get_weather"} 1
+# HELP cheshire_hub_tts_errors_total Failed speech syntheses
+# TYPE cheshire_hub_tts_errors_total counter
+cheshire_hub_tts_errors_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="openai"} 1
+# HELP cheshire_hub_tts_fallback_total Phrases the synthesis gave no audio for, by what played instead (cached, generic, earcon)
+# TYPE cheshire_hub_tts_fallback_total counter
+cheshire_hub_tts_fallback_total{kind="earcon",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_tts_first_pcm_duration_seconds From opening a TTS session to its first PCM chunk
+# TYPE cheshire_hub_tts_first_pcm_duration_seconds histogram
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="0.05"} 0
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="0.1"} 0
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="0.2"} 0
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="0.3"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="0.5"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="1"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="2"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="3"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="5"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="10"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="30"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="60"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream",le="+Inf"} 1
+cheshire_hub_tts_first_pcm_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream"} 0.3
+cheshire_hub_tts_first_pcm_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",provider="stream"} 1
+# HELP cheshire_hub_turn_cancels_total Turns cut short, by reason
+# TYPE cheshire_hub_turn_cancels_total counter
+cheshire_hub_turn_cancels_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",reason="barge_in",station="Спальня"} 1
+# HELP cheshire_hub_turn_duration_seconds Duration of a voice-turn stage
+# TYPE cheshire_hub_turn_duration_seconds histogram
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="0.05"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="0.1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="0.2"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="0.3"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="0.5"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="2"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="3"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="5"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="10"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="30"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="60"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня",le="+Inf"} 1
+cheshire_hub_turn_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня"} 1.5
+cheshire_hub_turn_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="agent",station="Спальня"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="0.05"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="0.1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="0.2"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="0.3"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="0.5"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="2"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="3"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="5"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="10"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="30"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="60"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня",le="+Inf"} 1
+cheshire_hub_turn_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня"} 2.2
+cheshire_hub_turn_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_audio",station="Спальня"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="0.05"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="0.1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="0.2"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="0.3"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="0.5"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="2"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="3"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="5"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="10"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="30"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="60"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня",le="+Inf"} 1
+cheshire_hub_turn_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня"} 2
+cheshire_hub_turn_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="first_sentence",station="Спальня"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="0.05"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="0.1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="0.2"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="0.3"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="0.5"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="1"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="2"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="3"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="5"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="10"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="30"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="60"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня",le="+Inf"} 1
+cheshire_hub_turn_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня"} 0.4
+cheshire_hub_turn_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stt",station="Спальня"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="0.05"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="0.1"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="0.2"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="0.3"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="0.5"} 0
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="1"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="2"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="3"} 1
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="5"} 2
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="10"} 2
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="30"} 2
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="60"} 2
+cheshire_hub_turn_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня",le="+Inf"} 2
+cheshire_hub_turn_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня"} 5
+cheshire_hub_turn_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="total",station="Спальня"} 2
+# HELP cheshire_hub_turn_ends_total Who closed the listening phase: detector and side (station or hub)
+# TYPE cheshire_hub_turn_ends_total counter
+cheshire_hub_turn_ends_total{by="hub",detector="unknown",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+cheshire_hub_turn_ends_total{by="station",detector="neural_vad",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_turns_total Completed voice turns
+# TYPE cheshire_hub_turns_total counter
+cheshire_hub_turns_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",outcome="error",route="local",station="Спальня"} 1
+cheshire_hub_turns_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",outcome="ok",route="llm",station="Спальня"} 1
+# HELP cheshire_hub_utterance_duration_seconds Length of what the person said, wake to end of speech
+# TYPE cheshire_hub_utterance_duration_seconds histogram
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.5"} 0
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="1"} 0
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="1.5"} 0
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="2"} 1
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="3"} 1
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="4"} 1
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="6"} 1
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="8"} 1
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="12"} 1
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="20"} 1
+cheshire_hub_utterance_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="+Inf"} 1
+cheshire_hub_utterance_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1.7
+cheshire_hub_utterance_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_hub_voice_enrollments_total Voice enrollments by outcome (saved, abandoned)
+# TYPE cheshire_hub_voice_enrollments_total counter
+cheshire_hub_voice_enrollments_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",outcome="saved"} 1
+# HELP cheshire_hub_voice_profiles Stored voice profiles
+# TYPE cheshire_hub_voice_profiles gauge
+cheshire_hub_voice_profiles{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 2
+# HELP cheshire_mqtt_connected Whether the hub is connected to the MQTT broker
+# TYPE cheshire_mqtt_connected gauge
+cheshire_mqtt_connected{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1
+# HELP cheshire_mqtt_publish_drops_total MQTT publishes dropped: queue full, broker away or stalled
+# TYPE cheshire_mqtt_publish_drops_total counter
+cheshire_mqtt_publish_drops_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",reason="queue_full"} 1
+# HELP cheshire_ota_bundle_info Firmware version in the OTA manifest (value 1)
+# TYPE cheshire_ota_bundle_info gauge
+cheshire_ota_bundle_info{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",version="20261129-1"} 1
+# HELP cheshire_ota_manifest_failures_total Failed fetches of the OTA manifest
+# TYPE cheshire_ota_manifest_failures_total counter
+cheshire_ota_manifest_failures_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1
+# HELP cheshire_ota_offers_total UpdateAvailable commands sent to stations
+# TYPE cheshire_ota_offers_total counter
+cheshire_ota_offers_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_spotify_frames_total Spotify PCM frames read, sent, or dropped
+# TYPE cheshire_spotify_frames_total counter
+cheshire_spotify_frames_total{kind="dropped",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 2
+cheshire_spotify_frames_total{kind="sent",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 100
+# HELP cheshire_spotify_process_crashes_total Soloist or pulseaudio exits that the hub did not ask for
+# TYPE cheshire_spotify_process_crashes_total counter
+cheshire_spotify_process_crashes_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",process="soloist",station="Спальня"} 1
+# HELP cheshire_spotify_send_duration_seconds Duration of one downstream Spotify frame write
+# TYPE cheshire_spotify_send_duration_seconds histogram
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.0005"} 0
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.001"} 0
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.002"} 0
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.005"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.01"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.02"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.05"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.1"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.2"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="0.5"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="1"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="3"} 1
+cheshire_spotify_send_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="+Inf"} 1
+cheshire_spotify_send_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 0.003
+cheshire_spotify_send_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_spotify_stream_restarts_total Spotify downstream stream restarts
+# TYPE cheshire_spotify_stream_restarts_total counter
+cheshire_spotify_stream_restarts_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",reason="stalled",station="Спальня"} 1
+# HELP cheshire_station_audio_active_streams Playback streams open on the station
+# TYPE cheshire_station_audio_active_streams gauge
+cheshire_station_audio_active_streams{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_backlog_max Largest capture backlog in the diagnostic window
+# TYPE cheshire_station_audio_backlog_max gauge
+cheshire_station_audio_backlog_max{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 3
+# HELP cheshire_station_audio_ca_failures_total Counteractivation scores that failed
+# TYPE cheshire_station_audio_ca_failures_total counter
+cheshire_station_audio_ca_failures_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_ca_last Last counteractivation score of a wake (higher = louder and closer)
+# TYPE cheshire_station_audio_ca_last gauge
+cheshire_station_audio_ca_last{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 10.5
+# HELP cheshire_station_audio_ca_scores_total Counteractivation scores read on a confirmed wake
+# TYPE cheshire_station_audio_ca_scores_total counter
+cheshire_station_audio_ca_scores_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_carrier_alive PDM carrier alive on reference channels (Mini)
+# TYPE cheshire_station_audio_carrier_alive gauge
+cheshire_station_audio_carrier_alive{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_chunk_rate Capture chunks per second
+# TYPE cheshire_station_audio_chunk_rate gauge
+cheshire_station_audio_chunk_rate{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 62.5
+# HELP cheshire_station_audio_doa Last direction of arrival
+# TYPE cheshire_station_audio_doa gauge
+cheshire_station_audio_doa{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 90
+# HELP cheshire_station_audio_emit_dropped_total Events and frames that did not fit the queue to cheshired
+# TYPE cheshire_station_audio_emit_dropped_total counter
+cheshire_station_audio_emit_dropped_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_faults_total Audio pipeline faults by component
+# TYPE cheshire_station_audio_faults_total counter
+cheshire_station_audio_faults_total{component="vqe",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_heals_total Capture self-heals (reopen or exit)
+# TYPE cheshire_station_audio_heals_total counter
+cheshire_station_audio_heals_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_interruptions_total TTS or media interrupted by a stop word or intonation
+# TYPE cheshire_station_audio_interruptions_total counter
+cheshire_station_audio_interruptions_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_level Signal RMS in int16 units (signal mic|speaker|aec|noise_floor)
+# TYPE cheshire_station_audio_level gauge
+cheshire_station_audio_level{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",signal="aec",station="Спальня"} 80
+cheshire_station_audio_level{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",signal="mic",station="Спальня"} 300
+cheshire_station_audio_level{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",signal="noise_floor",station="Спальня"} 40
+cheshire_station_audio_level{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",signal="speaker",station="Спальня"} 120
+# HELP cheshire_station_audio_lost_chunks_total Capture chunks lost in cheshire-audiod
+# TYPE cheshire_station_audio_lost_chunks_total counter
+cheshire_station_audio_lost_chunks_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_mic_health VQE microphone health confidence 0..1, by microphone index
+# TYPE cheshire_station_audio_mic_health gauge
+cheshire_station_audio_mic_health{mic="0",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 0.8999999761581421
+cheshire_station_audio_mic_health{mic="1",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 0.800000011920929
+# HELP cheshire_station_audio_nr_failures_total Noise reducer failures that switched it off until restart
+# TYPE cheshire_station_audio_nr_failures_total counter
+cheshire_station_audio_nr_failures_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_nr_tick_milliseconds Average audio tick in turns with the noise reducer, over the report window
+# TYPE cheshire_station_audio_nr_tick_milliseconds gauge
+cheshire_station_audio_nr_tick_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 23.5
+# HELP cheshire_station_audio_nr_turns_total Turns whose uplink went through the VQE neural noise reducer
+# TYPE cheshire_station_audio_nr_turns_total counter
+cheshire_station_audio_nr_turns_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_playback_errors_total ALSA open/write errors
+# TYPE cheshire_station_audio_playback_errors_total counter
+cheshire_station_audio_playback_errors_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_playback_underruns_total Playback underruns
+# TYPE cheshire_station_audio_playback_underruns_total counter
+cheshire_station_audio_playback_underruns_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_rnnt_decodes_total Local RNNT decodes
+# TYPE cheshire_station_audio_rnnt_decodes_total counter
+cheshire_station_audio_rnnt_decodes_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_rnnt_failures_total Failed local RNNT decodes
+# TYPE cheshire_station_audio_rnnt_failures_total counter
+cheshire_station_audio_rnnt_failures_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_rnnt_last_milliseconds Last local RNNT decode time
+# TYPE cheshire_station_audio_rnnt_last_milliseconds gauge
+cheshire_station_audio_rnnt_last_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 210
+# HELP cheshire_station_audio_speaker_traits_failures_total Age/gender estimates that failed
+# TYPE cheshire_station_audio_speaker_traits_failures_total counter
+cheshire_station_audio_speaker_traits_failures_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_speaker_traits_total Age/gender estimates computed from the turn voiceprint
+# TYPE cheshire_station_audio_speaker_traits_total counter
+cheshire_station_audio_speaker_traits_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_spotter_dropped_total Chunks the wake spotter could not take
+# TYPE cheshire_station_audio_spotter_dropped_total counter
+cheshire_station_audio_spotter_dropped_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_spotter_submitted_total Chunks submitted to the wake spotter
+# TYPE cheshire_station_audio_spotter_submitted_total counter
+cheshire_station_audio_spotter_submitted_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_stage_milliseconds Per-chunk processing time by stage (vqe|spotter|stopword)
+# TYPE cheshire_station_audio_stage_milliseconds gauge
+cheshire_station_audio_stage_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="spotter",station="Спальня"} 2
+cheshire_station_audio_stage_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="stopword",station="Спальня"} 0.5
+cheshire_station_audio_stage_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stage="vqe",station="Спальня"} 1.5
+# HELP cheshire_station_audio_stopword_dropped_total Chunks the stop-word spotter could not take
+# TYPE cheshire_station_audio_stopword_dropped_total counter
+cheshire_station_audio_stopword_dropped_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_stopword_submitted_total Chunks submitted to the stop-word spotter
+# TYPE cheshire_station_audio_stopword_submitted_total counter
+cheshire_station_audio_stopword_submitted_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_streams_reaped_total Downlink streams reaped for lack of data
+# TYPE cheshire_station_audio_streams_reaped_total counter
+cheshire_station_audio_streams_reaped_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_tick_milliseconds Audio loop tick time (stat avg|max)
+# TYPE cheshire_station_audio_tick_milliseconds gauge
+cheshire_station_audio_tick_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stat="avg",station="Спальня"} 4.5
+cheshire_station_audio_tick_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",stat="max",station="Спальня"} 12
+# HELP cheshire_station_audio_turn_ends_total How the station closed turns, by detector
+# TYPE cheshire_station_audio_turn_ends_total counter
+cheshire_station_audio_turn_ends_total{detector="neural_vad",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_ultrasound_band_db Ultrasound band level against 2-8 kHz in dB, by band, window average
+# TYPE cheshire_station_audio_ultrasound_band_db gauge
+cheshire_station_audio_ultrasound_band_db{band="18-23k",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} -31
+cheshire_station_audio_ultrasound_band_db{band="23-30k",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} -40
+cheshire_station_audio_ultrasound_band_db{band="30-45k",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} -52
+# HELP cheshire_station_audio_ultrasound_peak_hertz Strongest peak above 18 kHz in the window (0 = no tone)
+# TYPE cheshire_station_audio_ultrasound_peak_hertz gauge
+cheshire_station_audio_ultrasound_peak_hertz{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 21000
+# HELP cheshire_station_audio_ultrasound_tone_windows_total 100 ms windows with a tone 15+ dB above its neighbours above 18 kHz
+# TYPE cheshire_station_audio_ultrasound_tone_windows_total counter
+cheshire_station_audio_ultrasound_tone_windows_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 3
+# HELP cheshire_station_audio_voice_commands_total Local remote-control words, by command
+# TYPE cheshire_station_audio_voice_commands_total counter
+cheshire_station_audio_voice_commands_total{command="unknown",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_voiceprint_failures_total Turn voiceprints that failed, timed out or found the worker busy
+# TYPE cheshire_station_audio_voiceprint_failures_total counter
+cheshire_station_audio_voiceprint_failures_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_voiceprint_last_milliseconds Time of the last turn voiceprint
+# TYPE cheshire_station_audio_voiceprint_last_milliseconds gauge
+cheshire_station_audio_voiceprint_last_milliseconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 67
+# HELP cheshire_station_audio_voiceprints_total Turn voiceprints computed by the station (ECAPA)
+# TYPE cheshire_station_audio_voiceprints_total counter
+cheshire_station_audio_voiceprints_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audio_wake_rejections_total Wakes dropped by the station, by reason (self_playback)
+# TYPE cheshire_station_audio_wake_rejections_total counter
+cheshire_station_audio_wake_rejections_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",reason="self_playback",station="Спальня"} 1
+# HELP cheshire_station_audio_wake_subhits_total First-stage wake hits without confirmation, by word
+# TYPE cheshire_station_audio_wake_subhits_total counter
+cheshire_station_audio_wake_subhits_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",word="alisa"} 2
+# HELP cheshire_station_audio_wakes_total Confirmed wakes by word
+# TYPE cheshire_station_audio_wakes_total counter
+cheshire_station_audio_wakes_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",word="alisa"} 1
+# HELP cheshire_station_audio_xruns_total Capture overruns in cheshire-audiod
+# TYPE cheshire_station_audio_xruns_total counter
+cheshire_station_audio_xruns_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_audiod_restarts_total Times cheshired lost cheshire-audiod
+# TYPE cheshire_station_audiod_restarts_total counter
+cheshire_station_audiod_restarts_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_cpu_load 1-minute load average
+# TYPE cheshire_station_cpu_load gauge
+cheshire_station_cpu_load{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 0.699999988079071
+# HELP cheshire_station_cpu_percent CPU utilisation over the report interval, all cores
+# TYPE cheshire_station_cpu_percent gauge
+cheshire_station_cpu_percent{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 35
+# HELP cheshire_station_data_free_bytes Free space on /data
+# TYPE cheshire_station_data_free_bytes gauge
+cheshire_station_data_free_bytes{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1.048576e+06
+# HELP cheshire_station_data_total_bytes Size of /data
+# TYPE cheshire_station_data_total_bytes gauge
+cheshire_station_data_total_bytes{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1.6777216e+07
+# HELP cheshire_station_disconnects_total Ended station sessions by reason
+# TYPE cheshire_station_disconnects_total counter
+cheshire_station_disconnects_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",reason="eof",station="Спальня"} 1
+# HELP cheshire_station_firmware_info Firmware version of a connected station (value 1)
+# TYPE cheshire_station_firmware_info gauge
+cheshire_station_firmware_info{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",version="20261129-1"} 1
+# HELP cheshire_station_hub_reconnects_total Station reconnects to the hub (cheshired counter)
+# TYPE cheshire_station_hub_reconnects_total counter
+cheshire_station_hub_reconnects_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_illuminance Ambient light
+# TYPE cheshire_station_illuminance gauge
+cheshire_station_illuminance{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 12
+# HELP cheshire_station_log_lines_total WARN/ERROR log lines forwarded by stations
+# TYPE cheshire_station_log_lines_total counter
+cheshire_station_log_lines_total{level="error",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",process="unknown",station="Спальня"} 1
+cheshire_station_log_lines_total{level="warn",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",process="cheshired",station="Спальня"} 3
+# HELP cheshire_station_logs_dropped_total Station log lines that did not fit a batch
+# TYPE cheshire_station_logs_dropped_total counter
+cheshire_station_logs_dropped_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_memory_available_bytes Available memory
+# TYPE cheshire_station_memory_available_bytes gauge
+cheshire_station_memory_available_bytes{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 123456
+# HELP cheshire_station_model_state Model state in cheshire-audiod: 1 for the current state
+# TYPE cheshire_station_model_state gauge
+cheshire_station_model_state{model="alisa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="absent",station="Спальня"} 0
+cheshire_station_model_state{model="alisa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="active",station="Спальня"} 1
+cheshire_station_model_state{model="alisa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="disabled",station="Спальня"} 0
+cheshire_station_model_state{model="alisa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="failed",station="Спальня"} 0
+cheshire_station_model_state{model="ecapa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="absent",station="Спальня"} 0
+cheshire_station_model_state{model="ecapa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="active",station="Спальня"} 0
+cheshire_station_model_state{model="ecapa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="disabled",station="Спальня"} 0
+cheshire_station_model_state{model="ecapa",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",state="failed",station="Спальня"} 1
+# HELP cheshire_station_muted Microphone muted (1)
+# TYPE cheshire_station_muted gauge
+cheshire_station_muted{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_online Whether the station has a live gRPC session
+# TYPE cheshire_station_online gauge
+cheshire_station_online{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Кухня"} 0
+cheshire_station_online{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_process_cpu_percent CPU of a firmware process over the report interval
+# TYPE cheshire_station_process_cpu_percent gauge
+cheshire_station_process_cpu_percent{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",process="cheshire-audiod",station="Спальня"} 20
+# HELP cheshire_station_process_rss_bytes Resident memory of a firmware process
+# TYPE cheshire_station_process_rss_bytes gauge
+cheshire_station_process_rss_bytes{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",process="cheshire-audiod",station="Спальня"} 4.194304e+06
+# HELP cheshire_station_process_threads Threads of a firmware process
+# TYPE cheshire_station_process_threads gauge
+cheshire_station_process_threads{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",process="cheshire-audiod",station="Спальня"} 9
+# HELP cheshire_station_process_uptime_seconds Uptime of a firmware process
+# TYPE cheshire_station_process_uptime_seconds gauge
+cheshire_station_process_uptime_seconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",process="cheshire-audiod",station="Спальня"} 3600
+# HELP cheshire_station_session_duration_seconds How long a station session lasted
+# TYPE cheshire_station_session_duration_seconds histogram
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="10"} 0
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="60"} 0
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="300"} 0
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="1800"} 0
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="3600"} 0
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="21600"} 1
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="86400"} 1
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="604800"} 1
+cheshire_station_session_duration_seconds_bucket{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня",le="+Inf"} 1
+cheshire_station_session_duration_seconds_sum{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 7200
+cheshire_station_session_duration_seconds_count{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_soc_temperature_celsius SoC temperature
+# TYPE cheshire_station_soc_temperature_celsius gauge
+cheshire_station_soc_temperature_celsius{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 51.5
+# HELP cheshire_station_uplink_dropped_total Uplink frames and events dropped by the station queue
+# TYPE cheshire_station_uplink_dropped_total counter
+cheshire_station_uplink_dropped_total{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 1
+# HELP cheshire_station_uptime_seconds Time since the station booted (old firmware: cheshired uptime)
+# TYPE cheshire_station_uptime_seconds gauge
+cheshire_station_uptime_seconds{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 7200
+# HELP cheshire_station_volume Volume level 0..100
+# TYPE cheshire_station_volume gauge
+cheshire_station_volume{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 40
+# HELP cheshire_station_wifi_bitrate Wi-Fi link bitrate
+# TYPE cheshire_station_wifi_bitrate gauge
+cheshire_station_wifi_bitrate{direction="rx",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 121.5
+cheshire_station_wifi_bitrate{direction="tx",otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 72
+# HELP cheshire_station_wifi_rssi Wi-Fi signal
+# TYPE cheshire_station_wifi_rssi gauge
+cheshire_station_wifi_rssi{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} -50
+# HELP cheshire_station_wifi_tx_failed Cumulative failed Wi-Fi TX transmissions reported by the station driver
+# TYPE cheshire_station_wifi_tx_failed gauge
+cheshire_station_wifi_tx_failed{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 3
+# HELP cheshire_station_wifi_tx_retries Cumulative Wi-Fi TX retries reported by the station driver
+# TYPE cheshire_station_wifi_tx_retries gauge
+cheshire_station_wifi_tx_retries{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version="",station="Спальня"} 43
+# HELP otel_scope_info Instrumentation Scope metadata
+# TYPE otel_scope_info gauge
+otel_scope_info{otel_scope_name="github.com/alice-and-cheshire/cheshire/internal/telemetry",otel_scope_version=""} 1
+# HELP target_info Target metadata
+# TYPE target_info gauge
+target_info{service_name="cheshire-test",telemetry_sdk_language="go",telemetry_sdk_name="opentelemetry",telemetry_sdk_version="1.46.0"} 1

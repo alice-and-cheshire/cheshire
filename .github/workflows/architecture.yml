@@ -1,0 +1,47 @@
+# Layer rules and architecture metrics (docs/architecture-review). Both run locally the same way:
+# `make lint` and `SKIP_AST_METRICS=1 make archmetrics`.
+name: architecture
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  layers:
+    name: layer rules (depguard)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.15.0
+
+  archmetrics:
+    name: architecture metrics gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # churn counts commits per package
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: make archmetrics
+        env:
+          SKIP_AST_METRICS: "1" # ast-metrics (maintainability index) is slow and informative only
+          OUT: ${{ runner.temp }}/archmetrics
+          TOOLS: ${{ runner.temp }}/archtools
+        run: make archmetrics
+      - name: reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archmetrics
+          path: ${{ runner.temp }}/archmetrics

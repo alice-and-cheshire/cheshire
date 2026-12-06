@@ -1,0 +1,150 @@
+[
+  {
+    "id": "01JDX8P4K2M7Q9R1S3T5V7W9Y1", "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "at": "2026-11-29T14:16:44Z", "device_id": "R00000000TEST1", "station": "Спальня", "room": "bedroom", "firmware": "20261123-1",
+    "start": "wake", "wake_word": "alisa", "doa_deg": 120, "barge_in": false, "speaker": "Глаша", "speaker_score": 0.82,
+    "traits": { "child_score": 0.08, "female_score": 0.91, "child": false, "female": true, "adult_confident": true, "model": "next-age-0.2-thr60+next-gender-0.2" },
+    "ca_score": 10.5, "speech_enhancement": "blend",
+    "ultrasound": { "band_db": [-31.2, -42.5, -55.1], "peak_hz": 0, "tone_windows": 3 },
+    "end_reason": "silence", "end_detector": "neural_vad",
+    "text": "Поставь таймер на пять минут, чай.", "stt_text": "Алиса, поставь таймер на пять минут, чай.",
+    "stt_backend": "whisper", "stt_model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+    "answer": "Поставила таймер на пять минут — «чай».",
+    "route": "llm", "outcome": "ok", "error": "", "model": "claude-haiku-5-5", "effort": "low",
+    "timings": { "utterance_ms": 2350, "stt_ms": 380, "agent_ms": 1720, "first_sentence_ms": 1640, "first_audio_ms": 1910, "total_ms": 2391 },
+    "tokens": { "input": 4210, "cached": 3800, "output": 41 },
+    "tools": [
+      { "name": "timer", "args": { "action": "set", "seconds": 300, "label": "чай" }, "result": "{\"id\":\"t-bedroom-1\",\"fires_at\":\"2026-11-29T14:21:44Z\"}", "error": "", "ms": 12 }
+    ],
+    "followup": false, "followup_depth": 0, "light": "think", "mood": "calm", "audio_bytes": 37412, "has_audio": true
+  },
+  {
+    "id": "01JDX7Z1A3B5C7D9E1F3G5H7J9", "trace_id": "a3ce929d0e0e47364bf92f3577b34da6",
+    "at": "2026-11-29T14:12:05Z", "device_id": "FF0000000000000000000A01", "station": "Кабинет", "room": "study", "firmware": "20261129-1",
+    "start": "wake", "wake_word": "alisa", "doa_deg": 0, "barge_in": false,
+    "end_reason": "silence", "end_detector": "neural_vad",
+    "text": "Погода.", "stt_text": "Алиса, погода.",
+    "stt_backend": "whisper", "stt_model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+    "answer": "В Берлине сейчас ноль градусов, переменная облачность, ветер девятнадцать километров в час, влажность пятьдесят девять процентов. Сегодня от минус одного до ноля градусов, тоже переменная облачность.",
+    "route": "llm", "outcome": "ok", "error": "", "model": "claude-haiku-5-5", "effort": "low",
+    "timings": { "utterance_ms": 1800, "stt_ms": 420, "agent_ms": 1500, "first_sentence_ms": 900, "first_audio_ms": 1300, "total_ms": 3046 },
+    "tokens": { "input": 4100, "cached": 3800, "output": 60 },
+    "tools": [
+      { "name": "get_weather", "args": { "city": "Берлин", "days": 1 }, "result": "{\"now\":{\"temp_c\":0,\"condition\":\"переменная облачность\",\"wind_kmh\":19,\"humidity\":59},\"today\":{\"min_c\":-1,\"max_c\":0}}", "error": "", "ms": 310 }
+    ],
+    "followup": false, "followup_depth": 0, "audio_bytes": 28800, "has_audio": true
+  },
+  {
+    "id": "01JDX6Q8N0P2R4S6T8V0W2X4Z6", "trace_id": "77b34da6a3ce929d0e0e47364bf92f35",
+    "at": "2026-11-29T14:03:49Z", "device_id": "FF0000000000000000000B02", "station": "Ванная", "room": "bathroom", "firmware": "20261123-1",
+    "start": "wake", "wake_word": "alisa", "barge_in": true,
+    "end_reason": "silence", "end_detector": "intonation",
+    "text": "Stop.", "stt_text": "Алиса, stop.", "stt_backend": "whisper",
+    "answer": "(звук)", "route": "llm", "outcome": "ok", "error": "", "model": "claude-haiku-5-5", "effort": "low",
+    "timings": { "utterance_ms": 900, "stt_ms": 310, "agent_ms": 2600, "first_audio_ms": 2950, "total_ms": 3168 },
+    "tokens": { "input": 3950, "cached": 3800, "output": 18 },
+    "tools": [
+      { "name": "spotify_control", "args": { "action": "pause" }, "result": "ok", "error": "", "ms": 880 }
+    ],
+    "followup": false, "followup_depth": 0, "audio_bytes": 14400, "has_audio": true
+  },
+  {
+    "id": "01JDX6Q7M9N1P3Q5R7S9T1V3W5", "trace_id": "0e0e47364bf92f3577b34da6a3ce929d",
+    "at": "2026-11-29T14:03:48Z", "device_id": "R00000000TEST1", "station": "Спальня", "room": "bedroom", "firmware": "20261123-1",
+    "start": "wake", "wake_word": "alisa", "doa_deg": 280, "barge_in": false,
+    "end_reason": "cancelled", "end_detector": "hub",
+    "text": "", "stt_text": "", "stt_backend": "whisper",
+    "answer": "", "route": "cancelled", "outcome": "cancelled",
+    "error": "speech/speaches: запрос: Post \"http://stt.example.lan:8000/v1/audio/transcriptions\": context canceled",
+    "timings": { "utterance_ms": 600, "stt_ms": 252, "total_ms": 252 },
+    "followup": false, "followup_depth": 0, "audio_bytes": 9600, "has_audio": false
+  },
+  {
+    "id": "01JDX4K2H4J6K8M0N2P4Q6R8S0", "trace_id": "929d0e0e47364bf92f3577b34da6a3ce",
+    "at": "2026-11-29T13:38:49Z", "device_id": "FF0000000000000000000B02", "station": "Ванная", "room": "bathroom", "firmware": "20261123-1",
+    "start": "wake", "wake_word": "alisa", "barge_in": false,
+    "end_reason": "silence", "end_detector": "neural_vad",
+    "text": "Включи музыку.", "stt_text": "Алиса, включи музыку.", "stt_backend": "whisper",
+    "answer": "(звук)", "route": "llm", "outcome": "ok", "model": "claude-haiku-5-5", "effort": "low",
+    "timings": { "utterance_ms": 1500, "stt_ms": 360, "agent_ms": 3300, "first_audio_ms": 3700, "total_ms": 4006 },
+    "tokens": { "input": 4012, "cached": 3800, "output": 34 },
+    "tools": [
+      { "name": "spotify_search", "args": { "query": "liked songs", "type": "playlist" }, "result": "[{\"uri\":\"spotify:collection:tracks\",\"name\":\"Любимые треки\"}]", "ms": 640 },
+      { "name": "spotify_play", "args": { "uri": "spotify:collection:tracks", "device_id": "FF0000000000000000000B02", "shuffle": true }, "result": "ok", "ms": 1210 }
+    ],
+    "followup": false, "followup_depth": 0, "audio_bytes": 24000, "has_audio": false
+  },
+  {
+    "id": "01JDX4K1G3H5J7K9M1N3P5Q7R9", "trace_id": "b34da6a3ce929d0e0e47364bf92f3577",
+    "at": "2026-11-29T13:38:49Z", "device_id": "R00000000TEST1", "station": "Спальня", "room": "bedroom", "firmware": "20261123-1",
+    "start": "wake", "wake_word": "alisa", "doa_deg": 300,
+    "end_reason": "no_speech", "end_detector": "neural_vad",
+    "text": "", "stt_text": "", "stt_backend": "whisper", "answer": "", "route": "empty", "outcome": "empty",
+    "timings": { "utterance_ms": 400, "stt_ms": 175, "total_ms": 175 },
+    "followup": false, "followup_depth": 0, "has_audio": false
+  },
+  {
+    "id": "01JDX2Z0E2F4G6H8J0K2M4N6P8", "trace_id": "f3577b34da6a3ce929d0e0e47364bf92",
+    "at": "2026-11-29T13:16:44Z", "device_id": "R00000000TEST1", "station": "Спальня", "room": "bedroom", "firmware": "20261123-1",
+    "start": "followup", "doa_deg": 115,
+    "end_reason": "silence", "end_detector": "intonation",
+    "text": "Трое шторы.", "stt_text": "трое шторы", "stt_backend": "whisper",
+    "answer": "Не расслышала. Открыть или закрыть шторы, и в какой комнате? Например, в спальне или в кабинете?",
+    "route": "llm", "outcome": "ok", "model": "claude-haiku-5-5", "effort": "low",
+    "timings": { "utterance_ms": 1100, "stt_ms": 330, "agent_ms": 1250, "first_sentence_ms": 780, "first_audio_ms": 1080, "total_ms": 1958 },
+    "tokens": { "input": 4460, "cached": 4100, "output": 38 },
+    "followup": true, "followup_depth": 1, "audio_bytes": 17600, "has_audio": false
+  },
+  {
+    "id": "01JDX2Y9D1E3F5G7H9J1K3M5N7", "trace_id": "e47364bf92f3577b34da6a3ce929d0e0",
+    "at": "2026-11-29T13:16:23Z", "device_id": "R00000000TEST1", "station": "Спальня", "room": "bedroom", "firmware": "20261123-1",
+    "start": "wake", "wake_word": "alisa", "doa_deg": 118,
+    "end_reason": "silence", "end_detector": "neural_vad",
+    "text": "Трое шторы.", "stt_text": "Алиса, трое шторы.", "stt_backend": "whisper",
+    "answer": "Не поняла, что нужно сделать со шторами. Открыть их или закрыть, и в какой комнате?",
+    "route": "llm", "outcome": "ok", "model": "claude-haiku-5-5", "effort": "low",
+    "timings": { "utterance_ms": 1300, "stt_ms": 350, "agent_ms": 1600, "first_sentence_ms": 1020, "first_audio_ms": 1330, "total_ms": 2391 },
+    "tokens": { "input": 4300, "cached": 3800, "output": 31 },
+    "tools": [
+      { "name": "ha_list_entities", "args": { "domain": "cover" }, "result": "[]", "error": "", "ms": 95 },
+      { "name": "ha_call_service", "args": { "domain": "cover", "service": "open_cover", "entity_id": "cover.shtory" }, "result": "", "error": "entity cover.shtory not found", "ms": 140 }
+    ],
+    "followup": false, "followup_depth": 0, "audio_bytes": 20800, "has_audio": false
+  },
+  {
+    "id": "01JDWZQ5A7B9C1D3E5F7G9H1J3", "trace_id": "6a3ce929d0e0e47364bf92f3577b34da",
+    "at": "2026-11-29T12:41:10Z", "device_id": "FF0000000000000000000A01", "station": "Кабинет", "room": "study", "firmware": "20261129-1",
+    "start": "wake", "wake_word": "yandex",
+    "end_reason": "silence", "end_detector": "rms_vad",
+    "text": "Который час?", "stt_text": "Яндекс, который час?", "stt_backend": "rnnt",
+    "answer": "Без девятнадцати два.", "route": "time", "outcome": "ok",
+    "timings": { "utterance_ms": 1200, "stt_ms": 140, "first_sentence_ms": 160, "first_audio_ms": 420, "total_ms": 610 },
+    "followup": false, "followup_depth": 0, "audio_bytes": 19200, "has_audio": false
+  },
+  {
+    "id": "01JDWX0B2C4D6E8F0G2H4J6K8M", "trace_id": "d0e0e47364bf92f3577b34da6a3ce929",
+    "at": "2026-11-29T11:58:02Z", "device_id": "FF0000000000000000000A01", "station": "Кабинет", "room": "study", "firmware": "20261129-1",
+    "start": "button",
+    "end_reason": "max_length", "end_detector": "max_length",
+    "text": "Включи свет в кабинете и поставь яркость на семьдесят.", "stt_text": "включи свет в кабинете и поставь яркость на семьдесят", "stt_backend": "whisper",
+    "answer": "", "route": "failed", "outcome": "error",
+    "error": "agent: anthropic: 529 overloaded_error",
+    "model": "claude-haiku-5-5", "effort": "low",
+    "timings": { "utterance_ms": 8000, "stt_ms": 610, "agent_ms": 4100, "total_ms": 4740 },
+    "tokens": { "input": 4120, "cached": 0, "output": 0 },
+    "followup": false, "followup_depth": 0, "has_audio": false
+  },
+  {
+    "id": "01JDWV7C3D5E7F9G1H3J5K7M9N", "trace_id": "364bf92f3577b34da6a3ce929d0e0e47",
+    "at": "2026-11-29T10:35:37Z", "device_id": "R00000000TEST1", "station": "Спальня", "room": "bedroom", "firmware": "20261123-1",
+    "start": "wake", "wake_word": "yasmina", "doa_deg": 95,
+    "end_reason": "silence", "end_detector": "neural_vad",
+    "text": "Выключи свет.", "stt_text": "Ясмина, выключи свет.", "stt_backend": "whisper",
+    "answer": "", "route": "local_intent", "outcome": "ok",
+    "timings": { "utterance_ms": 1400, "stt_ms": 300, "agent_ms": 85, "total_ms": 520 },
+    "tools": [
+      { "name": "ha_call_service", "args": { "domain": "light", "service": "turn_off", "area_id": "bedroom" }, "result": "{\"changed\":[\"light.bedroom_ceiling\",\"light.bedroom_floor_lamp\"]}", "ms": 70 }
+    ],
+    "followup": false, "followup_depth": 0, "has_audio": false
+  }
+]

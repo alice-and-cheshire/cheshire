@@ -1,0 +1,60 @@
+# OpenTelemetry Collector that fans traces out to Langfuse, for the compose profile "otel"
+# (docker-compose.yml, docs/self-hosting.md, docs/operations.md "Traces, the turn journal and Langfuse").
+# Selected with OTELCOL_CONFIG=collector-langfuse.yaml.
+#
+# This is collector.yaml plus one exporter: traces also go to Langfuse's OTLP endpoint
+# (HTTP only, Langfuse does not take gRPC). Use it when the hub's traces must reach Langfuse
+# AND something else; with Langfuse alone, point the hub at it directly instead
+# (OTEL_EXPORTER_OTLP_TRACES_ENDPOINT, no collector needed). Add more exporters to the traces
+# pipeline the same way (Jaeger: see collector-jaeger.yaml).
+#
+# In .env:
+#   LANGFUSE_OTLP_ENDPOINT=https://langfuse.example.lan/api/public/otel   (no /v1/traces: the exporter adds it)
+#   LANGFUSE_AUTH=<base64 of "pk-lf-...:sk-lf-...">
+#   OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true   (optional: texts of non-personal turns)
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      # OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf and the endpoint http://otel-collector:4318
+      http:
+        endpoint: 0.0.0.0:4318
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: cheshire-hub
+          scrape_interval: 30s
+          static_configs:
+            - targets: ["hub:9090"]
+
+processors:
+  batch: {}
+
+exporters:
+  otlphttp/langfuse:
+    endpoint: ${env:LANGFUSE_OTLP_ENDPOINT}
+    headers:
+      Authorization: "Basic ${env:LANGFUSE_AUTH}"
+      x-langfuse-ingestion-version: "4"
+  debug:
+    # basic: one line per batch; detailed: every span, record and data point.
+    verbosity: ${env:OTELCOL_DEBUG_VERBOSITY}
+
+service:
+  telemetry:
+    logs:
+      level: info
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug, otlphttp/langfuse]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug]
+    metrics:
+      receivers: [prometheus]
+      processors: [batch]
+      exporters: [debug]

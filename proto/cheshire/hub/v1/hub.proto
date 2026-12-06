@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+// What Home Assistant and people ask the hub for. Served by connect-go, so
+// every method is also a plain JSON POST:
+//
+//   curl -H 'Content-Type: application/json' \
+//     -d '{"target":{"room":"Спальня"},"text":"Ужин готов"}' \
+//     https://hub.example.lan/cheshire.hub.v1.HubService/Announce
+//
+// Draft v1, see docs/design.md §5.1 and §7.3.
+package cheshire.hub.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1;hubv1";
+
+service HubService {
+  // Announce speaks text on the target stations with the agent's voice.
+  rpc Announce(AnnounceRequest) returns (AnnounceResponse);
+  rpc ListStations(ListStationsRequest) returns (ListStationsResponse);
+}
+
+message Target {
+  oneof to {
+    string station = 1; // device id or name
+    string room = 2;
+    bool all = 3;
+  }
+}
+
+message AnnounceRequest {
+  Target target = 1;
+  string text = 2;
+  bool chime = 3; // earcon before the text
+  // Listen for an answer afterwards and hand it to the agent with this text
+  // as context ("Выключить свет в коридоре?").
+  bool expect_reply = 4;
+}
+
+message AnnounceResponse {
+  repeated string stations = 1; // where it was spoken
+}
+
+message ListStationsRequest {}
+
+message ListStationsResponse {
+  repeated Station stations = 1;
+}
+
+message Station {
+  string device_id = 1;
+  string name = 2;
+  string room = 3;
+  bool online = 4;
+  string firmware_version = 5;
+  google.protobuf.Timestamp connected_since = 6;
+  google.protobuf.Duration last_turn_latency = 7; // end of speech → first audio
+}

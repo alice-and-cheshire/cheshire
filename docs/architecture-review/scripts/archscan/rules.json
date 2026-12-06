@@ -1,0 +1,29 @@
+{
+  "_doc": "Target layers of the cheshire module (boundaries.md). adapters (the store adapters) are wiring without the hub since the review pass of plan steps 8-10. A package may import its own layer and the layers in may_import; archscan reports every other internal import. The first layer whose pattern matches wins, so shared (pure packages both the hub and the speaker use) comes before audio. Keep in sync with .golangci.yml (depguard).",
+  "layers": [
+    {"name": "entry",        "match": ["^cmd/", "^tools/"], "may_import": ["*"]},
+    {"name": "wiring",       "match": ["^internal/providers$"],
+                             "may_import": ["hub-core", "domain", "agent", "integrations", "homeassistant", "clients", "store", "kernel", "text", "proto", "shared"]},
+    {"name": "adapters",     "match": ["^internal/store/(admin|hubstate|legacy|storetest)$"],
+                             "may_import": ["domain", "agent", "integrations", "homeassistant", "clients", "store", "kernel", "text", "proto", "shared"]},
+    {"name": "hub-core",     "match": ["^internal/hub(/.*)?$"],
+                             "may_import": ["domain", "agent", "integrations", "homeassistant", "clients", "kernel", "text", "proto", "shared"]},
+    {"name": "domain",       "match": ["^internal/(people|stations|musicaccounts)$"],
+                             "may_import": ["kernel", "text", "proto", "shared"]},
+    {"name": "agent",        "match": ["^internal/agent$", "^internal/agent/(stationtools|hometools)$", "^internal/mcpserver(/.*)?$", "^internal/mcpclient$"],
+                             "may_import": ["integrations", "homeassistant", "clients", "kernel", "text", "proto", "shared"]},
+    {"name": "integrations", "match": ["^internal/(calc|currency|events|transport|anekdot|todo|weather)$"],
+                             "may_import": ["homeassistant", "kernel", "text", "shared"]},
+    {"name": "homeassistant","match": ["^internal/hass$"], "may_import": ["kernel", "shared"]},
+    {"name": "clients",      "match": ["^internal/(speech|spotify)$", "^internal/agent/llm$"],
+                             "may_import": ["kernel", "text", "proto", "shared"]},
+    {"name": "store",        "match": ["^internal/store$"], "may_import": ["kernel", "shared"]},
+    {"name": "kernel",       "match": ["^internal/(settings|netx|fsx|httpjson|provider|auth|accounts|turnlog|turnmeta|mcpreg|telemetry|tracing|logging)$"],
+                             "may_import": ["proto", "shared"]},
+    {"name": "shared",       "match": ["^internal/audio/vad$", "^internal/displayspec$", "^internal/pcmle$", "^internal/golden$"], "may_import": []},
+    {"name": "text",         "match": ["^internal/rutext$"], "may_import": []},
+    {"name": "station",      "match": ["^internal/station/"], "may_import": ["kernel", "proto", "shared"]},
+    {"name": "audio",        "match": ["^internal/audio/"], "may_import": ["kernel", "proto", "shared"]},
+    {"name": "proto",        "match": ["^gen/"], "may_import": []}
+  ]
+}

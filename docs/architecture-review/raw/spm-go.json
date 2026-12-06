@@ -1,0 +1,4506 @@
+{
+    "packages": [
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/alice-agent",
+            "files": [
+                "alice.go",
+                "env.go",
+                "main.go",
+                "server.go",
+                "speech.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "crypto/subtle",
+                    "encoding/json",
+                    "errors",
+                    "flag",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "math/rand/v2",
+                    "net/http",
+                    "os",
+                    "os/signal",
+                    "regexp",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "syscall",
+                    "time",
+                    "time/tzdata",
+                    "unicode/utf8"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/agent",
+                    "github.com/alice-and-cheshire/cheshire/internal/speech"
+                ],
+                "standard_count": 20,
+                "internals_count": 2,
+                "count": 22
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 2,
+            "instability": 1,
+            "abstractness_details": {
+                "methods": 10,
+                "functions": 10,
+                "interfaces": 2,
+                "structs": 13
+            },
+            "abstractions_count": 15,
+            "implementations_count": 20,
+            "abstractness": 0.43,
+            "distance": 0.43
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/alice-models",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "encoding/binary",
+                    "flag",
+                    "fmt",
+                    "os",
+                    "strings"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/models",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/tflite",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/yevil"
+                ],
+                "standard_count": 5,
+                "internals_count": 3,
+                "count": 8
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 3,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 10,
+                "interfaces": 1,
+                "structs": 1
+            },
+            "abstractions_count": 2,
+            "implementations_count": 10,
+            "abstractness": 0.17,
+            "distance": 0.17
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/alsatest",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "flag",
+                    "log/slog",
+                    "math",
+                    "os",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/alsa"
+                ],
+                "standard_count": 5,
+                "internals_count": 1,
+                "count": 6
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 1
+            },
+            "abstractions_count": 0,
+            "implementations_count": 1,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/cheshire-audiod",
+            "files": [
+                "adapters.go",
+                "asr.go",
+                "build.go",
+                "capturering.go",
+                "config.go",
+                "control.go",
+                "counteractivation.go",
+                "diag.go",
+                "engine.go",
+                "faces.go",
+                "faults.go",
+                "heal.go",
+                "intonation_model.go",
+                "ipcsrv.go",
+                "main.go",
+                "models.go",
+                "noise_reducer.go",
+                "pipeline.go",
+                "priority_other.go",
+                "rnnt_model.go",
+                "self_wake.go",
+                "selfheal.go",
+                "spotters.go",
+                "tflite_lib.go",
+                "turndump.go",
+                "ultrasound.go",
+                "uplink.go",
+                "vad_model.go",
+                "voice.go",
+                "voiceprint.go",
+                "voiceprint_model.go",
+                "vqe_outputs.go",
+                "wake_models.go"
+            ],
+            "files_count": 33,
+            "dependencies": {
+                "standard": [
+                    "cmp",
+                    "context",
+                    "encoding/binary",
+                    "encoding/json",
+                    "errors",
+                    "flag",
+                    "fmt",
+                    "log/slog",
+                    "math",
+                    "net",
+                    "os",
+                    "os/signal",
+                    "path/filepath",
+                    "runtime",
+                    "slices",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "syscall",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/device/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/alsa",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/biotraits",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/dsp",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/ecapa",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/heal",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/models",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/opus",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/output",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/rnnt",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/stats",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/tflite",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/turn",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/ultrasound",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/vad",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/yevil",
+                    "github.com/alice-and-cheshire/cheshire/internal/logging",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/ipc"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/types/known/durationpb"
+                ],
+                "standard_count": 21,
+                "internals_count": 19,
+                "externals_count": 1,
+                "count": 41
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 19,
+            "instability": 1,
+            "abstractness_details": {
+                "methods": 110,
+                "functions": 55,
+                "interfaces": 23,
+                "structs": 51
+            },
+            "abstractions_count": 74,
+            "implementations_count": 165,
+            "abstractness": 0.31,
+            "distance": 0.31
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/cheshire-hub",
+            "files": [
+                "importturns.go",
+                "main.go",
+                "providers.go",
+                "settingscmd.go",
+                "spotify.go",
+                "state.go",
+                "storecmd.go",
+                "tools.go",
+                "usercmd.go",
+                "userhub.go"
+            ],
+            "files_count": 10,
+            "dependencies": {
+                "standard": [
+                    "bufio",
+                    "context",
+                    "errors",
+                    "flag",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "net",
+                    "net/http",
+                    "os",
+                    "os/signal",
+                    "path/filepath",
+                    "slices",
+                    "strings",
+                    "syscall",
+                    "text/tabwriter",
+                    "time",
+                    "time/tzdata"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1/hubv1connect",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1/stationv1connect",
+                    "github.com/alice-and-cheshire/cheshire/internal/agent",
+                    "github.com/alice-and-cheshire/cheshire/internal/auth",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub/hubtools",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpclient",
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpreg",
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                    "github.com/alice-and-cheshire/cheshire/internal/providers",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/speech",
+                    "github.com/alice-and-cheshire/cheshire/internal/store",
+                    "github.com/alice-and-cheshire/cheshire/internal/store/admin",
+                    "github.com/alice-and-cheshire/cheshire/internal/store/hubstate",
+                    "github.com/alice-and-cheshire/cheshire/internal/store/legacy",
+                    "github.com/alice-and-cheshire/cheshire/internal/telemetry",
+                    "github.com/alice-and-cheshire/cheshire/internal/tracing",
+                    "github.com/alice-and-cheshire/cheshire/internal/turnlog"
+                ],
+                "externals": [
+                    "connectrpc.com/connect/v2",
+                    "connectrpc.com/connect/v2/connecthttp",
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "golang.org/x/net/http2/h2c",
+                    "google.golang.org/adk/v2/model",
+                    "google.golang.org/adk/v2/tool"
+                ],
+                "standard_count": 18,
+                "internals_count": 21,
+                "externals_count": 6,
+                "count": 45
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 21,
+            "instability": 1,
+            "abstractness_details": {
+                "methods": 9,
+                "functions": 37,
+                "interfaces": 1,
+                "structs": 8
+            },
+            "abstractions_count": 9,
+            "implementations_count": 46,
+            "abstractness": 0.16,
+            "distance": 0.16
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/cheshire-logrotated",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "errors",
+                    "flag",
+                    "fmt",
+                    "io",
+                    "io/fs",
+                    "log/slog",
+                    "os",
+                    "path/filepath",
+                    "strings",
+                    "time"
+                ],
+                "standard_count": 10,
+                "count": 10
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 0,
+            "instability": 1,
+            "abstractness_details": {
+                "methods": 1,
+                "functions": 2,
+                "structs": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 3,
+            "abstractness": 0.25,
+            "distance": 0.25
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/cheshire-mcp",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "crypto/subtle",
+                    "errors",
+                    "flag",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "net/http",
+                    "os",
+                    "os/signal",
+                    "strings",
+                    "syscall",
+                    "text/tabwriter",
+                    "time",
+                    "time/tzdata"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/agent",
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp"
+                ],
+                "standard_count": 15,
+                "internals_count": 3,
+                "externals_count": 1,
+                "count": 19
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 3,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 8
+            },
+            "abstractions_count": 0,
+            "implementations_count": 8,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/cheshired",
+            "files": [
+                "audiod.go",
+                "audioevents.go",
+                "buttons.go",
+                "commands.go",
+                "daemon.go",
+                "hardware.go",
+                "ledstate.go",
+                "main.go",
+                "offline.go",
+                "reboot_other.go",
+                "ringing.go",
+                "session.go",
+                "telemetry.go",
+                "timers.go",
+                "updateflow.go"
+            ],
+            "files_count": 15,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "flag",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "os",
+                    "os/signal",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "syscall",
+                    "time",
+                    "time/tzdata"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/device/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/logging",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/alarm",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/audioclient",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/bct3236",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/clock",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/input",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/leds",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/logforward",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/platform",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/ringtone",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/session",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/state",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/supervisor",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/sysinfo",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/timers",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/turnid",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/update",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/uplink"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/types/known/durationpb",
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 15,
+                "internals_count": 20,
+                "externals_count": 2,
+                "count": 37
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 20,
+            "instability": 1,
+            "abstractness_details": {
+                "methods": 67,
+                "functions": 24,
+                "interfaces": 6,
+                "structs": 12
+            },
+            "abstractions_count": 18,
+            "implementations_count": 91,
+            "abstractness": 0.17,
+            "distance": 0.17
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/ecapa-check",
+            "files": [
+                "main.go",
+                "soak.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "encoding/binary",
+                    "flag",
+                    "fmt",
+                    "math",
+                    "math/rand/v2",
+                    "os",
+                    "strings",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/ecapa",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/tflite"
+                ],
+                "standard_count": 8,
+                "internals_count": 2,
+                "count": 10
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 2,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 4
+            },
+            "abstractions_count": 0,
+            "implementations_count": 4,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/fbank-dump",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "encoding/binary",
+                    "encoding/json",
+                    "flag",
+                    "fmt",
+                    "os",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/fbank"
+                ],
+                "standard_count": 6,
+                "internals_count": 1,
+                "count": 7
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 1
+            },
+            "abstractions_count": 0,
+            "implementations_count": 1,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/rnnt-check",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "encoding/binary",
+                    "encoding/json",
+                    "flag",
+                    "fmt",
+                    "os"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/rnnt",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/tflite"
+                ],
+                "standard_count": 5,
+                "internals_count": 2,
+                "count": 7
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 2,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 2
+            },
+            "abstractions_count": 0,
+            "implementations_count": 2,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/spotify-auth",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "encoding/json",
+                    "flag",
+                    "fmt",
+                    "io",
+                    "net/http",
+                    "net/url",
+                    "os",
+                    "strings",
+                    "time"
+                ],
+                "standard_count": 9,
+                "count": 9
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 0,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 3,
+                "structs": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 3,
+            "abstractness": 0.25,
+            "distance": 0.25
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/tts-probe",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "fmt",
+                    "os",
+                    "time"
+                ],
+                "externals": [
+                    "github.com/gorilla/websocket"
+                ],
+                "standard_count": 4,
+                "externals_count": 1,
+                "count": 5
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 0,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 1
+            },
+            "abstractions_count": 0,
+            "implementations_count": 1,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/update-key",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "crypto/ed25519",
+                    "crypto/rand",
+                    "crypto/sha256",
+                    "encoding/hex",
+                    "encoding/json",
+                    "fmt",
+                    "os"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/station/update"
+                ],
+                "standard_count": 7,
+                "internals_count": 1,
+                "count": 8
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 8
+            },
+            "abstractions_count": 0,
+            "implementations_count": 8,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/cmd/yevil-check",
+            "files": [
+                "main_stub.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "fmt",
+                    "os"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/yevil"
+                ],
+                "standard_count": 2,
+                "internals_count": 1,
+                "count": 3
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 1
+            },
+            "abstractions_count": 0,
+            "implementations_count": 1,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "agentv1",
+            "path": "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/agent/v1",
+            "files": [
+                "agent.pb.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "reflect",
+                    "sync",
+                    "unsafe"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/reflect/protoreflect",
+                    "google.golang.org/protobuf/runtime/protoimpl",
+                    "google.golang.org/protobuf/types/known/durationpb"
+                ],
+                "standard_count": 3,
+                "externals_count": 3,
+                "count": 6
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/agent/v1"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 90,
+                "functions": 3,
+                "interfaces": 2,
+                "structs": 15
+            },
+            "abstractions_count": 17,
+            "implementations_count": 93,
+            "abstractness": 0.15,
+            "distance": 0.85
+        },
+        {
+            "name": "agentv1connect",
+            "path": "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/agent/v1/agentv1connect",
+            "files": [
+                "agent.connect.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "sync"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/agent/v1"
+                ],
+                "externals": [
+                    "connectrpc.com/connect/v2"
+                ],
+                "standard_count": 2,
+                "internals_count": 1,
+                "externals_count": 1,
+                "count": 4
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "methods": 11,
+                "functions": 2,
+                "interfaces": 2,
+                "structs": 5
+            },
+            "abstractions_count": 7,
+            "implementations_count": 13,
+            "abstractness": 0.35,
+            "distance": 0.35
+        },
+        {
+            "name": "devicev1",
+            "path": "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/device/v1",
+            "files": [
+                "audio.pb.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "reflect",
+                    "sync",
+                    "unsafe"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/reflect/protoreflect",
+                    "google.golang.org/protobuf/runtime/protoimpl"
+                ],
+                "standard_count": 3,
+                "internals_count": 1,
+                "externals_count": 2,
+                "count": 6
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/audioclient",
+                "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/device/v1"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 1,
+            "instability": 0.33,
+            "abstractness_details": {
+                "methods": 130,
+                "functions": 3,
+                "interfaces": 2,
+                "structs": 30
+            },
+            "abstractions_count": 32,
+            "implementations_count": 133,
+            "abstractness": 0.19,
+            "distance": 0.48
+        },
+        {
+            "name": "hubv1",
+            "path": "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1",
+            "files": [
+                "hub.pb.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "reflect",
+                    "sync",
+                    "unsafe"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/reflect/protoreflect",
+                    "google.golang.org/protobuf/runtime/protoimpl",
+                    "google.golang.org/protobuf/types/known/durationpb",
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 3,
+                "externals_count": 4,
+                "count": 7
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 50,
+                "functions": 3,
+                "interfaces": 1,
+                "structs": 10
+            },
+            "abstractions_count": 11,
+            "implementations_count": 53,
+            "abstractness": 0.17,
+            "distance": 0.83
+        },
+        {
+            "name": "hubv1connect",
+            "path": "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1/hubv1connect",
+            "files": [
+                "hub.connect.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "sync"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1"
+                ],
+                "externals": [
+                    "connectrpc.com/connect/v2"
+                ],
+                "standard_count": 2,
+                "internals_count": 1,
+                "externals_count": 1,
+                "count": 4
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1/hubv1connect"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 1,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 6,
+                "functions": 2,
+                "interfaces": 2,
+                "structs": 3
+            },
+            "abstractions_count": 5,
+            "implementations_count": 8,
+            "abstractness": 0.38,
+            "distance": 0.12
+        },
+        {
+            "name": "stationv1",
+            "path": "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+            "files": [
+                "station.pb.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "reflect",
+                    "sync",
+                    "unsafe"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/reflect/protoreflect",
+                    "google.golang.org/protobuf/runtime/protoimpl",
+                    "google.golang.org/protobuf/types/known/durationpb",
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 3,
+                "externals_count": 4,
+                "count": 7
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                "github.com/alice-and-cheshire/cheshire/internal/telemetry",
+                "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+            ],
+            "afferent_coupling": 4,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 591,
+                "functions": 3,
+                "interfaces": 6,
+                "structs": 89
+            },
+            "abstractions_count": 95,
+            "implementations_count": 594,
+            "abstractness": 0.14,
+            "distance": 0.86
+        },
+        {
+            "name": "stationv1connect",
+            "path": "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1/stationv1connect",
+            "files": [
+                "station.connect.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "sync"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "externals": [
+                    "connectrpc.com/connect/v2"
+                ],
+                "standard_count": 2,
+                "internals_count": 1,
+                "externals_count": 1,
+                "count": 4
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/session",
+                "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1/stationv1connect"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 1,
+            "instability": 0.33,
+            "abstractness_details": {
+                "methods": 11,
+                "functions": 2,
+                "interfaces": 2,
+                "structs": 5
+            },
+            "abstractions_count": 7,
+            "implementations_count": 13,
+            "abstractness": 0.35,
+            "distance": 0.32
+        },
+        {
+            "name": "agent",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/agent",
+            "files": [
+                "agent.go",
+                "alias.go",
+                "anekdot.go",
+                "calls.go",
+                "childmode.go",
+                "compat.go",
+                "conversation.go",
+                "done.go",
+                "env.go",
+                "env_mcp.go",
+                "env_model.go",
+                "genai.go",
+                "homecontrol.go",
+                "httpclient.go",
+                "infotools.go",
+                "localintent.go",
+                "mood.go",
+                "persona.go",
+                "privacy.go",
+                "prompt.go",
+                "reply.go",
+                "run.go",
+                "sentences.go",
+                "tavily.go",
+                "tools.go",
+                "trace.go",
+                "types.go"
+            ],
+            "files_count": 27,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "maps",
+                    "net",
+                    "net/http",
+                    "regexp",
+                    "slices",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "time",
+                    "unicode",
+                    "unicode/utf8"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/agent/llm",
+                    "github.com/alice-and-cheshire/cheshire/internal/agent/stationtools",
+                    "github.com/alice-and-cheshire/cheshire/internal/anekdot",
+                    "github.com/alice-and-cheshire/cheshire/internal/events",
+                    "github.com/alice-and-cheshire/cheshire/internal/hass",
+                    "github.com/alice-and-cheshire/cheshire/internal/providers",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/speech",
+                    "github.com/alice-and-cheshire/cheshire/internal/transport",
+                    "github.com/alice-and-cheshire/cheshire/internal/weather"
+                ],
+                "externals": [
+                    "go.opentelemetry.io/otel",
+                    "go.opentelemetry.io/otel/attribute",
+                    "go.opentelemetry.io/otel/codes",
+                    "go.opentelemetry.io/otel/trace",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/agent/llmagent",
+                    "google.golang.org/adk/v2/model",
+                    "google.golang.org/adk/v2/runner",
+                    "google.golang.org/adk/v2/session",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool",
+                    "google.golang.org/adk/v2/tool/mcptoolset",
+                    "google.golang.org/genai"
+                ],
+                "standard_count": 19,
+                "internals_count": 11,
+                "externals_count": 13,
+                "count": 43
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/hubtools",
+                "github.com/alice-and-cheshire/cheshire/internal/agent"
+            ],
+            "afferent_coupling": 3,
+            "efferent_coupling": 11,
+            "instability": 0.79,
+            "abstractness_details": {
+                "methods": 44,
+                "functions": 68,
+                "interfaces": 1,
+                "structs": 38
+            },
+            "abstractions_count": 39,
+            "implementations_count": 112,
+            "abstractness": 0.26,
+            "distance": 0.05
+        },
+        {
+            "name": "llm",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/agent/llm",
+            "files": [
+                "chat.go",
+                "chatstream.go",
+                "check.go",
+                "claude.go",
+                "claude_request.go",
+                "claude_response.go",
+                "claude_thinking.go",
+                "schema.go",
+                "trace.go"
+            ],
+            "files_count": 9,
+            "dependencies": {
+                "standard": [
+                    "bufio",
+                    "bytes",
+                    "cmp",
+                    "context",
+                    "encoding/base64",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "iter",
+                    "maps",
+                    "net/http",
+                    "slices",
+                    "strings",
+                    "time"
+                ],
+                "externals": [
+                    "github.com/anthropics/anthropic-sdk-go",
+                    "github.com/anthropics/anthropic-sdk-go/option",
+                    "go.opentelemetry.io/otel",
+                    "go.opentelemetry.io/otel/attribute",
+                    "go.opentelemetry.io/otel/codes",
+                    "go.opentelemetry.io/otel/trace",
+                    "google.golang.org/adk/v2/model",
+                    "google.golang.org/genai"
+                ],
+                "standard_count": 15,
+                "externals_count": 8,
+                "count": 23
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/providers",
+                "github.com/alice-and-cheshire/cheshire/internal/agent/llm"
+            ],
+            "afferent_coupling": 3,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 25,
+                "functions": 30,
+                "interfaces": 1,
+                "structs": 22
+            },
+            "abstractions_count": 23,
+            "implementations_count": 55,
+            "abstractness": 0.29,
+            "distance": 0.71
+        },
+        {
+            "name": "stationtools",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/agent/stationtools",
+            "files": [
+                "alarm.go",
+                "display.go",
+                "draw.go",
+                "repeat.go",
+                "ring.go",
+                "schedule.go",
+                "stationtools.go",
+                "timer.go",
+                "volume.go"
+            ],
+            "files_count": 9,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "slices",
+                    "strings",
+                    "sync/atomic",
+                    "time",
+                    "unicode"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/clock"
+                ],
+                "externals": [
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/model",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool",
+                    "google.golang.org/genai",
+                    "google.golang.org/protobuf/types/known/durationpb",
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 8,
+                "internals_count": 2,
+                "externals_count": 7,
+                "count": 17
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/agent",
+                "github.com/alice-and-cheshire/cheshire/internal/agent/stationtools"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 2,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 26,
+                "functions": 20,
+                "structs": 26
+            },
+            "abstractions_count": 26,
+            "implementations_count": 46,
+            "abstractness": 0.36,
+            "distance": 0.14
+        },
+        {
+            "name": "anekdot",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/anekdot",
+            "files": [
+                "anekdot.go",
+                "mcp.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "math/rand/v2",
+                    "net/http",
+                    "net/url",
+                    "slices",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/speech"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "golang.org/x/net/html",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 13,
+                "internals_count": 1,
+                "externals_count": 5,
+                "count": 19
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/anekdot"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 1,
+            "instability": 0.33,
+            "abstractness_details": {
+                "methods": 8,
+                "functions": 6,
+                "structs": 3
+            },
+            "abstractions_count": 3,
+            "implementations_count": 14,
+            "abstractness": 0.18,
+            "distance": 0.49
+        },
+        {
+            "name": "alsa",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/alsa",
+            "files": [
+                "alsa.go",
+                "stub.go",
+                "wide.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "errors",
+                    "fmt",
+                    "math",
+                    "sync/atomic"
+                ],
+                "standard_count": 4,
+                "count": 4
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/alsa"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 15,
+                "functions": 5,
+                "structs": 5
+            },
+            "abstractions_count": 5,
+            "implementations_count": 20,
+            "abstractness": 0.2,
+            "distance": 0.8
+        },
+        {
+            "name": "biotraits",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/biotraits",
+            "files": [
+                "biotraits.go",
+                "config.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "encoding/binary",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "math",
+                    "os",
+                    "path/filepath"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/tflite"
+                ],
+                "standard_count": 7,
+                "internals_count": 1,
+                "count": 8
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/biotraits"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 1,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 4,
+                "functions": 7,
+                "interfaces": 1,
+                "structs": 3
+            },
+            "abstractions_count": 4,
+            "implementations_count": 11,
+            "abstractness": 0.27,
+            "distance": 0.23
+        },
+        {
+            "name": "dsp",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/dsp",
+            "files": [
+                "dsp.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "math"
+                ],
+                "standard_count": 1,
+                "count": 1
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/turn",
+                "github.com/alice-and-cheshire/cheshire/internal/audio/dsp"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "functions": 8
+            },
+            "abstractions_count": 0,
+            "implementations_count": 8,
+            "abstractness": 0,
+            "distance": 1
+        },
+        {
+            "name": "ecapa",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/ecapa",
+            "files": [
+                "convert.go",
+                "ecapa.go",
+                "features.go",
+                "identify.go"
+            ],
+            "files_count": 4,
+            "dependencies": {
+                "standard": [
+                    "encoding/binary",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io/fs",
+                    "math",
+                    "os",
+                    "path/filepath",
+                    "sort",
+                    "strings",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/fbank",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/tflite"
+                ],
+                "standard_count": 11,
+                "internals_count": 2,
+                "count": 13
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/ecapa"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 2,
+            "instability": 0.67,
+            "abstractness_details": {
+                "methods": 11,
+                "functions": 12,
+                "interfaces": 1,
+                "structs": 3
+            },
+            "abstractions_count": 4,
+            "implementations_count": 23,
+            "abstractness": 0.15,
+            "distance": 0.18
+        },
+        {
+            "name": "fbank",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/fbank",
+            "files": [
+                "fbank.go",
+                "fft.go",
+                "mel.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "fmt",
+                    "math",
+                    "math/cmplx",
+                    "math/rand",
+                    "time"
+                ],
+                "standard_count": 5,
+                "count": 5
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/rnnt",
+                "github.com/alice-and-cheshire/cheshire/internal/audio/fbank"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 7,
+                "functions": 5,
+                "structs": 4
+            },
+            "abstractions_count": 4,
+            "implementations_count": 12,
+            "abstractness": 0.25,
+            "distance": 0.75
+        },
+        {
+            "name": "heal",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/heal",
+            "files": [
+                "dmix.go",
+                "limiter.go",
+                "monitor.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "fmt",
+                    "log/slog",
+                    "os",
+                    "os/exec",
+                    "path/filepath",
+                    "strings",
+                    "sync/atomic",
+                    "time"
+                ],
+                "standard_count": 9,
+                "count": 9
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/heal"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 9,
+                "functions": 3,
+                "structs": 4
+            },
+            "abstractions_count": 4,
+            "implementations_count": 12,
+            "abstractness": 0.25,
+            "distance": 0.75
+        },
+        {
+            "name": "mixer",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/mixer",
+            "files": [
+                "mixer.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "errors",
+                    "sync"
+                ],
+                "standard_count": 2,
+                "count": 2
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/output",
+                "github.com/alice-and-cheshire/cheshire/internal/audio/mixer"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 13,
+                "functions": 3,
+                "structs": 6
+            },
+            "abstractions_count": 6,
+            "implementations_count": 16,
+            "abstractness": 0.27,
+            "distance": 0.73
+        },
+        {
+            "name": "models",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/models",
+            "files": [
+                "metadata.go",
+                "models.go",
+                "phrases.go",
+                "registry.go",
+                "scan.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "io/fs",
+                    "os",
+                    "path/filepath",
+                    "regexp",
+                    "sort",
+                    "strconv",
+                    "strings",
+                    "unicode"
+                ],
+                "standard_count": 13,
+                "count": 13
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/models"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 13,
+                "functions": 14,
+                "structs": 12
+            },
+            "abstractions_count": 12,
+            "implementations_count": 27,
+            "abstractness": 0.31,
+            "distance": 0.69
+        },
+        {
+            "name": "opus",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/opus",
+            "files": [
+                "opus.go",
+                "stub.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "errors",
+                    "fmt"
+                ],
+                "standard_count": 2,
+                "count": 2
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/opus"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 13,
+                "functions": 2,
+                "structs": 4
+            },
+            "abstractions_count": 4,
+            "implementations_count": 15,
+            "abstractness": 0.21,
+            "distance": 0.79
+        },
+        {
+            "name": "output",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/output",
+            "files": [
+                "decode.go",
+                "device.go",
+                "player.go",
+                "streams.go",
+                "volume.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/binary",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "os",
+                    "slices",
+                    "sync",
+                    "sync/atomic",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/device/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/mixer",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/spectrum",
+                    "github.com/alice-and-cheshire/cheshire/internal/logging"
+                ],
+                "standard_count": 11,
+                "internals_count": 5,
+                "count": 16
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/output"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 5,
+            "instability": 0.83,
+            "abstractness_details": {
+                "methods": 35,
+                "functions": 4,
+                "interfaces": 4,
+                "structs": 11
+            },
+            "abstractions_count": 15,
+            "implementations_count": 39,
+            "abstractness": 0.28,
+            "distance": 0.11
+        },
+        {
+            "name": "rnnt",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/rnnt",
+            "files": [
+                "batch.go",
+                "beam.go",
+                "convert.go",
+                "dictionary.go",
+                "engine.go",
+                "eou.go",
+                "greedy.go"
+            ],
+            "files_count": 7,
+            "dependencies": {
+                "standard": [
+                    "bufio",
+                    "encoding/binary",
+                    "fmt",
+                    "io",
+                    "math",
+                    "os",
+                    "path/filepath",
+                    "sort",
+                    "strconv",
+                    "strings",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/fbank",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/tflite"
+                ],
+                "standard_count": 11,
+                "internals_count": 2,
+                "count": 13
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/rnnt"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 2,
+            "instability": 0.67,
+            "abstractness_details": {
+                "methods": 25,
+                "functions": 13,
+                "structs": 11
+            },
+            "abstractions_count": 11,
+            "implementations_count": 38,
+            "abstractness": 0.22,
+            "distance": 0.11
+        },
+        {
+            "name": "spectrum",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/spectrum",
+            "files": [
+                "spectrum.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "math"
+                ],
+                "standard_count": 1,
+                "count": 1
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/output",
+                "github.com/alice-and-cheshire/cheshire/internal/audio/spectrum"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 3,
+                "functions": 1,
+                "structs": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 4,
+            "abstractness": 0.2,
+            "distance": 0.8
+        },
+        {
+            "name": "stats",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/stats",
+            "files": [
+                "stats.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "math",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 3,
+                "internals_count": 1,
+                "externals_count": 1,
+                "count": 5
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/stats"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 1,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 23,
+                "functions": 4,
+                "structs": 3
+            },
+            "abstractions_count": 3,
+            "implementations_count": 27,
+            "abstractness": 0.1,
+            "distance": 0.4
+        },
+        {
+            "name": "tflite",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/tflite",
+            "files": [
+                "stub.go",
+                "tflite.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "errors"
+                ],
+                "standard_count": 1,
+                "count": 1
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/rnnt",
+                "github.com/alice-and-cheshire/cheshire/internal/audio/tflite"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 12,
+                "functions": 2,
+                "structs": 3
+            },
+            "abstractions_count": 3,
+            "implementations_count": 14,
+            "abstractness": 0.18,
+            "distance": 0.82
+        },
+        {
+            "name": "turn",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/turn",
+            "files": [
+                "config.go",
+                "frames.go",
+                "turn.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "log/slog",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/dsp",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/vad"
+                ],
+                "standard_count": 3,
+                "internals_count": 3,
+                "count": 6
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/turn"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 3,
+            "instability": 0.75,
+            "abstractness_details": {
+                "methods": 19,
+                "functions": 5,
+                "interfaces": 1,
+                "structs": 8
+            },
+            "abstractions_count": 9,
+            "implementations_count": 24,
+            "abstractness": 0.27,
+            "distance": 0.02
+        },
+        {
+            "name": "ultrasound",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/ultrasound",
+            "files": [
+                "ultrasound.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "errors",
+                    "math"
+                ],
+                "standard_count": 2,
+                "count": 2
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/ultrasound"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 6,
+                "functions": 2,
+                "structs": 2
+            },
+            "abstractions_count": 2,
+            "implementations_count": 8,
+            "abstractness": 0.2,
+            "distance": 0.8
+        },
+        {
+            "name": "vad",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/vad",
+            "files": [
+                "floor.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "math",
+                    "time"
+                ],
+                "standard_count": 2,
+                "count": 2
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/audio/vad"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "functions": 1
+            },
+            "abstractions_count": 0,
+            "implementations_count": 1,
+            "abstractness": 0,
+            "distance": 1
+        },
+        {
+            "name": "yevil",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/audio/yevil",
+            "files": [
+                "stub.go",
+                "yevil.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "errors"
+                ],
+                "standard_count": 1,
+                "count": 1
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/audio/yevil"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 42,
+                "functions": 1,
+                "structs": 8
+            },
+            "abstractions_count": 8,
+            "implementations_count": 43,
+            "abstractness": 0.16,
+            "distance": 0.84
+        },
+        {
+            "name": "auth",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/auth",
+            "files": [
+                "account.go",
+                "auth.go",
+                "limiter.go",
+                "oidc.go",
+                "password.go",
+                "service.go",
+                "token.go",
+                "tokens_api.go",
+                "users.go"
+            ],
+            "files_count": 9,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "crypto/rand",
+                    "crypto/sha256",
+                    "crypto/subtle",
+                    "encoding/base64",
+                    "encoding/hex",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "html/template",
+                    "log/slog",
+                    "net",
+                    "net/http",
+                    "net/netip",
+                    "slices",
+                    "strings",
+                    "sync",
+                    "time",
+                    "unicode/utf8"
+                ],
+                "externals": [
+                    "github.com/coreos/go-oidc/v3/oidc",
+                    "golang.org/x/crypto/argon2",
+                    "golang.org/x/oauth2"
+                ],
+                "standard_count": 19,
+                "externals_count": 3,
+                "count": 22
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store/admin",
+                "github.com/alice-and-cheshire/cheshire/internal/auth"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 43,
+                "functions": 32,
+                "interfaces": 1,
+                "structs": 25
+            },
+            "abstractions_count": 26,
+            "implementations_count": 75,
+            "abstractness": 0.26,
+            "distance": 0.74
+        },
+        {
+            "name": "calc",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/calc",
+            "files": [
+                "clock.go",
+                "expr.go",
+                "mcp.go",
+                "tool.go",
+                "units.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "math",
+                    "sort",
+                    "strconv",
+                    "strings",
+                    "time",
+                    "unicode"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 9,
+                "externals_count": 4,
+                "count": 13
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/calc"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 16,
+                "functions": 16,
+                "structs": 10
+            },
+            "abstractions_count": 10,
+            "implementations_count": 32,
+            "abstractness": 0.24,
+            "distance": 0.76
+        },
+        {
+            "name": "currency",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/currency",
+            "files": [
+                "currency.go",
+                "mcp.go",
+                "names.go",
+                "sources.go"
+            ],
+            "files_count": 4,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "encoding/json",
+                    "encoding/xml",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "math",
+                    "net/http",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "golang.org/x/text/encoding/charmap",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 13,
+                "externals_count": 5,
+                "count": 18
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/currency"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 7,
+                "functions": 17,
+                "structs": 14
+            },
+            "abstractions_count": 14,
+            "implementations_count": 24,
+            "abstractness": 0.37,
+            "distance": 0.63
+        },
+        {
+            "name": "envcfg",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/envcfg",
+            "files": [
+                "envcfg.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/settings"
+                ],
+                "standard_count": 1,
+                "internals_count": 1,
+                "count": 2
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 5
+            },
+            "abstractions_count": 0,
+            "implementations_count": 5,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "events",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/events",
+            "files": [
+                "kulturdaten.go",
+                "mcp.go",
+                "period.go",
+                "sources.go",
+                "tool.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "html",
+                    "io",
+                    "net/http",
+                    "slices",
+                    "sort",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 13,
+                "externals_count": 4,
+                "count": 17
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/events"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 8,
+                "functions": 18,
+                "structs": 18
+            },
+            "abstractions_count": 18,
+            "implementations_count": 26,
+            "abstractness": 0.41,
+            "distance": 0.59
+        },
+        {
+            "name": "hass",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/hass",
+            "files": [
+                "aliases.go",
+                "client.go",
+                "conversation.go",
+                "devicelookup.go",
+                "devices.go",
+                "forecast.go",
+                "mcp.go",
+                "registry.go",
+                "todo.go",
+                "ws.go"
+            ],
+            "files_count": 10,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "net/http",
+                    "sort",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "externals": [
+                    "github.com/gorilla/websocket",
+                    "github.com/modelcontextprotocol/go-sdk/mcp"
+                ],
+                "standard_count": 11,
+                "externals_count": 2,
+                "count": 13
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/weather",
+                "github.com/alice-and-cheshire/cheshire/internal/hass"
+            ],
+            "afferent_coupling": 3,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 32,
+                "functions": 9,
+                "structs": 32
+            },
+            "abstractions_count": 32,
+            "implementations_count": 41,
+            "abstractness": 0.44,
+            "distance": 0.56
+        },
+        {
+            "name": "hub",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/hub",
+            "files": [
+                "alarmroute.go",
+                "alarms.go",
+                "announce.go",
+                "arbiter.go",
+                "childmode.go",
+                "chime.go",
+                "config.go",
+                "config_integrations.go",
+                "config_speech.go",
+                "connect.go",
+                "dnd.go",
+                "dndroute.go",
+                "drawing.go",
+                "endspeech.go",
+                "events.go",
+                "fallback.go",
+                "followup.go",
+                "hadevices.go",
+                "haface.go",
+                "hub.go",
+                "intercom.go",
+                "inventory.go",
+                "light.go",
+                "livestream.go",
+                "mcp.go",
+                "memory.go",
+                "memoryport.go",
+                "musicstations.go",
+                "noise.go",
+                "notify.go",
+                "owners.go",
+                "persist.go",
+                "persona.go",
+                "phrases.go",
+                "registry.go",
+                "selftest.go",
+                "service.go",
+                "session.go",
+                "sleep.go",
+                "speaker.go",
+                "stationview.go",
+                "timeroute.go",
+                "timers.go",
+                "trace.go",
+                "transcript.go",
+                "turn.go",
+                "turnmeta.go",
+                "turnreport.go",
+                "turnrx.go",
+                "turntools.go",
+                "ui.go",
+                "uiapi_actions.go",
+                "uiapi_overview.go",
+                "uiapi_telemetry.go",
+                "uiapi_turns.go",
+                "uiapi_voices.go",
+                "update.go",
+                "uplink_telemetry.go",
+                "voices.go",
+                "weatherask.go",
+                "weatherroute.go"
+            ],
+            "files_count": 61,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "cmp",
+                    "context",
+                    "crypto/rand",
+                    "crypto/sha256",
+                    "crypto/subtle",
+                    "embed",
+                    "encoding/base64",
+                    "encoding/binary",
+                    "encoding/hex",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "io/fs",
+                    "log/slog",
+                    "math",
+                    "math/rand/v2",
+                    "mime",
+                    "net/http",
+                    "os",
+                    "path",
+                    "path/filepath",
+                    "regexp",
+                    "runtime/debug",
+                    "slices",
+                    "sort",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "time",
+                    "unicode",
+                    "unicode/utf8"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/hub/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1/stationv1connect",
+                    "github.com/alice-and-cheshire/cheshire/internal/agent",
+                    "github.com/alice-and-cheshire/cheshire/internal/agent/llm",
+                    "github.com/alice-and-cheshire/cheshire/internal/audio/vad",
+                    "github.com/alice-and-cheshire/cheshire/internal/auth",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub/hamqtt",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub/hubtools",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpreg",
+                    "github.com/alice-and-cheshire/cheshire/internal/providers",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/speech",
+                    "github.com/alice-and-cheshire/cheshire/internal/telemetry",
+                    "github.com/alice-and-cheshire/cheshire/internal/tracing",
+                    "github.com/alice-and-cheshire/cheshire/internal/turnlog",
+                    "github.com/alice-and-cheshire/cheshire/internal/turnmeta"
+                ],
+                "externals": [
+                    "connectrpc.com/connect/v2",
+                    "go.opentelemetry.io/otel",
+                    "go.opentelemetry.io/otel/attribute",
+                    "go.opentelemetry.io/otel/codes",
+                    "go.opentelemetry.io/otel/trace",
+                    "golang.org/x/net/http2",
+                    "google.golang.org/protobuf/proto",
+                    "google.golang.org/protobuf/types/known/durationpb",
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 34,
+                "internals_count": 18,
+                "externals_count": 9,
+                "count": 61
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store/legacy",
+                "github.com/alice-and-cheshire/cheshire/internal/hub"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 18,
+            "instability": 0.9,
+            "abstractness_details": {
+                "methods": 353,
+                "functions": 151,
+                "interfaces": 11,
+                "structs": 132
+            },
+            "abstractions_count": 143,
+            "implementations_count": 504,
+            "abstractness": 0.22,
+            "distance": 0.12
+        },
+        {
+            "name": "hamqtt",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/hub/hamqtt",
+            "files": [
+                "client.go",
+                "commands.go",
+                "discovery.go",
+                "notify.go",
+                "state.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/telemetry"
+                ],
+                "externals": [
+                    "github.com/eclipse/paho.mqtt.golang"
+                ],
+                "standard_count": 9,
+                "internals_count": 2,
+                "externals_count": 1,
+                "count": 12
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/hamqtt"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 2,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 21,
+                "functions": 7,
+                "interfaces": 2,
+                "structs": 8
+            },
+            "abstractions_count": 10,
+            "implementations_count": 28,
+            "abstractness": 0.26,
+            "distance": 0.24
+        },
+        {
+            "name": "hubtools",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/hub/hubtools",
+            "files": [
+                "dnd.go",
+                "hubtools.go",
+                "intercom.go",
+                "memory.go",
+                "noise.go",
+                "sleep.go"
+            ],
+            "files_count": 6,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "strings",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/agent"
+                ],
+                "externals": [
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 4,
+                "internals_count": 1,
+                "externals_count": 3,
+                "count": 8
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/hubtools"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 1,
+            "instability": 0.33,
+            "abstractness_details": {
+                "functions": 8,
+                "interfaces": 1,
+                "structs": 12
+            },
+            "abstractions_count": 13,
+            "implementations_count": 8,
+            "abstractness": 0.62,
+            "distance": 0.05
+        },
+        {
+            "name": "music",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+            "files": [
+                "auth.go",
+                "control.go",
+                "proclog.go",
+                "pump.go",
+                "stations.go",
+                "status.go",
+                "supervisor.go",
+                "tools.go"
+            ],
+            "files_count": 8,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "crypto/rand",
+                    "embed",
+                    "encoding/hex",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "html/template",
+                    "io",
+                    "log/slog",
+                    "net/http",
+                    "net/url",
+                    "os",
+                    "os/exec",
+                    "path/filepath",
+                    "regexp",
+                    "slices",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "syscall",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/spotify",
+                    "github.com/alice-and-cheshire/cheshire/internal/telemetry",
+                    "github.com/alice-and-cheshire/cheshire/internal/tracing"
+                ],
+                "externals": [
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 23,
+                "internals_count": 4,
+                "externals_count": 3,
+                "count": 30
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store/legacy",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/music"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 4,
+            "instability": 0.67,
+            "abstractness_details": {
+                "methods": 56,
+                "functions": 13,
+                "interfaces": 4,
+                "structs": 29
+            },
+            "abstractions_count": 33,
+            "implementations_count": 69,
+            "abstractness": 0.32,
+            "distance": 0.01
+        },
+        {
+            "name": "logging",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/logging",
+            "files": [
+                "level.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "log/slog",
+                    "strings"
+                ],
+                "standard_count": 2,
+                "count": 2
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/audioclient",
+                "github.com/alice-and-cheshire/cheshire/internal/logging"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "functions": 1
+            },
+            "abstractions_count": 0,
+            "implementations_count": 1,
+            "abstractness": 0,
+            "distance": 1
+        },
+        {
+            "name": "mcpclient",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/mcpclient",
+            "files": [
+                "api.go",
+                "conn.go",
+                "manager.go",
+                "status.go",
+                "telemetry.go",
+                "tools.go",
+                "transport.go"
+            ],
+            "files_count": 7,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "net/http",
+                    "os",
+                    "os/exec",
+                    "regexp",
+                    "slices",
+                    "sort",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpreg",
+                    "github.com/alice-and-cheshire/cheshire/internal/turnmeta"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "go.opentelemetry.io/otel",
+                    "go.opentelemetry.io/otel/attribute",
+                    "go.opentelemetry.io/otel/codes",
+                    "go.opentelemetry.io/otel/metric",
+                    "go.opentelemetry.io/otel/trace",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/model",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/toolutils",
+                    "google.golang.org/genai"
+                ],
+                "standard_count": 17,
+                "internals_count": 2,
+                "externals_count": 11,
+                "count": 30
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpclient"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 2,
+            "instability": 0.67,
+            "abstractness_details": {
+                "methods": 51,
+                "functions": 20,
+                "structs": 29
+            },
+            "abstractions_count": 29,
+            "implementations_count": 71,
+            "abstractness": 0.29,
+            "distance": 0.04
+        },
+        {
+            "name": "mcpreg",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/mcpreg",
+            "files": [
+                "mcpreg.go",
+                "memstore.go",
+                "registry.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "maps",
+                    "net/url",
+                    "regexp",
+                    "slices",
+                    "strings",
+                    "sync"
+                ],
+                "standard_count": 10,
+                "count": 10
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store",
+                "github.com/alice-and-cheshire/cheshire/internal/mcpreg"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 9,
+                "functions": 2,
+                "interfaces": 2,
+                "structs": 3
+            },
+            "abstractions_count": 5,
+            "implementations_count": 11,
+            "abstractness": 0.31,
+            "distance": 0.69
+        },
+        {
+            "name": "mcpserver",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+            "files": [
+                "homeloc.go",
+                "mcpserver.go",
+                "settings.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "net/http",
+                    "slices",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/anekdot",
+                    "github.com/alice-and-cheshire/cheshire/internal/calc",
+                    "github.com/alice-and-cheshire/cheshire/internal/currency",
+                    "github.com/alice-and-cheshire/cheshire/internal/events",
+                    "github.com/alice-and-cheshire/cheshire/internal/hass",
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpreg",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/todo",
+                    "github.com/alice-and-cheshire/cheshire/internal/transport",
+                    "github.com/alice-and-cheshire/cheshire/internal/weather"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp"
+                ],
+                "standard_count": 9,
+                "internals_count": 10,
+                "externals_count": 1,
+                "count": 20
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 10,
+            "instability": 0.91,
+            "abstractness_details": {
+                "methods": 1,
+                "functions": 10,
+                "structs": 4
+            },
+            "abstractions_count": 4,
+            "implementations_count": 11,
+            "abstractness": 0.27,
+            "distance": 0.18
+        },
+        {
+            "name": "mcptest",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/mcpserver/mcptest",
+            "files": [
+                "mcptest.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/json",
+                    "reflect",
+                    "testing"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/genai"
+                ],
+                "standard_count": 4,
+                "externals_count": 3,
+                "count": 7
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 0,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 8,
+                "interfaces": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 8,
+            "abstractness": 0.11,
+            "distance": 0.11
+        },
+        {
+            "name": "providers",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/providers",
+            "files": [
+                "api.go",
+                "llm.go",
+                "probe.go",
+                "providers.go",
+                "speech.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "encoding/binary",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "iter",
+                    "log/slog",
+                    "net/http",
+                    "net/url",
+                    "reflect",
+                    "slices",
+                    "strings",
+                    "time",
+                    "unicode"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/agent/llm",
+                    "github.com/alice-and-cheshire/cheshire/internal/auth",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/speech"
+                ],
+                "externals": [
+                    "github.com/anthropics/anthropic-sdk-go/option",
+                    "google.golang.org/adk/v2/model",
+                    "google.golang.org/genai"
+                ],
+                "standard_count": 16,
+                "internals_count": 4,
+                "externals_count": 3,
+                "count": 23
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/providers"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 4,
+            "instability": 0.67,
+            "abstractness_details": {
+                "methods": 28,
+                "functions": 25,
+                "interfaces": 4,
+                "structs": 21
+            },
+            "abstractions_count": 25,
+            "implementations_count": 53,
+            "abstractness": 0.32,
+            "distance": 0.01
+        },
+        {
+            "name": "settings",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/settings",
+            "files": [
+                "bootstrap.go",
+                "catalog.go",
+                "check.go",
+                "keys_auth.go",
+                "keys_hub.go",
+                "keys_integrations.go",
+                "keys_providers.go",
+                "settings.go"
+            ],
+            "files_count": 8,
+            "dependencies": {
+                "standard": [
+                    "fmt",
+                    "net/url",
+                    "os",
+                    "path/filepath",
+                    "slices",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "standard_count": 9,
+                "count": 9
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store/legacy",
+                "github.com/alice-and-cheshire/cheshire/internal/settings"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 5,
+                "functions": 19,
+                "interfaces": 1,
+                "structs": 2
+            },
+            "abstractions_count": 3,
+            "implementations_count": 24,
+            "abstractness": 0.11,
+            "distance": 0.89
+        },
+        {
+            "name": "speech",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/speech",
+            "files": [
+                "normalize.go",
+                "num2words.go",
+                "ogg.go",
+                "openai_tts.go",
+                "provider.go",
+                "resample.go",
+                "sentence.go",
+                "speaches.go",
+                "tts.go",
+                "tts_options.go"
+            ],
+            "files_count": 10,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "crypto/rand",
+                    "encoding/binary",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "log/slog",
+                    "math",
+                    "mime/multipart",
+                    "net/http",
+                    "net/textproto",
+                    "regexp",
+                    "strconv",
+                    "strings",
+                    "sync/atomic",
+                    "time",
+                    "unicode",
+                    "unicode/utf8"
+                ],
+                "externals": [
+                    "github.com/gorilla/websocket"
+                ],
+                "standard_count": 20,
+                "externals_count": 1,
+                "count": 21
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/speech"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 24,
+                "functions": 62,
+                "interfaces": 4,
+                "structs": 26
+            },
+            "abstractions_count": 30,
+            "implementations_count": 86,
+            "abstractness": 0.26,
+            "distance": 0.74
+        },
+        {
+            "name": "spotify",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/spotify",
+            "files": [
+                "play.go",
+                "spotify.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "math/rand/v2",
+                    "net/http",
+                    "net/url",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time",
+                    "unicode"
+                ],
+                "standard_count": 14,
+                "count": 14
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                "github.com/alice-and-cheshire/cheshire/internal/spotify"
+            ],
+            "afferent_coupling": 3,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 28,
+                "functions": 5,
+                "structs": 17
+            },
+            "abstractions_count": 17,
+            "implementations_count": 33,
+            "abstractness": 0.34,
+            "distance": 0.66
+        },
+        {
+            "name": "alarm",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/alarm",
+            "files": [
+                "alarm.go",
+                "controller.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "log/slog",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/ringtone",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/timers"
+                ],
+                "standard_count": 4,
+                "internals_count": 3,
+                "count": 7
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/alarm"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 3,
+            "instability": 0.75,
+            "abstractness_details": {
+                "methods": 18,
+                "functions": 2,
+                "interfaces": 1,
+                "structs": 6
+            },
+            "abstractions_count": 7,
+            "implementations_count": 20,
+            "abstractness": 0.26,
+            "distance": 0.01
+        },
+        {
+            "name": "audioclient",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/audioclient",
+            "files": [
+                "client.go",
+                "send.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "sync/atomic",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/device/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/internal/logging",
+                    "github.com/alice-and-cheshire/cheshire/internal/station/ipc"
+                ],
+                "standard_count": 6,
+                "internals_count": 4,
+                "count": 10
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/audioclient"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 4,
+            "instability": 0.8,
+            "abstractness_details": {
+                "methods": 15,
+                "functions": 1,
+                "interfaces": 1,
+                "structs": 1
+            },
+            "abstractions_count": 2,
+            "implementations_count": 16,
+            "abstractness": 0.11,
+            "distance": 0.09
+        },
+        {
+            "name": "bct3236",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/bct3236",
+            "files": [
+                "bct3236.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "fmt",
+                    "os",
+                    "unsafe"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/station/leds"
+                ],
+                "externals": [
+                    "golang.org/x/sys/unix"
+                ],
+                "standard_count": 3,
+                "internals_count": 1,
+                "externals_count": 1,
+                "count": 5
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/bct3236"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 1,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 5,
+                "functions": 4,
+                "interfaces": 1,
+                "structs": 5
+            },
+            "abstractions_count": 6,
+            "implementations_count": 9,
+            "abstractness": 0.4,
+            "distance": 0.1
+        },
+        {
+            "name": "clock",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/clock",
+            "files": [
+                "clock.go",
+                "controller.go",
+                "frame.go",
+                "glyphs.go",
+                "marquee.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "os",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "standard_count": 9,
+                "internals_count": 1,
+                "count": 10
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/agent",
+                "github.com/alice-and-cheshire/cheshire/internal/agent/stationtools",
+                "github.com/alice-and-cheshire/cheshire/internal/station/clock"
+            ],
+            "afferent_coupling": 3,
+            "efferent_coupling": 1,
+            "instability": 0.25,
+            "abstractness_details": {
+                "methods": 26,
+                "functions": 17,
+                "interfaces": 1,
+                "structs": 40
+            },
+            "abstractions_count": 41,
+            "implementations_count": 43,
+            "abstractness": 0.49,
+            "distance": 0.26
+        },
+        {
+            "name": "input",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/input",
+            "files": [
+                "detector.go",
+                "device.go",
+                "event.go",
+                "input.go",
+                "manager.go",
+                "options.go"
+            ],
+            "files_count": 6,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/binary",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "os",
+                    "runtime",
+                    "sync",
+                    "time"
+                ],
+                "standard_count": 9,
+                "count": 9
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/input"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 8,
+                "functions": 12,
+                "structs": 6
+            },
+            "abstractions_count": 6,
+            "implementations_count": 20,
+            "abstractness": 0.23,
+            "distance": 0.77
+        },
+        {
+            "name": "ipc",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/ipc",
+            "files": [
+                "ipc.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "bufio",
+                    "context",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "net"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/proto"
+                ],
+                "standard_count": 6,
+                "externals_count": 1,
+                "count": 7
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/audioclient",
+                "github.com/alice-and-cheshire/cheshire/internal/station/ipc"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 7,
+                "functions": 5,
+                "structs": 3
+            },
+            "abstractions_count": 3,
+            "implementations_count": 12,
+            "abstractness": 0.2,
+            "distance": 0.8
+        },
+        {
+            "name": "leds",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/leds",
+            "files": [
+                "brightness.go",
+                "equalizer.go",
+                "flags.go",
+                "leds.go",
+                "mood.go",
+                "presets.go",
+                "registry.go",
+                "renderer.go",
+                "scene.go",
+                "status.go"
+            ],
+            "files_count": 10,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "log",
+                    "math",
+                    "os",
+                    "sort",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "time"
+                ],
+                "standard_count": 13,
+                "count": 13
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/bct3236",
+                "github.com/alice-and-cheshire/cheshire/internal/station/leds"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 43,
+                "functions": 51,
+                "interfaces": 3,
+                "structs": 28
+            },
+            "abstractions_count": 31,
+            "implementations_count": 94,
+            "abstractness": 0.25,
+            "distance": 0.75
+        },
+        {
+            "name": "logforward",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/logforward",
+            "files": [
+                "logforward.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "fmt",
+                    "log/slog",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 7,
+                "internals_count": 1,
+                "externals_count": 1,
+                "count": 9
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/logforward"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 1,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 9,
+                "functions": 2,
+                "interfaces": 1,
+                "structs": 2
+            },
+            "abstractions_count": 3,
+            "implementations_count": 11,
+            "abstractness": 0.21,
+            "distance": 0.29
+        },
+        {
+            "name": "platform",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/platform",
+            "files": [
+                "platform.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "os"
+                ],
+                "standard_count": 1,
+                "count": 1
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/platform"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 1,
+                "functions": 2,
+                "structs": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 3,
+            "abstractness": 0.25,
+            "distance": 0.75
+        },
+        {
+            "name": "ringtone",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/ringtone",
+            "files": [
+                "loop.go",
+                "ringtone.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "math",
+                    "time"
+                ],
+                "standard_count": 2,
+                "count": 2
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/alarm",
+                "github.com/alice-and-cheshire/cheshire/internal/station/ringtone"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 2,
+                "functions": 12,
+                "structs": 4
+            },
+            "abstractions_count": 4,
+            "implementations_count": 14,
+            "abstractness": 0.22,
+            "distance": 0.78
+        },
+        {
+            "name": "session",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/session",
+            "files": [
+                "session.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "crypto/tls",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "math/rand",
+                    "net",
+                    "net/http",
+                    "net/http/httptrace",
+                    "strings",
+                    "sync",
+                    "sync/atomic",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1",
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1/stationv1connect"
+                ],
+                "externals": [
+                    "connectrpc.com/connect/v2",
+                    "connectrpc.com/connect/v2/connecthttp",
+                    "google.golang.org/protobuf/proto"
+                ],
+                "standard_count": 13,
+                "internals_count": 2,
+                "externals_count": 3,
+                "count": 18
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/session"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 2,
+            "instability": 0.67,
+            "abstractness_details": {
+                "methods": 14,
+                "functions": 3,
+                "interfaces": 1,
+                "structs": 4
+            },
+            "abstractions_count": 5,
+            "implementations_count": 17,
+            "abstractness": 0.23,
+            "distance": 0.1
+        },
+        {
+            "name": "state",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/state",
+            "files": [
+                "state.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "time"
+                ],
+                "standard_count": 1,
+                "count": 1
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/state"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 9,
+                "functions": 1,
+                "structs": 3
+            },
+            "abstractions_count": 3,
+            "implementations_count": 10,
+            "abstractness": 0.23,
+            "distance": 0.77
+        },
+        {
+            "name": "supervisor",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/supervisor",
+            "files": [
+                "exec.go",
+                "exec_other.go",
+                "supervisor.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "os",
+                    "os/exec",
+                    "runtime",
+                    "sync",
+                    "sync/atomic",
+                    "syscall",
+                    "time"
+                ],
+                "standard_count": 11,
+                "count": 11
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/supervisor"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 14,
+                "functions": 3,
+                "interfaces": 2,
+                "structs": 8
+            },
+            "abstractions_count": 10,
+            "implementations_count": 17,
+            "abstractness": 0.37,
+            "distance": 0.63
+        },
+        {
+            "name": "sysinfo",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/sysinfo",
+            "files": [
+                "proc.go",
+                "statfs_unix.go",
+                "sysinfo.go",
+                "wifi.go"
+            ],
+            "files_count": 4,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "io/fs",
+                    "os",
+                    "os/exec",
+                    "path",
+                    "sort",
+                    "strconv",
+                    "strings",
+                    "time"
+                ],
+                "externals": [
+                    "golang.org/x/sys/unix"
+                ],
+                "standard_count": 9,
+                "externals_count": 1,
+                "count": 10
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/sysinfo"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 15,
+                "functions": 12,
+                "structs": 6
+            },
+            "abstractions_count": 6,
+            "implementations_count": 27,
+            "abstractness": 0.18,
+            "distance": 0.82
+        },
+        {
+            "name": "timers",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/timers",
+            "files": [
+                "repeat.go",
+                "scheduler.go",
+                "store.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "encoding/json",
+                    "errors",
+                    "os",
+                    "path/filepath",
+                    "slices",
+                    "sort",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "externals": [
+                    "google.golang.org/protobuf/types/known/timestamppb"
+                ],
+                "standard_count": 8,
+                "internals_count": 1,
+                "externals_count": 1,
+                "count": 10
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/alarm",
+                "github.com/alice-and-cheshire/cheshire/internal/station/timers"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 1,
+            "instability": 0.33,
+            "abstractness_details": {
+                "methods": 21,
+                "functions": 7,
+                "interfaces": 2,
+                "structs": 6
+            },
+            "abstractions_count": 8,
+            "implementations_count": 28,
+            "abstractness": 0.22,
+            "distance": 0.45
+        },
+        {
+            "name": "turnid",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/turnid",
+            "files": [
+                "turnid.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "sync"
+                ],
+                "standard_count": 1,
+                "count": 1
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/turnid"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 1,
+                "functions": 1,
+                "structs": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 2,
+            "abstractness": 0.33,
+            "distance": 0.67
+        },
+        {
+            "name": "update",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/update",
+            "files": [
+                "pubkey.go",
+                "rollback.go",
+                "signature.go",
+                "trial.go",
+                "update.go"
+            ],
+            "files_count": 5,
+            "dependencies": {
+                "standard": [
+                    "archive/tar",
+                    "compress/gzip",
+                    "context",
+                    "crypto/ed25519",
+                    "crypto/sha256",
+                    "encoding/hex",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "net/http",
+                    "os",
+                    "path/filepath",
+                    "strings",
+                    "time"
+                ],
+                "standard_count": 15,
+                "count": 15
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/update"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 20,
+                "functions": 9,
+                "structs": 4
+            },
+            "abstractions_count": 4,
+            "implementations_count": 29,
+            "abstractness": 0.12,
+            "distance": 0.88
+        },
+        {
+            "name": "uplink",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/station/uplink",
+            "files": [
+                "queue.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "sync",
+                    "sync/atomic",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "standard_count": 3,
+                "internals_count": 1,
+                "count": 4
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/station/uplink"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 1,
+            "instability": 0.5,
+            "abstractness_details": {
+                "methods": 7,
+                "functions": 4,
+                "interfaces": 1,
+                "structs": 2
+            },
+            "abstractions_count": 3,
+            "implementations_count": 11,
+            "abstractness": 0.21,
+            "distance": 0.29
+        },
+        {
+            "name": "store",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/store",
+            "files": [
+                "copy.go",
+                "copyverify.go",
+                "credentials.go",
+                "mcpservers.go",
+                "memory.go",
+                "meta.go",
+                "migrate.go",
+                "owners.go",
+                "people.go",
+                "secret.go",
+                "sessions.go",
+                "settings.go",
+                "source.go",
+                "stations.go",
+                "store.go",
+                "turns.go",
+                "users.go"
+            ],
+            "files_count": 17,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "crypto/aes",
+                    "crypto/cipher",
+                    "crypto/rand",
+                    "crypto/sha256",
+                    "database/sql",
+                    "embed",
+                    "encoding/base64",
+                    "encoding/binary",
+                    "encoding/hex",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "hash",
+                    "io/fs",
+                    "maps",
+                    "math",
+                    "os",
+                    "path",
+                    "path/filepath",
+                    "slices",
+                    "strconv",
+                    "strings",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/auth",
+                    "github.com/alice-and-cheshire/cheshire/internal/mcpreg",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/turnlog"
+                ],
+                "externals": [
+                    "github.com/jackc/pgx/v5/stdlib",
+                    "modernc.org/sqlite"
+                ],
+                "standard_count": 24,
+                "internals_count": 4,
+                "externals_count": 2,
+                "count": 30
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 4,
+            "instability": 0.8,
+            "abstractness_details": {
+                "methods": 98,
+                "functions": 44,
+                "interfaces": 3,
+                "structs": 22
+            },
+            "abstractions_count": 25,
+            "implementations_count": 142,
+            "abstractness": 0.15,
+            "distance": 0.05
+        },
+        {
+            "name": "admin",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/store/admin",
+            "files": [
+                "admin.go",
+                "integrations.go",
+                "settings.go",
+                "stations.go"
+            ],
+            "files_count": 4,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "maps",
+                    "net/http",
+                    "slices",
+                    "strings",
+                    "sync/atomic",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/auth",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/store"
+                ],
+                "standard_count": 11,
+                "internals_count": 4,
+                "count": 15
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store/admin"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 4,
+            "instability": 0.8,
+            "abstractness_details": {
+                "methods": 22,
+                "functions": 7,
+                "structs": 11
+            },
+            "abstractions_count": 11,
+            "implementations_count": 29,
+            "abstractness": 0.28,
+            "distance": 0.08
+        },
+        {
+            "name": "hubstate",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/store/hubstate",
+            "files": [
+                "hubstate.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "fmt",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/hub",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                    "github.com/alice-and-cheshire/cheshire/internal/store"
+                ],
+                "standard_count": 3,
+                "internals_count": 3,
+                "count": 6
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store/hubstate"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 3,
+            "instability": 0.75,
+            "abstractness_details": {
+                "methods": 14,
+                "functions": 2,
+                "structs": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 16,
+            "abstractness": 0.06,
+            "distance": 0.19
+        },
+        {
+            "name": "legacy",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/store/legacy",
+            "files": [
+                "envimport.go",
+                "legacy.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "fmt",
+                    "log/slog",
+                    "maps",
+                    "path/filepath",
+                    "slices",
+                    "strings",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/hub",
+                    "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                    "github.com/alice-and-cheshire/cheshire/internal/settings",
+                    "github.com/alice-and-cheshire/cheshire/internal/store"
+                ],
+                "standard_count": 8,
+                "internals_count": 4,
+                "count": 12
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store/legacy"
+            ],
+            "afferent_coupling": 1,
+            "efferent_coupling": 4,
+            "instability": 0.8,
+            "abstractness_details": {
+                "functions": 12,
+                "structs": 3
+            },
+            "abstractions_count": 3,
+            "implementations_count": 12,
+            "abstractness": 0.2,
+            "distance": 0
+        },
+        {
+            "name": "storetest",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/store/storetest",
+            "files": [
+                "storetest.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "crypto/rand",
+                    "database/sql",
+                    "encoding/hex",
+                    "net/url",
+                    "os",
+                    "path/filepath",
+                    "testing"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/store"
+                ],
+                "standard_count": 8,
+                "internals_count": 1,
+                "count": 9
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "functions": 5
+            },
+            "abstractions_count": 0,
+            "implementations_count": 5,
+            "abstractness": 0,
+            "distance": 0
+        },
+        {
+            "name": "telemetry",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/telemetry",
+            "files": [
+                "features.go",
+                "meter.go",
+                "ops.go",
+                "spotify.go",
+                "station.go",
+                "station_models.go",
+                "telemetry.go",
+                "turn.go"
+            ],
+            "files_count": 8,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "net/http",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+                ],
+                "externals": [
+                    "github.com/prometheus/client_golang/prometheus",
+                    "github.com/prometheus/client_golang/prometheus/promhttp",
+                    "go.opentelemetry.io/otel/attribute",
+                    "go.opentelemetry.io/otel/exporters/prometheus",
+                    "go.opentelemetry.io/otel/metric",
+                    "go.opentelemetry.io/otel/metric/noop",
+                    "go.opentelemetry.io/otel/sdk/metric",
+                    "go.opentelemetry.io/otel/sdk/resource"
+                ],
+                "standard_count": 7,
+                "internals_count": 1,
+                "externals_count": 8,
+                "count": 16
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                "github.com/alice-and-cheshire/cheshire/internal/telemetry"
+            ],
+            "afferent_coupling": 3,
+            "efferent_coupling": 1,
+            "instability": 0.25,
+            "abstractness_details": {
+                "methods": 70,
+                "functions": 8,
+                "structs": 13
+            },
+            "abstractions_count": 13,
+            "implementations_count": 78,
+            "abstractness": 0.14,
+            "distance": 0.61
+        },
+        {
+            "name": "todo",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/todo",
+            "files": [
+                "match.go",
+                "mcp.go",
+                "todo.go"
+            ],
+            "files_count": 3,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "slices",
+                    "strings",
+                    "time",
+                    "unicode"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/hass"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 7,
+                "internals_count": 1,
+                "externals_count": 4,
+                "count": 12
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/todo"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 1,
+            "instability": 0.33,
+            "abstractness_details": {
+                "methods": 5,
+                "functions": 16,
+                "interfaces": 1,
+                "structs": 3
+            },
+            "abstractions_count": 4,
+            "implementations_count": 21,
+            "abstractness": 0.16,
+            "distance": 0.51
+        },
+        {
+            "name": "tracing",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/tracing",
+            "files": [
+                "genai.go",
+                "tracing.go"
+            ],
+            "files_count": 2,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "os",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "externals": [
+                    "go.opentelemetry.io/otel",
+                    "go.opentelemetry.io/otel/attribute",
+                    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+                    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+                    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+                    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+                    "go.opentelemetry.io/otel/log",
+                    "go.opentelemetry.io/otel/log/embedded",
+                    "go.opentelemetry.io/otel/log/global",
+                    "go.opentelemetry.io/otel/log/noop",
+                    "go.opentelemetry.io/otel/propagation",
+                    "go.opentelemetry.io/otel/sdk/log",
+                    "go.opentelemetry.io/otel/sdk/resource",
+                    "go.opentelemetry.io/otel/sdk/trace",
+                    "go.opentelemetry.io/otel/trace",
+                    "go.opentelemetry.io/otel/trace/embedded"
+                ],
+                "standard_count": 8,
+                "externals_count": 16,
+                "count": 24
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/hub",
+                "github.com/alice-and-cheshire/cheshire/internal/hub/music",
+                "github.com/alice-and-cheshire/cheshire/internal/tracing"
+            ],
+            "afferent_coupling": 3,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 9,
+                "functions": 9,
+                "structs": 7
+            },
+            "abstractions_count": 7,
+            "implementations_count": 18,
+            "abstractness": 0.28,
+            "distance": 0.72
+        },
+        {
+            "name": "transport",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/transport",
+            "files": [
+                "bvg.go",
+                "journey.go",
+                "mcp.go",
+                "tool.go"
+            ],
+            "files_count": 4,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "net/http",
+                    "net/url",
+                    "slices",
+                    "sort",
+                    "strconv",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 13,
+                "externals_count": 4,
+                "count": 17
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/transport"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 14,
+                "functions": 9,
+                "structs": 18
+            },
+            "abstractions_count": 18,
+            "implementations_count": 23,
+            "abstractness": 0.44,
+            "distance": 0.56
+        },
+        {
+            "name": "turnlog",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/turnlog",
+            "files": [
+                "clickhouse.go",
+                "emit.go",
+                "store.go",
+                "turn.go"
+            ],
+            "files_count": 4,
+            "dependencies": {
+                "standard": [
+                    "bufio",
+                    "bytes",
+                    "context",
+                    "crypto/rand",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "io",
+                    "net/http",
+                    "regexp",
+                    "strings",
+                    "sync",
+                    "time",
+                    "unicode/utf8"
+                ],
+                "externals": [
+                    "go.opentelemetry.io/otel/attribute",
+                    "go.opentelemetry.io/otel/log"
+                ],
+                "standard_count": 14,
+                "externals_count": 2,
+                "count": 16
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/store",
+                "github.com/alice-and-cheshire/cheshire/internal/turnlog"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 10,
+                "functions": 6,
+                "interfaces": 2,
+                "structs": 13
+            },
+            "abstractions_count": 15,
+            "implementations_count": 16,
+            "abstractness": 0.48,
+            "distance": 0.52
+        },
+        {
+            "name": "turnmeta",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/turnmeta",
+            "files": [
+                "turnmeta.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "encoding/json",
+                    "fmt"
+                ],
+                "standard_count": 2,
+                "count": 2
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpclient",
+                "github.com/alice-and-cheshire/cheshire/internal/turnmeta"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 0,
+            "instability": 0,
+            "abstractness_details": {
+                "methods": 3,
+                "functions": 1,
+                "structs": 1
+            },
+            "abstractions_count": 1,
+            "implementations_count": 4,
+            "abstractness": 0.2,
+            "distance": 0.8
+        },
+        {
+            "name": "weather",
+            "path": "github.com/alice-and-cheshire/cheshire/internal/weather",
+            "files": [
+                "city.go",
+                "codes.go",
+                "home.go",
+                "mcp.go",
+                "openmeteo.go",
+                "sun.go",
+                "tool.go",
+                "weather.go",
+                "wind.go"
+            ],
+            "files_count": 9,
+            "dependencies": {
+                "standard": [
+                    "context",
+                    "encoding/json",
+                    "errors",
+                    "fmt",
+                    "log/slog",
+                    "math",
+                    "net/http",
+                    "net/url",
+                    "strings",
+                    "sync",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/hass"
+                ],
+                "externals": [
+                    "github.com/modelcontextprotocol/go-sdk/mcp",
+                    "google.golang.org/adk/v2/agent",
+                    "google.golang.org/adk/v2/tool",
+                    "google.golang.org/adk/v2/tool/functiontool"
+                ],
+                "standard_count": 11,
+                "internals_count": 1,
+                "externals_count": 4,
+                "count": 16
+            },
+            "dependants": [
+                "github.com/alice-and-cheshire/cheshire/internal/mcpserver",
+                "github.com/alice-and-cheshire/cheshire/internal/weather"
+            ],
+            "afferent_coupling": 2,
+            "efferent_coupling": 1,
+            "instability": 0.33,
+            "abstractness_details": {
+                "methods": 15,
+                "functions": 15,
+                "interfaces": 1,
+                "structs": 11
+            },
+            "abstractions_count": 12,
+            "implementations_count": 30,
+            "abstractness": 0.29,
+            "distance": 0.38
+        },
+        {
+            "name": "main",
+            "path": "github.com/alice-and-cheshire/cheshire/tools/speech-eval",
+            "files": [
+                "main.go"
+            ],
+            "files_count": 1,
+            "dependencies": {
+                "standard": [
+                    "bytes",
+                    "context",
+                    "crypto/sha1",
+                    "encoding/binary",
+                    "encoding/hex",
+                    "encoding/json",
+                    "flag",
+                    "fmt",
+                    "io",
+                    "log",
+                    "math",
+                    "mime/multipart",
+                    "net/http",
+                    "net/textproto",
+                    "os",
+                    "os/exec",
+                    "path/filepath",
+                    "sort",
+                    "strings",
+                    "time"
+                ],
+                "internals": [
+                    "github.com/alice-and-cheshire/cheshire/internal/speech"
+                ],
+                "standard_count": 20,
+                "internals_count": 1,
+                "count": 21
+            },
+            "afferent_coupling": 0,
+            "efferent_coupling": 1,
+            "instability": 1,
+            "abstractness_details": {
+                "methods": 2,
+                "functions": 18,
+                "structs": 8
+            },
+            "abstractions_count": 8,
+            "implementations_count": 20,
+            "abstractness": 0.29,
+            "distance": 0.29
+        }
+    ]
+}

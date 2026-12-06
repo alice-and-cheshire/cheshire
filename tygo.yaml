@@ -1,0 +1,8 @@
+# TypeScript types of the hub's UI API, generated from the Go structs that encode the responses
+# (tygo, a dev tool): make ui-types. The output is committed; web/src/api/types.ts re-exports it.
+packages:
+  - path: "github.com/alice-and-cheshire/cheshire/internal/hub/uiapi"
+    output_path: "web/src/api/gen/uiapi.ts"
+    include_files: ["views.go", "telemetry.go"]
+    type_mappings:
+      time.Time: "string /* RFC 3339 */"
