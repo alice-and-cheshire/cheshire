@@ -6,8 +6,11 @@ runs: wake word, echo cancellation and the LED ring are driven by our own proces
 recognised and synthesised on your own servers, a voice agent (Go, Claude or any
 OpenAI-compatible model) answers, and Home Assistant sees every speaker as a device.
 
-It is a personal project that runs one home every day. The code comments and most of the
-design documents are in Russian.
+It is a personal project that runs one home every day. Code, comments and documentation are in
+English; what the speaker says, the agent's prompt and the web UI are in Russian.
+
+Cheshire is not affiliated with or endorsed by Yandex. "Yandex", "Yandex Station" and "Alice" are
+trademarks of their owners and are used here only to name the hardware it runs on.
 
 > **Requirements in one line:** a Yandex Station Midi (or Mini 1) **you already have root
 > access to**, the proprietary libraries and models copied **from your own device**, a
@@ -86,7 +89,7 @@ The protocol is protobuf everywhere (`proto/`, generated code in `gen/`).
 | `firmware/` | overlay and scripts that build a quiet rootfs from **your own** stock image |
 | `toolchain/` | armhf cross toolchain (Debian bookworm, glibc 2.36 as on the device) |
 | `tools/` | speech quality and voice end-to-end tests |
-| `docs/` | design, hardware notes, operations, UI API (in Russian) |
+| `docs/` | design, hardware notes, operations, UI API |
 
 ## What you need from your own device
 
