@@ -36,7 +36,12 @@ are spread over pages:
   (`#/integrations/mcp/<id>`): state, last error, tools with switches, test; servers added in the
   UI are edited, switched off and deleted there, the built-in calculator shows its enable setting
   (`CHESHIRE_MCP_CALC`, after a restart). A switched-off tool leaves the model at once, for any
-  server including the built-ins (docs/mcp.md, "Tool switches");
+  server including the built-ins (docs/mcp.md, "Tool switches"). GitHub
+  (`#/integrations/github`): the token and the issue settings of problem reports (section
+  "Problem reports" below);
+- **Жалобы** (`#/reports`): problem reports with their status and issue link; a draft or a
+  failed one opens as an editor with «Отправить в GitHub», «Отклонить» and «Удалить». A turn
+  page (`#/turns/<id>`) has «Сообщить о проблеме», which builds a report from that turn;
 - **Settings** (`#/settings`): an index of groups (home, stations with the station registry,
   voice, behaviour, built-in MCP servers, login, observability, environment-only); each group is
   its own page (`#/settings/<group>`).
@@ -305,6 +310,68 @@ writes it to its identity file (atomically, fsynced) and reconnects with it. The
   Behind a reverse proxy (Envoy) set `CHESHIRE_TRUSTED_PROXIES` to its pod CIDR: without it every
   station shares one address bucket, and one device on the LAN can hold pairing for all of them.
 - Old stations (without pairing) and stations with valid tokens are unaffected.
+
+## Problem reports
+
+A person can complain to the developers by voice: «Алиса, запиши жалобу: ты не включила лампу в
+ванной», «пожалуйся разработчикам, что ты меня не слышишь», «это работает плохо, сообщи об
+ошибке». The agent calls `report_problem` (`internal/hub/hubtools/report.go`) with the complaint
+in the person's words and says «Записала, отправлю разработчикам.»; the turn does not wait for
+anything else. An admin can do the same from a turn page: «Сообщить о проблеме», with an optional
+comment. Both end up as an issue in a GitHub repository, by default the Cheshire project itself
+(`alice-and-cheshire/cheshire`).
+
+What the hub does (`internal/hub/reporting`), in the background for a voice complaint:
+
+1. Waits (up to 90 s) until the complaint's own turn is in the turn journal, then takes it and
+   up to four turns of the same station before it: what was heard, the route, tool calls with
+   their arguments, results and errors, the answer, timings, synthesis fallbacks. Turns marked
+   private (personal memory) are left out whole. It adds the hub version, the model names (LLM
+   with effort, STT, TTS provider and model, never an address or a key), the station's platform
+   and firmware and its WARN/ERROR log lines from a minute before the first of those turns.
+   Times are relative to the report.
+2. Scrubs all of it with `internal/redact`: names of people (voice profiles) and UI users in all
+   their Russian case forms and their Latin spelling, station names and device ids, rooms (the
+   registry's and Home Assistant's areas), every Home Assistant entity id with its friendly
+   name and aliases become `person-1`, `station-1`, `room-1`, `light.entity-1`; e-mail
+   addresses, phone numbers, IPv4/IPv6 and MAC addresses, URLs and host names (except a short
+   list of public services: GitHub, Anthropic, OpenAI, Open-Meteo, …), bearer tokens and API
+   keys, long hex and base64 strings, coordinates and street addresses become `<email>`,
+   `<phone>`, `<ip>`, `<url>`, `<secret>`, `<address>` and the like.
+3. Asks the configured model (the agent's, `LLM_*`) to write the issue in English: a title of at
+   most 80 characters, "What happened", "Expected", "Context", "Possible cause" when evident. The
+   prompt tells it to keep the placeholders, leave out anything personal and invent nothing.
+   Without a model, or if it fails or answers something else than the asked JSON, a template
+   writes the issue from the complaint. The scrubbed technical context is attached either way.
+4. Scrubs the result again, stores it (table `reports`, only the scrubbed text) and posts it at
+   once, or keeps it as a draft when `CHESHIRE_ISSUES_REVIEW=true`. Every delivery (also an
+   admin's «Отправить») goes through the scrubber once more.
+
+A delivery that fails (a wrong token, no access, GitHub down) leaves the report as «не
+отправилась» with GitHub's reason; «Отправить снова» on its page retries, after editing if
+needed. Voice complaints are limited to 6 an hour for the whole hub.
+
+Settings (Integrations → GitHub; the hub reads them at every report, no restart):
+
+| Key | Default | Meaning |
+|---|---|---|
+| `CHESHIRE_GITHUB_TOKEN` | — | secret; empty turns complaints off: the speaker answers «Отправка жалоб не настроена.» |
+| `CHESHIRE_ISSUES_REPO` | `alice-and-cheshire/cheshire` | `owner/name` |
+| `CHESHIRE_ISSUES_LABELS` | `from-speaker` | comma-separated; if GitHub refuses them, the issue is opened without labels |
+| `CHESHIRE_ISSUES_REVIEW` | `false` | `true`: reports wait on «Жалобы» until an admin sends them |
+
+The token: a **fine-grained personal access token** with *Repository access* limited to the issue
+repository and *Repository permissions → Issues: Read and write* (*Metadata: Read* is added by
+GitHub) works for a repository of your own account or organisation. Fine-grained tokens cannot
+write to someone else's public repository, so for the default (the upstream project) use a
+**classic token with the `public_repo` scope**. Labels on a repository where the token's owner has
+no push access are dropped by GitHub silently.
+
+Observability: span `report.build` (attributes `cheshire.report.source`, `cheshire.report.writer`
+= `llm` | `template`, `cheshire.report.turns`), counter `cheshire_hub_reports_total{source,
+outcome}` with `outcome` = `draft`, `sent`, `failed`, `not_configured`, `rate_limited`, `error`.
+INFO lines name the report id, station, source and the issue URL, never the complaint or the issue
+text.
 
 ## When synthesis is down
 

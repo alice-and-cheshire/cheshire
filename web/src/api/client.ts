@@ -203,9 +203,11 @@ function appTransport(): Transport {
     const base = import("./mock");
     const mcp = import("./mcp.mock");
     const providers = import("./providers.mock");
+    const reports = import("./reports.mock");
     return async (input, init) => {
       if (input.startsWith("/ui/api/mcp/")) return (await mcp).mockMcp(input, init);
       if (input.startsWith("/ui/api/providers")) return (await providers).providersMock(input, init);
+      if (input.startsWith("/ui/api/reports")) return (await reports).reportsMock(input, init);
       return (await base).mockTransport(input, init);
     };
   }

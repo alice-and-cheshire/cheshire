@@ -20,11 +20,13 @@ export type IntegrationPage =
   | { page: "new" }
   | { page: "home-assistant" }
   | { page: "spotify" }
+  | { page: "github" }
   | { page: "mcp"; id: string }
   | { page: "unknown" };
 
 export const HOME_ASSISTANT = "home-assistant";
 export const SPOTIFY = "spotify";
+export const GITHUB = "github";
 
 export function integrationPage(parts: string[]): IntegrationPage {
   const [, a, b, ...rest] = parts;
@@ -33,6 +35,7 @@ export function integrationPage(parts: string[]): IntegrationPage {
   if (a === "new" && b === undefined) return { page: "new" };
   if (a === HOME_ASSISTANT && b === undefined) return { page: "home-assistant" };
   if (a === SPOTIFY && b === undefined) return { page: "spotify" };
+  if (a === GITHUB && b === undefined) return { page: "github" };
   if (a === "mcp" && b) return { page: "mcp", id: b };
   return { page: "unknown" };
 }
@@ -42,6 +45,7 @@ export const integrationHref = {
   add: () => href(["integrations", "new"]),
   homeAssistant: () => href(["integrations", HOME_ASSISTANT]),
   spotify: () => href(["integrations", SPOTIFY]),
+  github: () => href(["integrations", GITHUB]),
   mcp: (id: string) => href(["integrations", "mcp", id]),
 };
 
@@ -90,7 +94,7 @@ export function breadcrumbs(parts: string[], label?: string): Crumb[] {
     if (section === "integrations") {
       const p = integrationPage(parts);
       own = p.page === "new" ? "Новый MCP-сервер" : p.page === "home-assistant" ? "Home Assistant" : p.page === "spotify" ? "Spotify"
-        : p.page === "mcp" ? p.id : rest.join("/");
+        : p.page === "github" ? "GitHub" : p.page === "mcp" ? p.id : rest.join("/");
     } else if (section === "providers") {
       const p = providerPage(parts);
       own = p.page === "kind" ? PROVIDER_TITLES[p.kind] : rest.join("/");

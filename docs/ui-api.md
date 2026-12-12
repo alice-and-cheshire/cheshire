@@ -374,14 +374,16 @@ and the default. Without Spotify keys (or without Soloist in the image) `GET` an
 
 ### Integration settings (admin)
 
-The Home Assistant and Spotify pages of the Integrations section (`#/integrations/home-assistant`,
-`#/integrations/spotify`): keys `HASS_URL`, `HASS_TOKEN`, `MQTT_BROKER`, `MQTT_USERNAME`,
-`MQTT_PASSWORD`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SOLOIST_API_KEY`. The Spotify
+The Home Assistant, Spotify and GitHub pages of the Integrations section (`#/integrations/home-assistant`,
+`#/integrations/spotify`, `#/integrations/github`): keys `HASS_URL`, `HASS_TOKEN`, `MQTT_BROKER`, `MQTT_USERNAME`,
+`MQTT_PASSWORD`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SOLOIST_API_KEY`, `CHESHIRE_GITHUB_TOKEN`,
+`CHESHIRE_ISSUES_REPO`, `CHESHIRE_ISSUES_LABELS`, `CHESHIRE_ISSUES_REVIEW`. The Spotify
 callback is `CHESHIRE_PUBLIC_URL` (Settings page, group `auth`) + `/spotify/callback`.
 
 `GET /ui/api/integrations/settings` → `{"keys": [...], "restart_required": false}`, a key as in
-`/ui/api/settings` (`group`: `homeassistant` or `music`). `restart_required`: the value of one of
-these keys is now not the one the hub started with.
+`/ui/api/settings` (`group`: `homeassistant`, `music` or `github`). `restart_required`: the value of one of
+these keys is now not the one the hub started with; the `github` keys do not count, problem reports read
+them at every report.
 
 `POST /ui/api/integrations/settings/save` `{"values": {"HASS_URL": "…"}, "unset": ["MQTT_PASSWORD"]}` →
 `{"ok": true, "restart_required": true, "applied": ["home-assistant"], "cleared": ["HASS_TOKEN"], "apply_error": "…"}`.
@@ -403,7 +405,9 @@ or a shared link opens the same page; every nested page has breadcrumbs back to 
 | `#/integrations/home-assistant` | REST, MCP server and MQTT state, sections «Подключение» (`HASS_URL`, `HASS_TOKEN`) and «MQTT», the HA MCP server's tools with switches, «Проверить» (`mcp/servers/test` by id) | same |
 | `#/integrations/spotify` | accounts (person, default, relink, pair, unlink, «Привязать аккаунт»), Connect devices and their Soloist stream (`overview.spotify.streams`), app keys and the Soloist key | `spotify/accounts`, `voices`, `overview`, `integrations/settings` |
 | `#/integrations/mcp/<id>` | one MCP server: transport, URL or command, header and env names (values never), state and last error, tools with switches, test; UI records also edit, switch off and delete; built-ins show their enable setting (`settings/save`, after a restart) and related settings (`weather`, `transport`) | `mcp/servers`, `settings` |
+| `#/integrations/github` | problem reports: what leaves the home, «Токен» (`CHESHIRE_GITHUB_TOKEN`, with the required token permissions in the hint) and «Задачи» (repository, labels, review) | `integrations/settings`, `reports` |
 | `#/integrations/new` | add an MCP server | `mcp/servers` |
+| `#/reports`, `#/reports/<id>` | «Жалобы»: the list (status, station, how, issue link); one report with its state, the complaint, the source turn, an editor for a draft or a failed one («Отправить в GitHub» / «Отправить снова», «Сохранить», «Отклонить», «Удалить») | `reports` |
 | `#/providers`, `#/providers/{llm,stt,tts,search}` | index with the current choice and self-test state; one page per kind with its form and «Проверить» | `providers`, `overview.hub.selftest` |
 | `#/settings`, `#/settings/<group>` | groups of `/ui/api/settings` (`home`, `stations` with the station registry, `voice`, `behaviour`, `integrations`, `auth`, `observability`, `bootstrap`); one page per group | `settings` |
 
@@ -434,6 +438,26 @@ already in the registry (its token was revoked or lost). The code itself is neve
 the station shows and says it. `token: false` on a station means its token was revoked.
 
 `GET /healthz` (no login): 200 `ok` if the hub is alive and the database answers, otherwise 503.
+
+### Problem reports (admin)
+
+Complaints by voice (`report_problem`) and from a turn page, built into GitHub issues
+([operations.md](operations.md), "Problem reports"). Only scrubbed text is stored and returned.
+Types: `web/src/api/gen/reports.ts` (tygo from `internal/hub/reporting/views.go`).
+
+`ReportView`: `{"id", "created_at", "updated_at", "station", "source": "voice" | "ui", "turn_id",
+"status": "draft" | "sent" | "failed" | "discarded", "complaint", "title", "body", "issue_url", "error",
+"editable"}`; `editable` is true for `draft` and `failed`.
+
+| Method and path | Body → answer |
+|---|---|
+| `GET /ui/api/reports` | → `{"reports": [ReportView], "configured": true, "review": false, "repo": "alice-and-cheshire/cheshire"}`, newest first, at most 200; `configured`: a GitHub token is set |
+| `GET /ui/api/reports/{id}` | → `ReportView`; 404 if there is none |
+| `POST /ui/api/reports/create` | `{"turn_id", "comment"}` → `ReportView`: builds a report from the turn and the turns of its station before it (the model writes it: allow a minute), then keeps it as a draft (review on, or no token) or sends it; a failed delivery is in `status`/`error`. A private turn: 403; an unknown turn: 404; `comment` over 2000 characters: 400 |
+| `POST /ui/api/reports/save` | `{"id", "title", "body"}` → `ReportView`; only a draft or a failed report (400 otherwise); the title is cut to 80 characters |
+| `POST /ui/api/reports/send` | `{"id"}` → `ReportView` with `status: "sent"` and `issue_url`. No token: 409. GitHub refused: 502 `{"error", "report"}` with the report now `failed`. Already sent or discarded: 400 |
+| `POST /ui/api/reports/discard` | `{"id"}` → `ReportView` with `status: "discarded"`; only a draft or a failed report |
+| `POST /ui/api/reports/delete` | `{"id"}` → `{"ok": true}`; 404 if there is none |
 
 ## Turn journal storage
 

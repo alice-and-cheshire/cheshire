@@ -20,6 +20,12 @@ export const SETTING_TEXT: Record<string, SettingText> = {
   SPOTIFY_CLIENT_SECRET: { label: "Client secret приложения" },
   SOLOIST_API_KEY: { label: "Ключ Soloist", help: "Ключ аккаунта Premium: Soloist проигрывает музыку на колонках." },
 
+  // GitHub: problem reports
+  CHESHIRE_GITHUB_TOKEN: { label: "Токен GitHub", help: "Issues: Read and write на репозиторий задач. Пусто — жалобы не принимаются." },
+  CHESHIRE_ISSUES_REPO: { label: "Репозиторий задач", help: "owner/name. По умолчанию — сам проект Cheshire." },
+  CHESHIRE_ISSUES_LABELS: { label: "Метки", help: "Через запятую." },
+  CHESHIRE_ISSUES_REVIEW: { label: "Сначала проверка", help: "Да — жалоба ждёт администратора на странице «Жалобы»; нет — уходит на GitHub сразу." },
+
   // Model
   LLM_PROVIDER: { label: "Провайдер", help: "anthropic — Claude; openai — любой OpenAI-совместимый Chat Completions. Пусто — по заданным ключам." },
   LLM_API_KEY: { label: "Ключ API", help: "Для своего сервера в домашней сети (Ollama, vLLM) может не понадобиться." },

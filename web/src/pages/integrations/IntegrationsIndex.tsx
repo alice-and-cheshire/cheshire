@@ -7,7 +7,7 @@ import { integrationRows, isHomeAssistantServer } from "../../lib/integrations";
 import { integrationHref } from "../../lib/nav";
 import { useIntegrationSettings, useMcpServers } from "./data";
 
-// The Integrations index: Home Assistant, Spotify and the MCP servers as rows; each opens
+// The Integrations index: Home Assistant, Spotify, GitHub and the MCP servers as rows; each opens
 // its own page. No settings here, only the state and the gist in one line.
 
 export function IntegrationsIndex() {
@@ -16,7 +16,7 @@ export function IntegrationsIndex() {
   const settings = useIntegrationSettings();
   const v = mcp.data;
   const rows = integrationRows({ hub: overview?.hub, spotify: overview?.spotify, keys: settings.keys, servers: v?.servers });
-  const [services, servers] = [rows.slice(0, 2), rows.slice(2)];
+  const [services, servers] = [rows.slice(0, 3), rows.slice(3)];
   const on = (v?.servers ?? []).filter((s) => s.enabled && !s.shadowed && !isHomeAssistantServer(s)).length;
   return (
     <div className="page">

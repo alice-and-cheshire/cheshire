@@ -10,6 +10,7 @@ describe("integrations", () => {
     expect(integrationPage(page("#/integrations"))).toEqual({ page: "index" });
     expect(integrationPage(page("#/integrations/home-assistant"))).toEqual({ page: "home-assistant" });
     expect(integrationPage(page("#/integrations/spotify"))).toEqual({ page: "spotify" });
+    expect(integrationPage(page("#/integrations/github"))).toEqual({ page: "github" });
     expect(integrationPage(page("#/integrations/new"))).toEqual({ page: "new" });
     expect(integrationPage(page("#/integrations/mcp/github"))).toEqual({ page: "mcp", id: "github" });
   });
@@ -20,7 +21,7 @@ describe("integrations", () => {
   it("extra parts in the address mean no such page", () => {
     expect(integrationPage(page("#/integrations/mcp"))).toEqual({ page: "unknown" });
     expect(integrationPage(page("#/integrations/mcp/a/b"))).toEqual({ page: "unknown" });
-    expect(integrationPage(page("#/integrations/github"))).toEqual({ page: "unknown" });
+    expect(integrationPage(page("#/integrations/github/x"))).toEqual({ page: "unknown" });
   });
   it("index links parse back", () => {
     expect(integrationHref.homeAssistant()).toBe("#/integrations/home-assistant");

@@ -70,12 +70,12 @@ describe("MCP servers", () => {
     expect(mcpRow(server({ id: "w", shadowed: true })).status).toBe("off");
     expect(mcpRow(server({ id: "c", state: "connecting" })).status).toBe("pending");
   });
-  it("index: HA and Spotify first, the HA MCP server inside HA, not as a separate row", () => {
+  it("index: HA, Spotify and GitHub first, the HA MCP server inside HA, not as a separate row", () => {
     const rows = integrationRows({
       hub: hubInfo({ ha_connected: true }), spotify: spotify({ configured: true, linked: true }), keys: haKeys,
       servers: [server({ id: "home-assistant", transport: "http" }), server({ id: "weather" }), server({ id: "home-assistant", origin: "store", shadowed: true })],
     });
-    expect(rows.map((r) => `${r.id}:${r.status}`)).toEqual(["home-assistant:ok", "spotify:ok", "weather:ok", "home-assistant:off"]);
+    expect(rows.map((r) => `${r.id}:${r.status}`)).toEqual(["home-assistant:ok", "spotify:ok", "github:unset", "weather:ok", "home-assistant:off"]);
   });
 });
 

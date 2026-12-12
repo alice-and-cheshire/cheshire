@@ -8,6 +8,7 @@ import { usePoll } from "../lib/hooks";
 import { childModeLabel, fallbackLabel, routeLabel, routeTone, startLabel, traitsLabel } from "../lib/labels";
 import { href } from "../lib/router";
 import { waterfall } from "../lib/waterfall";
+import { ReportTurnButton } from "./Reports";
 import { turnsBackHref } from "./Turns";
 
 function Waterfall({ timings }: { timings: Timings }) {
@@ -220,6 +221,8 @@ export function TurnDetailPage({ id }: { id: string }) {
       <p className="small">
         <a href={href(["turns"], { station: t.device_id })}>Все ходы станции {stationName(t.device_id, t.station)}</a>
       </p>
+      {/* A private turn (personal memory) never goes into a report. */}
+      {!t.private && <ReportTurnButton turnId={t.id} />}
     </div>
   );
 }

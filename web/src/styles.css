@@ -329,6 +329,9 @@ legend { font-size: .85rem; color: var(--text-2); margin-bottom: 4px; width: 100
 .tool[open] summary::before { transform: rotate(90deg); }
 .tool-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding: 0 12px 12px; }
 pre { margin: 0; padding: 8px 10px; background: var(--panel-2); border-radius: 8px; overflow: auto; max-height: 320px; white-space: pre-wrap; word-break: break-word; }
+/* A report's issue text (Reports.tsx): the whole Markdown, not a tool result. */
+pre.report-body { max-height: none; }
+.report-turn { max-width: 640px; }
 audio { width: 100%; max-width: 520px; }
 
 /* Diagnostics */

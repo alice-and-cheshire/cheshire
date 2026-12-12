@@ -13,6 +13,7 @@ import { LoginPage } from "./pages/Login";
 import { LogsPage } from "./pages/Logs";
 import { PeoplePage } from "./pages/People";
 import { ProvidersPage } from "./pages/Providers";
+import { ReportsPage } from "./pages/Reports";
 import { SettingsPage } from "./pages/Settings";
 import { StationsPage } from "./pages/Stations";
 import { TurnDetailPage } from "./pages/TurnDetail";
@@ -27,6 +28,7 @@ const NAV = [
   { key: "people", href: "#/people", label: "Люди" },
   { key: "diag", href: "#/diag", label: "Диагностика" },
   { key: "logs", href: "#/logs", label: "Логи", admin: true },
+  { key: "reports", href: "#/reports", label: "Жалобы", admin: true },
   { key: "integrations", href: "#/integrations", label: "Интеграции", admin: true },
   { key: "providers", href: "#/providers", label: "Провайдеры", admin: true },
   { key: "users", href: "#/users", label: "Пользователи", admin: true },
@@ -34,7 +36,7 @@ const NAV = [
 ] as const;
 
 const TITLES: Record<string, string> = {
-  stations: "Станции", turns: "Разговоры", people: "Люди", diag: "Диагностика", logs: "Логи",
+  stations: "Станции", turns: "Разговоры", people: "Люди", diag: "Диагностика", logs: "Логи", reports: "Жалобы",
   integrations: "Интеграции", providers: "Провайдеры", users: "Пользователи", settings: "Настройки", account: "Профиль",
 };
 const ADMIN_ONLY = new Set<string>(NAV.filter((n) => "admin" in n && n.admin).map((n) => n.key));
@@ -140,6 +142,7 @@ function Shell() {
         {turnId && <TurnDetailPage key={turnId} id={turnId} />}
         {sec === "diag" && <DiagnosticsPage deviceId={route.parts[1]} query={route.query} />}
         {sec === "logs" && allowed && <LogsPage query={route.query} />}
+        {sec === "reports" && allowed && <ReportsPage parts={route.parts} />}
         {sec === "people" && <PeoplePage />}
         {sec === "integrations" && allowed && <IntegrationsPage parts={route.parts} />}
         {sec === "providers" && allowed && <ProvidersPage parts={route.parts} />}

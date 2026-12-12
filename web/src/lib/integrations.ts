@@ -2,6 +2,7 @@ import { ORIGIN_LABEL, target, toolCounts, type McpServer, type McpState } from 
 import type { Hub, SettingKey, Spotify } from "../api/types";
 import { plural } from "./format";
 import { HOME_ASSISTANT, integrationHref } from "./nav";
+import { githubRow } from "./reports";
 
 // The Integrations index: each integration as one row: what it is, what state it is in and
 // the gist in two or three words. Computed from what the pages read anyway (the hub overview, the integration
@@ -99,7 +100,7 @@ export function mcpRow(s: McpServer): IntegrationRow {
   };
 }
 
-/** Index rows: Home Assistant, Spotify, then the MCP servers in registry order. */
+/** Index rows: Home Assistant, Spotify, GitHub, then the MCP servers in registry order. */
 export function integrationRows(args: {
   hub?: Hub; spotify?: Spotify; keys?: SettingKey[]; servers?: McpServer[];
 }): IntegrationRow[] {
@@ -108,6 +109,7 @@ export function integrationRows(args: {
   return [
     homeAssistantRow(args.hub, args.keys, ha),
     spotifyRow(args.spotify),
+    githubRow(args.keys),
     ...servers.filter((s) => !isHomeAssistantServer(s)).map(mcpRow),
   ];
 }
