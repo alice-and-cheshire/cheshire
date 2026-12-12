@@ -69,6 +69,22 @@ type Inventory struct {
 	okAt     time.Time
 	entities int
 	failing  bool
+	// vocab — every entity's id and names and the area names of the last snapshot (Vocabulary).
+	vocab Vocabulary
+}
+
+// Vocabulary — what the home calls its devices and rooms: problem reports replace these words
+// before anything leaves the hub (internal/hub/reporting, internal/redact). All entities, not only
+// the ones the prompt shows: a tool error may name any of them.
+type Vocabulary struct {
+	Entities []Entity
+	Areas    []string
+}
+
+// Entity — an entity id with its friendly name and aliases.
+type Entity struct {
+	ID    string
+	Names []string
 }
 
 // New — the snapshot of HA home; observe — the start of a snapshot and its outcome (Observer), nil
@@ -145,7 +161,7 @@ func (inv *Inventory) refresh(ctx context.Context) {
 	if inv.observe != nil {
 		ctx, done = inv.observe(ctx)
 	}
-	text, known, n, err := inv.fetch(ctx)
+	text, known, n, vocab, err := inv.fetch(ctx)
 	done(err == nil)
 	if err != nil {
 		inv.mu.Lock()
@@ -164,6 +180,7 @@ func (inv *Inventory) refresh(ctx context.Context) {
 	changed := inv.text != text
 	inv.text = text
 	inv.known = known
+	inv.vocab = vocab
 	inv.okAt, inv.entities, inv.failing = time.Now(), n, false
 	inv.mu.Unlock()
 	if changed { // states change every 30 s, so quieter: Debug
@@ -193,10 +210,20 @@ func (inv *Inventory) Status() (time.Time, int) {
 	return inv.okAt, inv.entities
 }
 
-func (inv *Inventory) fetch(ctx context.Context) (string, map[string]bool, int, error) {
+// Vocabulary — the names of the last snapshot; empty before the first one or without HA.
+func (inv *Inventory) Vocabulary() Vocabulary {
+	if inv == nil {
+		return Vocabulary{}
+	}
+	inv.mu.RLock()
+	defer inv.mu.RUnlock()
+	return inv.vocab
+}
+
+func (inv *Inventory) fetch(ctx context.Context) (string, map[string]bool, int, Vocabulary, error) {
 	devices, err := inv.home.Devices(ctx)
 	if err != nil {
-		return "", nil, 0, err
+		return "", nil, 0, Vocabulary{}, err
 	}
 	areas := inv.home.Areas(ctx) // may be empty, not an error
 	inv.addAliases(ctx, devices)
@@ -204,7 +231,25 @@ func (inv *Inventory) fetch(ctx context.Context) (string, map[string]bool, int, 
 	if len(g.known) == 0 && len(g.byArea)+len(g.noArea) > 0 {
 		inv.warnNoExposure()
 	}
-	return g.text(areas), g.known, g.lines, nil
+	return g.text(areas), g.known, g.lines, vocabularyOf(devices, areas), nil
+}
+
+func vocabularyOf(devices []hass.Device, areas map[string]string) Vocabulary {
+	var v Vocabulary
+	for _, d := range devices {
+		e := Entity{ID: d.EntityID}
+		if d.FriendlyName != "" && !strings.EqualFold(d.FriendlyName, d.EntityID) {
+			e.Names = append(e.Names, d.FriendlyName)
+		}
+		v.Entities = append(v.Entities, Entity{ID: e.ID, Names: append(e.Names, d.Aliases...)})
+	}
+	for _, name := range areas {
+		if name != "" {
+			v.Areas = append(v.Areas, name)
+		}
+	}
+	sort.Strings(v.Areas)
+	return v
 }
 
 // addAliases — aliases of voice (filtered) entities: HA 2026.x returns them only with a

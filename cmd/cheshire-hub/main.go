@@ -155,6 +155,9 @@ func hubMux(log *slog.Logger, st *state, b *hubBuild, metrics *telemetry.Metrics
 		ui.Music = spotifyStatus{spot}
 	}
 	mux.Handle("/", st.Protect(uiapi.Handler(log, metrics, ui)))
+	// Problem reports read the turn journal, station logs, versions and names through the UI's ports.
+	b.reports.Attach(ui.Read, ui.Voices)
+	b.reports.Mount(mux, st.Protect)
 	b.spotAuth.Mount(mux)
 	spot.MountUI(mux, st.Protect, httpjson.Guard)
 	// Station registry: any token change drops a session that came in with the old one.

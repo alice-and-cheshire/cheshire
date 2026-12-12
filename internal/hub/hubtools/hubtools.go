@@ -1,5 +1,6 @@
 // Package hubtools holds the agent tools the hub executes itself rather than the turn's station:
-// intercom between stations, do-not-disturb, the sleep timer, noise and memory about the speaker.
+// intercom between stations, do-not-disturb, the sleep timer, noise, memory about the speaker and
+// complaints to the developers.
 // Each tool needs its own narrow port over internal/hub (Ports), so the tools are tested against a
 // fake of their port, without gRPC and stations, and the hub does not depend on ADK. Tool
 // descriptions and the errors the model reads are in Russian, like the agent's prompt.
@@ -63,6 +64,13 @@ type Memory interface {
 	Forget(ctx context.Context, id string, all bool) (int, error)
 }
 
+// Reports — the port of the report_problem tool.
+type Reports interface {
+	// Report — accepts a complaint about this turn's station and builds the report in the background;
+	// ErrReportsOff means complaints are not configured.
+	Report(ctx context.Context, complaint string) error
+}
+
 // Ports — the ports of all tools; an empty port makes its tool answer with the «хаб недоступен» error.
 type Ports struct {
 	Intercom Intercom
@@ -70,6 +78,7 @@ type Ports struct {
 	Sleep    Sleep
 	Noise    Noise
 	Memory   Memory
+	Reports  Reports
 }
 
 // errNoHub — the tool was built without a hub.
@@ -88,6 +97,7 @@ func Tools(p Ports, loc *time.Location) ([]tool.Tool, error) {
 		func() (tool.Tool, error) { return sleepTool(p.Sleep, loc) },
 		func() (tool.Tool, error) { return noiseTool(p.Noise) },
 		func() (tool.Tool, error) { return memoryTool(p.Memory) },
+		func() (tool.Tool, error) { return reportTool(p.Reports) },
 	} {
 		t, err := mk()
 		errs = append(errs, err)

@@ -49,6 +49,8 @@ type toolDeps struct {
 	router *hub.TurnRouter
 	// extra — tools built earlier (Spotify).
 	extra []tool.Tool
+	// reports — the port of report_problem (internal/hub/reporting); nil answers «хаб недоступен».
+	reports hubtools.Reports
 	// mcpStore — MCP servers added in the UI (the store, docs/architecture.md §4); nil means the
 	// registry is only the built-in ones and CHESHIRE_MCP_SERVERS, read-only in the UI.
 	mcpStore mcpreg.Store
@@ -73,8 +75,10 @@ func wireTools(ctx context.Context, log *slog.Logger, d toolDeps, acfg *agent.Co
 	if home == nil {
 		home = time.Local
 	}
-	// Tools the hub executes: intercom, do-not-disturb, sleep timer, noise (internal/hub/hubtools).
-	own, err := hubtools.Tools(d.router.HubTools(), home)
+	// Tools the hub executes: intercom, do-not-disturb, sleep timer, noise, memory, complaints (internal/hub/hubtools).
+	ports := d.router.HubTools()
+	ports.Reports = d.reports
+	own, err := hubtools.Tools(ports, home)
 	if err != nil {
 		log.Warn("hub tools unavailable", "err", err)
 	}

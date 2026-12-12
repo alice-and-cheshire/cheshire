@@ -65,10 +65,11 @@ linters:
           list-mode: lax
           files:
             - "**/internal/rutext/**"
+            - "**/internal/redact/**"
             - "!$test"
           deny:
             - pkg: "github.com/alice-and-cheshire/cheshire"
-              desc: "internal/rutext imports nothing of the module (boundaries.md §2, layer text)"
+              desc: "internal/rutext and internal/redact import nothing of the module (boundaries.md §2, layer text)"
 
         # NOW. Kernel: settings, provider errors, auth and its account records, turn journal types, MCP registry records,
         # telemetry, tracing, logging. Imported by everybody, so it imports nobody in the module
@@ -84,6 +85,7 @@ linters:
             - "**/internal/auth/**"
             - "**/internal/accounts/**"
             - "**/internal/turnlog/**"
+            - "**/internal/reports/**"
             - "**/internal/turnmeta/**"
             - "**/internal/mcpreg/**"
             - "**/internal/telemetry/**"
@@ -123,8 +125,12 @@ linters:
               desc: "clients of external systems are above this layer"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
               desc: "clients of external systems are above this layer"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/github"
+              desc: "the GitHub client is a client of an external system, like Spotify's"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/rutext"
               desc: "the kernel imports neither the text layer nor anything else but gen/ (rules.json)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/redact"
+              desc: "the scrubber of problem reports is in the text layer: hub side only"
 
         # NOW. Clients of external systems (speech, Spotify Web API, LLM APIs).
         clients:
@@ -132,6 +138,7 @@ linters:
           files:
             - "**/internal/speech/**"
             - "**/internal/spotify/**"
+            - "**/internal/github/**"
             - "**/internal/agent/llm/**"
             - "!$test" # tests may use helpers of other layers (storetest, mcptest, a real station session)
           allow:
@@ -204,12 +211,16 @@ linters:
               desc: "clients of external systems are not below each other"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
               desc: "clients of external systems are not below each other"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/github"
+              desc: "the GitHub client is a client of an external system, like Spotify's"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/hass"
               desc: "the store does not call Home Assistant"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/auth"
               desc: "the store keeps the account records of internal/accounts and implements the ports of auth without importing it: the login service (HTTP, httpjson) stays out of the store, and its adapters at level 2"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/rutext"
               desc: "kernel and shared only (rules.json)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/redact"
+              desc: "the scrubber of problem reports is in the text layer: hub side only"
             - pkg: "github.com/alice-and-cheshire/cheshire/gen/"
               desc: "kernel and shared only (rules.json)"
 
@@ -238,6 +249,8 @@ linters:
               desc: "text helpers live in internal/rutext (plan step 2), not in the speech client"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
               desc: "integrations do not know Spotify"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/github"
+              desc: "the GitHub client is a client of an external system, like Spotify's"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/station/"
               desc: "station-side code"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/stations"
@@ -324,6 +337,8 @@ linters:
               desc: "clients of external systems are above the domain"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
               desc: "clients of external systems are above the domain"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/github"
+              desc: "the GitHub client is a client of an external system, like Spotify's"
 
         # NOW. Hub core.
         hub:
@@ -379,8 +394,12 @@ linters:
               desc: "hub-side code"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/spotify"
               desc: "hub-side code"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/github"
+              desc: "the GitHub client is a client of an external system, like Spotify's"
             - pkg: "github.com/alice-and-cheshire/cheshire/internal/rutext"
               desc: "hub-side text helpers (rules.json: station and audio import kernel, gen/ and shared only)"
+            - pkg: "github.com/alice-and-cheshire/cheshire/internal/redact"
+              desc: "the scrubber of problem reports is in the text layer: hub side only"
 
         # NOW (plan steps 8-10: people and stations out of internal/hub, the settings check
         # injected into store/admin; the Spotify account records out of internal/hub/music in the

@@ -40,6 +40,7 @@ const (
 	GroupBehaviour     = "behaviour"     // end of utterance, "do not disturb", self-check
 	GroupMusic         = "music"         // Spotify
 	GroupIntegrations  = "integrations"  // MCP servers and built-in tools
+	GroupGitHub        = "github"        // problem reports as GitHub issues
 	GroupAuth          = "auth"          // UI login, OIDC
 	GroupObservability = "observability" // turn log, OTLP
 )
@@ -81,12 +82,12 @@ type Key struct {
 func (k Key) FromEnvOnly() bool { return k.Bootstrap || k.EnvOnly }
 
 // Page is the UI page where the key is edited: model, speech and search on "Providers", Home
-// Assistant and Spotify on "Integrations", the rest on "Settings".
+// Assistant, Spotify and GitHub on "Integrations", the rest on "Settings".
 func (k Key) Page() string {
 	switch k.Group {
 	case GroupLLM, GroupSpeech:
 		return PageProviders
-	case GroupHomeAssistant, GroupMusic:
+	case GroupHomeAssistant, GroupMusic, GroupGitHub:
 		return PageIntegrations
 	}
 	return PageSettings

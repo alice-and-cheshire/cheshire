@@ -17,7 +17,7 @@ func TestToolsRegister(t *testing.T) {
 	for _, tl := range tools {
 		names = append(names, tl.Name())
 	}
-	want := []string{"announce", "do_not_disturb", "sleep_timer", "noise", "personal_memory"}
+	want := []string{"announce", "do_not_disturb", "sleep_timer", "noise", "personal_memory", "report_problem"}
 	if !slices.Equal(names, want) {
 		t.Fatalf("tools %v, want %v", names, want)
 	}
@@ -32,6 +32,7 @@ func TestNoHub(t *testing.T) {
 		"sleep_timer":     runSleep(ctx, nil, time.UTC, sleepArgs{Action: "status"}).Error,
 		"noise":           runNoise(ctx, nil, noiseArgs{Color: "white"}).Error,
 		"personal_memory": runMemory(ctx, nil, memoryArgs{Action: "list"}).Error,
+		"report_problem":  runReport(ctx, nil, reportArgs{Complaint: "x"}).Error,
 	} {
 		if got != errNoHub.Error() {
 			t.Errorf("%s without a hub: %q", name, got)
@@ -249,5 +250,35 @@ func TestMemory(t *testing.T) {
 		if r := runMemory(ctx, f, a); r.Error != ErrUnknownSpeaker.Error() {
 			t.Fatalf("%+v without a voice: %+v", a, r)
 		}
+	}
+}
+
+type fakeReports struct {
+	got []string
+	err error
+}
+
+func (f *fakeReports) Report(_ context.Context, complaint string) error {
+	f.got = append(f.got, complaint)
+	return f.err
+}
+
+func TestReport(t *testing.T) {
+	ctx := context.Background()
+	f := &fakeReports{}
+	if r := runReport(ctx, f, reportArgs{Complaint: "  ты не включила лампу  "}); !r.Ok || r.Say != "Записала, отправлю разработчикам." ||
+		!slices.Equal(f.got, []string{"ты не включила лампу"}) {
+		t.Fatalf("%+v %v", r, f.got)
+	}
+	if r := runReport(ctx, f, reportArgs{Complaint: " "}); r.Ok || r.Error == "" || len(f.got) != 1 {
+		t.Fatalf("empty: %+v", r)
+	}
+	f.err = ErrReportsOff
+	if r := runReport(ctx, f, reportArgs{Complaint: "x"}); r.Ok || r.Error != "Отправка жалоб не настроена." {
+		t.Fatalf("off: %+v", r)
+	}
+	f.err = errors.New("хранилище недоступно")
+	if r := runReport(ctx, f, reportArgs{Complaint: "x"}); r.Ok || r.Error != "хранилище недоступно" {
+		t.Fatalf("failed: %+v", r)
 	}
 }

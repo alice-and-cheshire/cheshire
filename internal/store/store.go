@@ -134,6 +134,13 @@ func (s *Store) Ping(ctx context.Context) error { return s.db.PingContext(ctx) }
 // Dialect returns the kind of database.
 func (s *Store) Dialect() Dialect { return s.dialect }
 
+// DB and Rebind are for the repositories of the store's sub-packages (reportstore): they share the
+// database and its `?` placeholders without adding methods to Conn.
+func (s *Store) DB() *sql.DB { return s.db }
+
+// Rebind turns `?` placeholders into the dialect's own (see rebind).
+func (s *Store) Rebind(query string) string { return s.rebind(query) }
+
 // Where describes the database for the log: the file path or the Postgres host, without the password.
 func (s *Store) Where() string { return s.dsnInfo }
 
@@ -142,19 +149,7 @@ func (c *Conn) HasSecrets() bool { return c.box != nil }
 
 // InTx runs fn in one transaction: an error from fn rolls back.
 func (s *Store) InTx(ctx context.Context, fn func(tx *Tx) error) error {
-	sqlTx, err := s.db.BeginTx(ctx, nil)
-	if err != nil {
-		return fmt.Errorf("store: begin: %w", err)
-	}
-	tx := &Tx{Conn: Conn{q: sqlTx, dialect: s.dialect, box: s.box, now: s.now}}
-	if err := fn(tx); err != nil {
-		_ = sqlTx.Rollback()
-		return err
-	}
-	if err := sqlTx.Commit(); err != nil {
-		return fmt.Errorf("store: commit: %w", err)
-	}
-	return nil
+	return s.atomically(ctx, func(c *Conn) error { return fn(&Tx{Conn: *c}) })
 }
 
 // RollbackTx runs fn in a transaction that is rolled back in any case: a dry run (an import with

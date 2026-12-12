@@ -107,6 +107,10 @@ func fillStore(t *testing.T, s *Store) {
 	if n != len(turns) {
 		t.Fatalf("turns written %d", n)
 	}
+	// reports belong to internal/store/reportstore; the copy only sees a table.
+	_, err = s.exec(ctx, `INSERT INTO reports (id, created_at, updated_at, station, source, status, title, body)
+VALUES ('r1', ?, ?, 'Kitchen', 'voice', 'sent', 'Light did not turn on', 'body')`, at.UnixMilli(), at.UnixMilli())
+	must(err)
 }
 
 func sqliteDSNIn(t *testing.T) string {

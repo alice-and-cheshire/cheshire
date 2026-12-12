@@ -1554,3 +1554,18 @@ tools. The tables above keep their numbers: they describe the tree they measured
 - `.golangci.yml`: the depguard entries of the deleted packages are removed.
 - `internal/agent` coverage went below its floor with the prompt-hint code gone (91.9 < 92.0); new
   tests (`ToolSpanContext`, `truncateRunes`, the Tavily tool, the city in the prompt) bring it back.
+
+## Problem reports (2026-12-12)
+
+Voice complaints and «Сообщить о проблеме» on a turn page become GitHub issues
+(docs/operations.md, "Problem reports"). New packages and their layers: `internal/reports`
+(kernel: the record and its store port), `internal/redact` (text: the personal-data scrubber),
+`internal/github` (clients), `internal/store/reportstore` (adapters), `internal/hub/reporting`
+(hub-core); `.golangci.yml` and `rules.json` list them, and the layers that deny `rutext` or
+`spotify` deny `redact` or `github` too.
+
+- The reports table is kept by `store/reportstore` over `store.Store.DB` and `Rebind`, not by more
+  methods on `store.Conn` (83, at its ceiling). Room in `internal/store` was made by refactoring:
+  `Store.InTx` now runs on `atomically` instead of repeating its begin/rollback/commit.
+- `gate.json`: tightened `internal/store` code LOC 2 262 → 2 252; new `max_ce`, `min_coverage`,
+  `max_level` and `max_transitive_deps` entries for the new packages. Nothing loosened.

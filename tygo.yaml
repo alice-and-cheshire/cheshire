@@ -6,3 +6,8 @@ packages:
     include_files: ["views.go", "telemetry.go"]
     type_mappings:
       time.Time: "string /* RFC 3339 */"
+  - path: "github.com/alice-and-cheshire/cheshire/internal/hub/reporting"
+    output_path: "web/src/api/gen/reports.ts"
+    include_files: ["views.go"]
+    type_mappings:
+      time.Time: "string /* RFC 3339 */"

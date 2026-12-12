@@ -4,6 +4,7 @@ package inventory
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -69,6 +70,12 @@ func TestInventoryRefresh(t *testing.T) {
 	if at.IsZero() || n != 2 {
 		t.Fatalf("status %v %d", at, n)
 	}
+	// Problem reports scrub every entity, also those the prompt leaves out.
+	v := inv.Vocabulary()
+	if len(v.Entities) != 4 || v.Entities[0].ID != "light.lamp" || fmt.Sprint(v.Entities[0].Names) != "[Лампа]" ||
+		len(v.Entities[2].Names) != 0 {
+		t.Fatalf("vocabulary %+v", v)
+	}
 	fail.Store(true)
 	inv.refresh(context.Background())
 	if inv.Text() != text || len(outcomes) != 2 || !outcomes[0] || outcomes[1] {
@@ -88,7 +95,7 @@ func TestInventoryStart(t *testing.T) {
 	}
 	none.Start(context.Background())
 	none.Refresh()
-	if at, n := none.Status(); none.Text() != "" || none.Known("light.lamp") || !at.IsZero() || n != 0 {
+	if at, n := none.Status(); len(none.Vocabulary().Entities) != 0 || none.Text() != "" || none.Known("light.lamp") || !at.IsZero() || n != 0 {
 		t.Fatal("an empty snapshot is not empty")
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -112,5 +119,13 @@ func TestInventoryStart(t *testing.T) {
 	}
 	if ended := spans.Ended(); len(ended) != 1 || ended[0].Name() != "ha.inventory" {
 		t.Fatalf("spans: %v", ended)
+	}
+}
+
+func TestVocabularyOf(t *testing.T) {
+	v := vocabularyOf([]hass.Device{{EntityID: "light.a", FriendlyName: "light.a", Aliases: []string{"ночник"}}},
+		map[string]string{"b": "Bathroom", "k": "Кухня", "x": ""})
+	if fmt.Sprint(v.Entities) != "[{light.a [ночник]}]" || fmt.Sprint(v.Areas) != "[Bathroom Кухня]" {
+		t.Fatalf("%+v", v)
 	}
 }

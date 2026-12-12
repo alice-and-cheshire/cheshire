@@ -47,6 +47,8 @@ type state struct {
 	admin *admin.Handler
 	// turns — the turn journal in the database: the hub writes turns there, the UI reads them from there.
 	turns *store.TurnJournal
+	// store — the database itself: problem reports (reportstore) and the users whose names they hide.
+	store *store.Store
 	// stations, held — the hub's store in its dependencies (hub.Deps) and for music: the live station
 	// registry; people with voices, memory and labels (People) and Spotify accounts (the adapter itself).
 	stations *stations.Registry
@@ -200,6 +202,7 @@ func openState(ctx context.Context, log *slog.Logger, boot settings.Bootstrap) (
 		mcp:   st,
 		admin: adm,
 		turns: st.Turns(),
+		store: st,
 
 		stations: reg,
 		pairs:    stations.NewPairings(reg),

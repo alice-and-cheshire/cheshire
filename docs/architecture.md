@@ -76,7 +76,7 @@ Built in `cmd/cheshire-hub/tools.go`, `internal/agent/env.go` and `agent.New`:
 | Tool(s) | Package | Needs the turn's station or hub state | Decision |
 |---|---|---|---|
 | `timer`, `stopwatch`, `alarm`, `reminder`, `volume`, display, `draw` | `internal/agent/stationtools` | yes: commands go to the turn's station, lists come from its mirror, owners from the voice | **hub-internal** |
-| `intercom`, DND, sleep timer, `noise`, `personal_memory` | `internal/hub/hubtools` | yes: other stations, media pump, the recognised person | **hub-internal** |
+| `intercom`, DND, sleep timer, `noise`, `personal_memory`, `report_problem` | `internal/hub/hubtools` | yes: other stations, media pump, the recognised person | **hub-internal** |
 | Spotify (`music.Tools`) | `internal/hub/music` | yes: plays into the station's PCM stream via Soloist, per-station devices of the default account and personal devices of the others; the account follows the recognised person (docs/spotify.md) | **hub-internal** |
 | `device_alias`, `home_control` | `internal/agent` | yes: the hub's HA inventory that the prompt shows (`KnownDevice`, `RefreshInventory`) | **hub-internal** |
 | `web_search` (Tavily) | `internal/agent` | per-turn search limit and child guard keyed on the name | **hub-internal** (a provider-like setting) |
@@ -152,8 +152,8 @@ English sentence), `Secret`, `Bootstrap` and `Aliases`.
 - `Aliases`: old names of a renamed key. Readers try the key, then its aliases; the new name wins.
   **No key is removed in this wave**: every variable that works today keeps working.
 - `Key.Page()` says which UI page edits a key: `providers` (groups `llm`, `speech`: model, STT,
-  TTS, web search), `integrations` (groups `homeassistant`, `music`: Home Assistant, MQTT,
-  Spotify) or `settings` (the rest). A page refuses keys of another page (409); the Settings page
+  TTS, web search), `integrations` (groups `homeassistant`, `music`, `github`: Home Assistant, MQTT,
+  Spotify, problem reports in `keys_github.go`) or `settings` (the rest). A page refuses keys of another page (409); the Settings page
   lists them read-only with `managed_by` and the UI replaces them with a pointer.
 - `Key.Importable()` says whether `cheshire-hub settings import-env` may copy a key from the
   environment into the store: not `Bootstrap`, not `EnvOnly`, not the `auth` group (login mode and
@@ -218,6 +218,7 @@ English sentence), `Secret`, `Bootstrap` and `Aliases`.
 | `credentials` | `name`, `value` (encrypted), `updated_at` — tokens the hub obtains at run time, not settings people type (`spotify.refresh_token` until v4: moved into `spotify_accounts` when the store opens) |
 | `spotify_accounts` (v4) | `id`, `spotify_user_id` (unique when known), `display_name`, `device_name` (the personal Connect device, fixed at the first link), `person_id` NULL → `people` ON DELETE SET NULL (unique), `is_default` (at most one by index, exactly one kept by `internal/hub/music`), `refresh_token` (encrypted, place `spotify_accounts/<id>`), `created_at`, `updated_at`. The old single token becomes account `legacy` (`store.Open`, Go: SQL cannot re-encrypt under a new place) |
 | `mcp_servers` | `id`, `body` (JSON of `mcpreg.Server`; `env` and `headers` values encrypted), `position`, `created_at`, `updated_at` |
+| `reports` (v5) | `id`, `created_at`, `updated_at`, `station`, `source` (`voice` \| `ui`), `turn_id`, `status` (`draft` \| `sent` \| `failed` \| `discarded`), `complaint`, `title`, `body`, `issue_url`, `error`: problem reports, scrubbed text only ([operations.md](operations.md), "Problem reports"). Kept by `internal/store/reportstore` (over `Store.DB`/`Rebind`, not `Conn`), copied by `store copy` |
 | `turns` (v3) | `id` (turn ULID), `at` (**nanoseconds**: the list cursor is `at` at full precision), `device_id`, `station`, `route`, `outcome`, `speaker_id`, `speaker`, `private`, `search` (lowercased text and answer, for `q`), `body` (JSON `turnlog.Turn`); indexes on `at`, (`device_id`, `at`), (`route`, `at`), (`speaker_id`, `at`). Written once per id (`ON CONFLICT DO NOTHING`), pruned by `CHESHIRE_TURN_RETENTION` |
 
 Voice profile semantics stay exactly as in `voices.go` (one averaged embedding per person, model

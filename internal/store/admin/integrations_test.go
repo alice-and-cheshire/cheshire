@@ -39,7 +39,8 @@ func TestIntegrationsSettings(t *testing.T) {
 		for _, k := range out["keys"].([]any) {
 			names = append(names, k.(map[string]any)["name"].(string))
 		}
-		want := []string{"HASS_TOKEN", "HASS_URL", "MQTT_BROKER", "MQTT_PASSWORD", "MQTT_USERNAME",
+		want := []string{"CHESHIRE_GITHUB_TOKEN", "CHESHIRE_ISSUES_LABELS", "CHESHIRE_ISSUES_REPO", "CHESHIRE_ISSUES_REVIEW",
+			"HASS_TOKEN", "HASS_URL", "MQTT_BROKER", "MQTT_PASSWORD", "MQTT_USERNAME",
 			"SOLOIST_API_KEY", "SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET"}
 		slices.Sort(names)
 		if !slices.Equal(names, want) {
@@ -49,6 +50,13 @@ func TestIntegrationsSettings(t *testing.T) {
 			t.Fatalf("HASS_URL: %v", k)
 		}
 
+		// GitHub keys are read at every report: saving them asks for no restart.
+		w, out = f.do("POST", "/ui/api/integrations/settings/save",
+			`{"values":{"CHESHIRE_GITHUB_TOKEN":"gh-secret","CHESHIRE_ISSUES_REVIEW":"true"}}`)
+		if w.Code != 200 || out["restart_required"] != false {
+			t.Fatalf("github save: %d %s", w.Code, w.Body)
+		}
+		hooked = nil
 		w, out = f.do("POST", "/ui/api/integrations/settings/save",
 			`{"values":{"HASS_URL":"http://ha.example.lan:8123","HASS_TOKEN":"ha-secret","SPOTIFY_CLIENT_SECRET":"sp-secret"}}`)
 		if w.Code != 200 || out["restart_required"] != true || fmt.Sprint(out["applied"]) != "[home-assistant]" {

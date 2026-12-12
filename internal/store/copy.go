@@ -24,7 +24,7 @@ import (
 var copyTables = []string{
 	"meta", "settings", "people", "users", "user_identities", "sessions", "api_tokens",
 	"voiceprints", "memory_facts", "schedule_owners", "stations", "credentials", "mcp_servers", "turns",
-	"spotify_accounts", // after people: person_id refers to a person
+	"spotify_accounts", "reports", // spotify_accounts after people: person_id refers to a person
 }
 
 // copyBatchParams is the number of values per INSERT: Postgres allows 65535 parameters per statement.
