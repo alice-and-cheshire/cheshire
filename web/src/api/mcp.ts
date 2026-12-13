@@ -39,6 +39,33 @@ export interface McpServerInput {
   send_turn_context?: boolean;
   share_person?: boolean;
   timeout_ms?: number;
+  /** Arguments a tool gets when the model leaves them out: {tool: {argument: value}}. */
+  arg_defaults?: McpArgDefaults;
+}
+
+export type McpArgDefaults = Record<string, Record<string, unknown>>;
+
+/**
+ * The text of the «arguments by default» field → the record's arg_defaults: a JSON object of
+ * objects, empty text is none. An error is the reason in Russian, for the form.
+ */
+export function parseArgDefaults(text: string): { value?: McpArgDefaults; error?: string } {
+  if (!text.trim()) return {};
+  let v: unknown;
+  try {
+    v = JSON.parse(text);
+  } catch {
+    return { error: "не JSON" };
+  }
+  const isObject = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+  if (!isObject(v)) return { error: "нужен объект {инструмент: {аргумент: значение}}" };
+  for (const [tool, args] of Object.entries(v)) {
+    if (!isObject(args)) return { error: `${tool}: нужен объект {аргумент: значение}` };
+    for (const [name, value] of Object.entries(args)) {
+      if (value === null) return { error: `${tool}.${name}: null не бывает значением по умолчанию` };
+    }
+  }
+  return Object.keys(v).length ? { value: v as McpArgDefaults } : {};
 }
 
 /** A registry record as the hub returns it. */
@@ -140,7 +167,7 @@ export function toInput(s: McpServer): McpServerInput {
     id: s.id, title: s.title, transport: s.transport, builtin: s.builtin, command: s.command, args: s.args,
     env: blank(s.env), url: s.url, headers: blank(s.headers), disable_sse: s.disable_sse, enabled: s.enabled,
     tools: s.tools, tool_prefix: s.tool_prefix, private_tools: s.private_tools, send_turn_context: s.send_turn_context,
-    share_person: s.share_person, timeout_ms: s.timeout_ms,
+    share_person: s.share_person, timeout_ms: s.timeout_ms, arg_defaults: s.arg_defaults,
   };
 }
 

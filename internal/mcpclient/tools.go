@@ -197,7 +197,7 @@ func (t *mcpTool) call(ctx context.Context, args any) (map[string]any, string, e
 	limit := timeout(t.c.reg)
 	cctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
-	params := &mcp.CallToolParams{Name: t.name, Arguments: args}
+	params := &mcp.CallToolParams{Name: t.name, Arguments: t.c.reg.WithArgDefaults(t.name, args)}
 	res, err := sess.CallTool(cctx, params)
 	if errors.Is(err, mcp.ErrSessionMissing) && cctx.Err() == nil {
 		// The server forgot the session (it restarted): it did not execute the call, so the call

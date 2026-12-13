@@ -88,6 +88,7 @@ environment as a JSON array in `CHESHIRE_MCP_SERVERS` (read-only in the UI):
 | `private_tools` | server tool names whose arguments and results are logged without content |
 | `send_turn_context`, `share_person` | send the turn's station/room (and the recognised person) in `_meta`, see below |
 | `timeout_ms` | ceiling of one call; default 15000 for HTTP, 10000 otherwise |
+| `arg_defaults` | arguments a tool gets when the model leaves them out: `{"<tool, server name>": {"<argument>": <value>}}`; see below |
 
 The registry is merged by `id`, older place first: built-in, then environment, then the UI. A
 record whose id is taken by an older place is shown as "not in effect".
@@ -106,6 +107,18 @@ its list of private tools once).
 - The prompt names no tool of an external server: it speaks of "weather tools, if connected",
   "currency rate tools" and so on, and the model picks the tool by its description. Keep the
   descriptions of the servers you add clear about what they do.
+
+### Argument defaults
+
+A server's own defaults are not always what a voice in this home needs: Open-Meteo answers in
+km/h unless asked for `wind_speed_unit`. `arg_defaults` adds arguments to a call of a tool (keyed by
+its name on the server, without `tool_prefix`) when the model did not set them: a missing key or
+`null` gets the default, a value the model set always wins. The model still sees the tool's own
+schema and may ask for another unit. Values are any JSON except `null`; argument names look like
+JSON Schema property names (`[A-Za-z_$][A-Za-z0-9_.$-]{0,63}`), at most 32 per tool. The hub does not
+check them against the tool's schema: a wrong one comes back as the server's validation error,
+visible in the turn journal. The UI edits them as JSON on the server's form and shows them on its
+page; a change reconnects the server like any other.
 
 ### What the model sees
 
@@ -216,11 +229,15 @@ It offers 17 tools; a voice assistant needs two, so allow-list them:
 ```json
 {"id": "open-meteo", "title": "Weather (Open-Meteo)", "transport": "http",
  "url": "http://open-meteo:3000/mcp", "headers": {"Authorization": "Bearer <token>"},
- "tools": ["weather_forecast", "geocoding"], "enabled": true}
+ "tools": ["weather_forecast", "geocoding"], "enabled": true,
+ "arg_defaults": {"weather_forecast": {"wind_speed_unit": "ms"}}}
 ```
 
 `weather_forecast` takes coordinates; the prompt tells the model to find them with the server's own
-search (`geocoding`) from `WEATHER_CITY` or the city it was asked about.
+search (`geocoding`) from `WEATHER_CITY` or the city it was asked about. Its `wind_speed_unit`
+(`kmh` by default, `ms`, `mph`, `kn`) is set to metres per second by `arg_defaults`: the prompt
+asks for wind in м/с with a word for its strength (штиль … штормовой), and a number the model
+does not have to convert is one it does not get wrong.
 
 ### Currency rates: Bank of Russia and ECB
 

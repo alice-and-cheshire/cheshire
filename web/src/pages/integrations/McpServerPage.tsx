@@ -72,6 +72,13 @@ function Facts({ s }: { s: McpServer }) {
       {s.tool_prefix && <Prop label="Приставка"><code>{s.tool_prefix}</code></Prop>}
       {s.tools?.length ? <Prop label="Только инструменты">{s.tools.join(", ")}</Prop> : null}
       {s.private_tools?.length ? <Prop label="Личные">{s.private_tools.join(", ")}</Prop> : null}
+      {s.arg_defaults && Object.keys(s.arg_defaults).length ? (
+        <Prop label="Аргументы по умолчанию">
+          {Object.entries(s.arg_defaults).map(([tool, args]) => (
+            <div key={tool} className="small"><code>{tool}</code>: <code className="wrap">{JSON.stringify(args)}</code></div>
+          ))}
+        </Prop>
+      ) : null}
       <Prop label="Контекст хода">{s.send_turn_context ? (s.share_person ? "станция, комната и кто говорит" : "станция и комната") : "не передаётся"}</Prop>
       {s.timeout_ms ? <Prop label="Потолок вызова">{s.timeout_ms.toLocaleString("ru-RU")} мс</Prop> : null}
       <Prop label="Состояние" level={s.state === "failing" ? "bad" : undefined}>

@@ -71,6 +71,13 @@ func (s Server) Clone() Server {
 	s.DisabledTools = append([]string(nil), s.DisabledTools...)
 	s.Env = maps.Clone(s.Env)
 	s.Headers = maps.Clone(s.Headers)
+	if s.ArgDefaults != nil {
+		d := make(map[string]map[string]any, len(s.ArgDefaults))
+		for tool, args := range s.ArgDefaults {
+			d[tool] = maps.Clone(args)
+		}
+		s.ArgDefaults = d
+	}
 	return s
 }
 

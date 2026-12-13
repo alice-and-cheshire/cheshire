@@ -140,7 +140,9 @@ type serverView struct {
 	SendTurnContext bool              `json:"send_turn_context,omitempty"`
 	SharePerson     bool              `json:"share_person,omitempty"`
 	TimeoutMS       int               `json:"timeout_ms,omitempty"`
-	Origin          mcpreg.Origin     `json:"origin"`
+	// ArgDefaults: arguments a tool gets when the model leaves them out (not secrets).
+	ArgDefaults map[string]map[string]any `json:"arg_defaults,omitempty"`
+	Origin      mcpreg.Origin             `json:"origin"`
 	// DisabledTools are the tools switched off in the UI (visible even while the server is down).
 	DisabledTools []string `json:"disabled_tools,omitempty"`
 
@@ -191,7 +193,7 @@ func (a *api) view(st ServerStatus) serverView {
 	v := serverView{ID: s.ID, Title: s.Title, Transport: s.Transport, Builtin: s.Builtin, Command: s.Command,
 		Args: s.Args, Env: masked(s.Env), URL: s.URL, Headers: masked(s.Headers), DisableSSE: s.DisableSSE,
 		Enabled: s.Enabled, Tools: s.Tools, ToolPrefix: s.ToolPrefix, PrivateTools: s.PrivateTools,
-		SendTurnContext: s.SendTurnContext, SharePerson: s.SharePerson, TimeoutMS: s.TimeoutMS, Origin: s.Origin,
+		SendTurnContext: s.SendTurnContext, SharePerson: s.SharePerson, TimeoutMS: s.TimeoutMS, ArgDefaults: s.ArgDefaults, Origin: s.Origin,
 		DisabledTools: s.DisabledTools,
 		Editable:      s.Origin == mcpreg.OriginStore && a.src.Store != nil, Shadowed: st.Shadowed, State: st.State,
 		Error: st.Error, Since: timePtr(st.Since), ListedAt: timePtr(st.Listed), ToolStatus: st.Tools}

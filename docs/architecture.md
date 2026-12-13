@@ -497,7 +497,8 @@ on `tools/call`) from the station and person of the turn (`hub.TurnRouter.TurnSt
 `mcpreg.Server` is one registration: `id`, `title`, `transport` (`builtin` | `stdio` | `http`),
 `builtin`, `command`/`args`/`env`, `url`/`headers`, `disable_sse`, `enabled`, `tools`
 (allow-list, server names), `tool_prefix`, `private_tools` (server names), `send_turn_context`,
-`share_person`, `timeout_ms`, and the computed `origin`. `disable_sse` skips the standalone GET
+`share_person`, `timeout_ms`, `arg_defaults` (tool → argument → value, added to a call when the
+model left the argument out; [mcp.md](mcp.md#argument-defaults)), and the computed `origin`. `disable_sse` skips the standalone GET
 stream for stateless servers (HA); `tool_prefix` (`[A-Za-z][A-Za-z0-9_-]{0,15}`) is prepended to
 every tool name of the server, so two servers with the same tool names can both be used.
 Registrations come from three places, merged by `id` in this order of authority:

@@ -519,3 +519,23 @@ func TestShortSessionsBackOff(t *testing.T) {
 		t.Fatalf("%d connections a second: no pause", n)
 	}
 }
+
+// ArgDefaults fill in what the model left out and never override what it set (issue #2: wind in m/s).
+func TestArgDefaults(t *testing.T) {
+	m := newTestManager(t, fastOptions())
+	s := builtin("d")
+	s.ToolPrefix = "d_"
+	s.ArgDefaults = map[string]map[string]any{"echo": {"text": "default"}}
+	m.Apply([]mcpreg.Server{s}, nil)
+	eventually(t, "d", ready(m, "d"))
+	ctx := context.Background()
+	if res, err := toolByName(t, m, "d_echo").invoke(ctx, map[string]any{}); err != nil || res["text"] != "default" {
+		t.Fatalf("missing argument: %v %v", res, err)
+	}
+	if res, err := toolByName(t, m, "d_echo").invoke(ctx, nil); err != nil || res["text"] != "default" {
+		t.Fatalf("no arguments: %v %v", res, err)
+	}
+	if res, err := toolByName(t, m, "d_echo").invoke(ctx, map[string]any{"text": "mine"}); err != nil || res["text"] != "mine" {
+		t.Fatalf("explicit argument: %v %v", res, err)
+	}
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ApiError, Client, type Transport } from "../api/client";
 import { ProvidersClient } from "../api/providers";
-import { McpClient, parseList, parsePairs, secretKeys, target, toInput, toolCounts, type McpServer } from "../api/mcp";
+import { McpClient, parseArgDefaults, parseList, parsePairs, secretKeys, target, toInput, toolCounts, type McpServer } from "../api/mcp";
 
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json" } });
 
@@ -102,5 +102,25 @@ describe("tools on the server page", () => {
     const { toolRows } = await import("../pages/integrations/McpTools");
     expect(toolRows({ tool_status: server.tool_status, disabled_tools: ["search", "gone"] }).map((t) => `${t.name}:${t.status}`))
       .toEqual(["search:active", "calc:collision", "gone:disabled"]);
+  });
+});
+
+describe("parseArgDefaults", () => {
+  it("an object of objects, empty is none", () => {
+    expect(parseArgDefaults("")).toEqual({});
+    expect(parseArgDefaults("  {} ")).toEqual({});
+    expect(parseArgDefaults('{"weather_forecast": {"wind_speed_unit": "ms"}}')).toEqual({
+      value: { weather_forecast: { wind_speed_unit: "ms" } },
+    });
+  });
+  it("names what is wrong", () => {
+    expect(parseArgDefaults("{").error).toBe("не JSON");
+    expect(parseArgDefaults("[]").error).toMatch(/нужен объект/);
+    expect(parseArgDefaults('{"t": 1}').error).toMatch(/^t: /);
+    expect(parseArgDefaults('{"t": {"a": null}}').error).toMatch(/^t\.a: /);
+  });
+  it("goes back to the hub with the record", () => {
+    const s = { ...server, arg_defaults: { search: { per_page: 5 } } };
+    expect(toInput(s).arg_defaults).toEqual({ search: { per_page: 5 } });
   });
 });

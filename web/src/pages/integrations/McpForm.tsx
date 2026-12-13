@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { mcpApi, parseList, type McpServer, type McpServerInput, type McpServers, type McpTestResult, type McpTransport } from "../../api/mcp";
+import { mcpApi, parseArgDefaults, parseList, type McpServer, type McpServerInput, type McpServers, type McpTestResult, type McpTransport } from "../../api/mcp";
 import { Chip } from "../../components/common";
 import { useUnsavedGuard } from "../../components/SettingField";
 import { useAction } from "../../components/toast";
@@ -13,12 +13,13 @@ interface FormState {
   id: string; title: string; transport: McpTransport; builtin: string; url: string; headers: PairRow[];
   command: string; args: string; env: PairRow[]; tool_prefix: string; tools: string; private_tools: string;
   send_turn_context: boolean; share_person: boolean; disable_sse: boolean; enabled: boolean; timeout_ms: string;
+  arg_defaults: string;
 }
 
 const EMPTY: FormState = {
   id: "", title: "", transport: "http", builtin: "", url: "", headers: [], command: "", args: "", env: [],
   tool_prefix: "", tools: "", private_tools: "", send_turn_context: false, share_person: false, disable_sse: false,
-  enabled: true, timeout_ms: "",
+  enabled: true, timeout_ms: "", arg_defaults: "",
 };
 
 function fromServer(s: McpServer): FormState {
@@ -28,6 +29,7 @@ function fromServer(s: McpServer): FormState {
     tool_prefix: s.tool_prefix ?? "", tools: (s.tools ?? []).join(", "), private_tools: (s.private_tools ?? []).join(", "),
     send_turn_context: Boolean(s.send_turn_context), share_person: Boolean(s.share_person), disable_sse: Boolean(s.disable_sse),
     enabled: s.enabled, timeout_ms: s.timeout_ms ? String(s.timeout_ms) : "",
+    arg_defaults: s.arg_defaults && Object.keys(s.arg_defaults).length ? JSON.stringify(s.arg_defaults, null, 2) : "",
   };
 }
 
@@ -37,6 +39,7 @@ function toServer(f: FormState): McpServerInput {
     tool_prefix: f.tool_prefix.trim() || undefined, tools: parseList(f.tools), private_tools: parseList(f.private_tools),
     send_turn_context: f.send_turn_context, share_person: f.send_turn_context && f.share_person,
     timeout_ms: f.timeout_ms.trim() ? Number(f.timeout_ms) : undefined,
+    arg_defaults: parseArgDefaults(f.arg_defaults).value,
   };
   if (f.transport === "builtin") s.builtin = f.builtin;
   if (f.transport === "http") Object.assign(s, { url: f.url.trim(), headers: pairsToMap(f.headers), disable_sse: f.disable_sse });
@@ -103,6 +106,7 @@ export function ServerForm({ builtins, editing, onSaved, onCancel }: {
   const [test, setTest] = useState<McpTestResult>();
   const id = useId();
   const dirty = JSON.stringify(f) !== JSON.stringify(initial);
+  const argsError = parseArgDefaults(f.arg_defaults).error;
   useUnsavedGuard(dirty);
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((x) => ({ ...x, [k]: v }));
   const field = (k: "id" | "title" | "url" | "command" | "tool_prefix" | "tools" | "private_tools" | "timeout_ms", label: string,
@@ -174,15 +178,23 @@ export function ServerForm({ builtins, editing, onSaved, onCancel }: {
       {field("tools", "Только эти инструменты", {}, "Через запятую, имена на сервере; пусто — все.")}
       {field("private_tools", "Личные инструменты", {}, "Их аргументы и ответы в журнал и лог идут без содержимого.")}
       {field("timeout_ms", "Потолок вызова, мс", { inputMode: "numeric", pattern: "[0-9]*" }, "Пусто — 15 000 для HTTP, 10 000 для остальных.")}
+      <div className="field">
+        <label htmlFor={`${id}-arg_defaults`}>Аргументы по умолчанию, JSON</label>
+        <textarea id={`${id}-arg_defaults`} rows={3} spellCheck={false} value={f.arg_defaults}
+          placeholder={'{"weather_forecast": {"wind_speed_unit": "ms"}}'} aria-invalid={Boolean(argsError)}
+          onChange={(e) => set("arg_defaults", e.target.value)} />
+        {argsError ? <p className="field-help error-text">{argsError}</p>
+          : <p className="field-help">По инструменту (имя на сервере): что подставить, если модель аргумент не задала. Заданное моделью не трогается.</p>}
+      </div>
       {check("send_turn_context", "Передавать станцию и комнату хода", "в _meta вызова: io.github.alice-and-cheshire/turn")}
       {check("share_person", "…и кто говорит", "имя и id узнанного голоса", !f.send_turn_context)}
       {check("enabled", "Включён")}
       {test && <TestResult r={test} />}
       <div className="section-actions">
-        <button className="button primary" type="submit" disabled={busy || !f.id.trim() || (Boolean(editing) && !dirty)}>
+        <button className="button primary" type="submit" disabled={busy || !f.id.trim() || Boolean(argsError) || (Boolean(editing) && !dirty)}>
           {editing ? "Сохранить" : "Добавить"}
         </button>
-        <button className="button" type="button" disabled={busy || !f.id.trim()}
+        <button className="button" type="button" disabled={busy || !f.id.trim() || Boolean(argsError)}
           onClick={() => run(async () => setTest(await mcpApi.test({ server: toServer(f) })))}>Проверить введённое</button>
         {editing && dirty && <button className="button" type="button" onClick={() => { setF(initial); onCancel?.(); }}>Отменить</button>}
         {dirty && editing && <Chip tone="warn">не сохранено</Chip>}

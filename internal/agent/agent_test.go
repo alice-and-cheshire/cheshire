@@ -165,3 +165,15 @@ func TestNewSpreadsHomeLocation(t *testing.T) {
 		t.Fatalf("prompt:\n%s", sys)
 	}
 }
+
+// Wind is spoken in metres per second with a word for its strength (issue #2): Open-Meteo's
+// default is km/h, and the hub cannot reword a number the model already said.
+func TestInstructionSpeaksWindInMetresPerSecond(t *testing.T) {
+	s := HomeInstruction("")(time.Date(2026, 12, 13, 9, 0, 0, 0, time.UTC), "")
+	for _, want := range []string{"метрах в секунду", "раздели на 3,6", "штиль", "меньше 3,4 — слабый", "меньше 8 — умеренный",
+		"меньше 13,9 — сильный", "меньше 20,8 — очень сильный", "штормовой"} {
+		if !strings.Contains(s, want) {
+			t.Errorf("missing %q", want)
+		}
+	}
+}

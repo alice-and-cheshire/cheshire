@@ -8,8 +8,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
 	"regexp"
+	"slices"
+	"strings"
 )
 
 // Transport is how the hub reaches the server.
@@ -68,6 +71,11 @@ type Server struct {
 	SharePerson     bool `json:"share_person,omitempty"`
 	// TimeoutMS caps one call, ms; 0 means the client default.
 	TimeoutMS int `json:"timeout_ms,omitempty"`
+	// ArgDefaults are arguments a tool gets when the model leaves them out, by tool (server name)
+	// and argument: {"weather_forecast": {"wind_speed_unit": "ms"}}. A server's own default may not
+	// suit a voice in this home (Open-Meteo gives wind in km/h); the model can still set the
+	// argument itself, an explicit value always wins (WithArgDefaults).
+	ArgDefaults map[string]map[string]any `json:"arg_defaults,omitempty"`
 
 	// Origin is where the record comes from; not stored, set by whoever returned it.
 	Origin Origin `json:"origin,omitempty"`
@@ -82,7 +90,12 @@ type Server struct {
 var (
 	reID     = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,39}$`)
 	rePrefix = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_-]{0,15}$`)
+	// reArg is an argument name of ArgDefaults: what JSON Schema property names look like in practice.
+	reArg = regexp.MustCompile(`^[A-Za-z_$][A-Za-z0-9_.$-]{0,63}$`)
 )
+
+// maxArgDefaults caps the defaults of one tool: it is a few units and formats, not a whole call.
+const maxArgDefaults = 32
 
 // Validate reports whether the record can be connected.
 func (s Server) Validate() error {
@@ -116,10 +129,61 @@ func (s Server) Validate() error {
 	if s.SharePerson && !s.SendTurnContext {
 		errs = append(errs, errors.New("share_person needs send_turn_context"))
 	}
+	errs = append(errs, validateArgDefaults(s.ArgDefaults)...)
 	if err := errors.Join(errs...); err != nil {
 		return fmt.Errorf("mcp server %s: %w", s.ID, err)
 	}
 	return nil
+}
+
+func validateArgDefaults(d map[string]map[string]any) []error {
+	var errs []error
+	for _, tool := range slices.Sorted(maps.Keys(d)) {
+		args := d[tool]
+		switch {
+		case strings.TrimSpace(tool) == "" || len(tool) > 128:
+			errs = append(errs, fmt.Errorf("arg_defaults: bad tool name %q", tool))
+		case len(args) == 0:
+			errs = append(errs, fmt.Errorf("arg_defaults.%s: no arguments", tool))
+		case len(args) > maxArgDefaults:
+			errs = append(errs, fmt.Errorf("arg_defaults.%s: more than %d arguments", tool, maxArgDefaults))
+		}
+		for _, name := range slices.Sorted(maps.Keys(args)) {
+			if !reArg.MatchString(name) {
+				errs = append(errs, fmt.Errorf("arg_defaults.%s: argument name must match %s", tool, reArg))
+			} else if args[name] == nil {
+				errs = append(errs, fmt.Errorf("arg_defaults.%s.%s: null is not a default", tool, name))
+			}
+		}
+	}
+	return errs
+}
+
+// WithArgDefaults returns the arguments of a call of tool (server name) with the record's defaults
+// added where the model set nothing (a missing key or null). args is not changed; without defaults
+// for the tool it is returned as is. Arguments that are not a JSON object are left alone too: the
+// server will reject them anyway.
+func (s Server) WithArgDefaults(tool string, args any) any {
+	defaults := s.ArgDefaults[tool]
+	if len(defaults) == 0 {
+		return args
+	}
+	var in map[string]any
+	switch a := args.(type) {
+	case nil:
+	case map[string]any:
+		in = a
+	default:
+		return args
+	}
+	out := make(map[string]any, len(in)+len(defaults))
+	maps.Copy(out, in)
+	for k, v := range defaults {
+		if out[k] == nil {
+			out[k] = v
+		}
+	}
+	return out
 }
 
 // ErrNotFound: no record with this ID.
