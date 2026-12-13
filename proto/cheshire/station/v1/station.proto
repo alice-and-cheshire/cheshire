@@ -207,7 +207,8 @@ message Event {
 // the hub executes it: media through the Web API on the station's soloist device,
 // volume has already been applied locally by the station (the event is for HA).
 message VoiceCommand {
-  // next | prev | pause | resume | stop | louder | quieter | like | dislike
+  // next | prev | pause | resume | stop | stop_ring | louder | quieter | like | dislike
+  // (stop_ring: the stop word silenced a ring on the station, and only the ring)
   string command = 1;
   // the phrase as recognised (words.txt), for diagnostics
   string phrase = 2;

@@ -421,7 +421,10 @@ its label if it has one, a repeat after "snooze" silently. The hub remembers wha
 the schedule list restores it). While it rings: «Алиса, стоп» and «выключи будильник» →
 `AlarmControl STOP`, «отложи», «ещё 5 минут», «дай поспать» → `AlarmControl SNOOZE` (without a
 number, 9 minutes, as in stock), without the model (routes `alarm_stop`, `alarm_snooze`). Without
-a ringing alarm these phrases go to the model as before. Old firmware (`ringing` always false)
+a ringing alarm these phrases go to the model as before. A stop during a ring (also a bare
+«выключи», and the station's own stop word, which reaches the hub as `VoiceCommand stop_ring`)
+silences only the ring: music that was ducked under it plays on, noise and the sleep timer stay;
+the next «стоп», with nothing ringing, stops everything as usual. Old firmware (`ringing` always false)
 works the old way: the hub voices the alarm.
 
 In HA a station has: a `binary_sensor` «Звонит» (the list in its attributes), the buttons

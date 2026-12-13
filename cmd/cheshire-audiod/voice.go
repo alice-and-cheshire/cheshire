@@ -80,7 +80,7 @@ func (e *engine) voiceCommandFrom(sp spotterFace, context string) {
 		e.log.Info("stop word ends the turn", "phrase", word, "turn", e.turn.ID())
 		e.stats.VoiceCommand(act.stat)
 		e.endTurn(stationv1.EndReason_END_REASON_CANCELLED, turn.DetectorStopWord)
-		if e.stopper != nil && e.stopper.StopSpeechAndMedia() {
+		if e.stopSpeechFor(e.sound.alert) {
 			e.stats.Interruption()
 		}
 		e.emit(&devicev1.FromAudio{Msg: &devicev1.FromAudio_VoiceCommand{VoiceCommand: &stationv1.VoiceCommand{
@@ -90,13 +90,15 @@ func (e *engine) voiceCommandFrom(sp spotterFace, context string) {
 	}
 	// An alarm is ringing: «стоп» turns it off at any moment, mid-turn too: «Алиса,
 	// стоп» would otherwise stop nothing without the hub, and the ring has to work without the hub.
+	// The word is about the ring only: the music keeps playing (it was ducked under the ring and
+	// comes back by itself once the ALERT stream is gone); a second «стоп» stops it (issue #7).
 	if ok && act.stat == "stop" && e.sound.alert {
 		e.log.Info("stop word while the station rings", "phrase", word)
 		e.stats.VoiceCommand(act.stat)
 		e.emit(&devicev1.FromAudio{Msg: &devicev1.FromAudio_VoiceCommand{VoiceCommand: &stationv1.VoiceCommand{
 			Command: alarmStopCommand, Phrase: word,
 		}}})
-		if e.turn == nil && e.stopper != nil && e.stopper.StopSpeechAndMedia() {
+		if e.turn == nil && e.stopSpeechFor(true) {
 			e.stats.Interruption()
 		}
 		return
@@ -127,6 +129,19 @@ func (e *engine) voiceCommandFrom(sp spotterFace, context string) {
 			Command: act.command, Phrase: word,
 		}}})
 	}
+}
+
+// stopSpeechFor is what the stop word silences: during a ring only the speech over it (the label),
+// the ring itself is cheshired's and the music stays; otherwise the answer and the music, as stock.
+// true means there was something to interrupt.
+func (e *engine) stopSpeechFor(ringing bool) bool {
+	if e.stopper == nil {
+		return false
+	}
+	if ringing {
+		return e.stopper.StopSpeech()
+	}
+	return e.stopper.StopSpeechAndMedia()
 }
 
 // selectedCommand picks one model per period so that two spotters do not

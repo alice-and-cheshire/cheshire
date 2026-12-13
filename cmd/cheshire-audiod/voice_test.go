@@ -189,21 +189,29 @@ func TestStopWordWhileAlerting(t *testing.T) {
 		if got != want {
 			t.Errorf("%q during a ring within a turn: stop to the hub %v, want %v", words[id], got, want)
 		}
+		// «Алиса, стоп» during a ring is about the ring: the music stays (issue #7).
+		if want && stopper.all.Load() != 0 {
+			t.Errorf("%q during a ring within a turn stopped the music", words[id])
+		}
 	}
-	// outside a turn: both the ring and the answer with music
+	// outside a turn: the ring (cheshired) and the speech over it, not the music (issue #7)
 	stopper := &fakeStopper{}
 	e := testEngine(engineOptions{Stopper: stopper, CmdWords: words,
 		Models: engineModels{stopword: &fakeSpotter{phrase: 1}}})
 	e.sound.alert = true
 	e.voiceCommand()
-	if msgs := drain(e.out); len(msgs) != 1 || stopper.all.Load() != 1 {
-		t.Fatalf("outside a turn: %v, %d stops", msgs, stopper.all.Load())
+	if msgs := drain(e.out); len(msgs) != 1 || stopper.all.Load() != 0 || stopper.speech.Load() != 1 {
+		t.Fatalf("outside a turn: %v, %d stops of everything, %d of speech", msgs, stopper.all.Load(), stopper.speech.Load())
 	}
 	// and without a ring «стоп» goes to the hub: it turns off Spotify music, noise and the sleep timer
 	e.sound.alert = false
 	e.voiceCommand()
 	if msgs := drain(e.out); len(msgs) != 1 || msgs[0].GetVoiceCommand().GetCommand() != alarmStopCommand {
 		t.Fatalf("without a ring: %v", msgs)
+	}
+	// the second «стоп», with nothing ringing, stops the music as before
+	if stopper.all.Load() != 1 {
+		t.Fatalf("second stop without a ring: %d stops of everything", stopper.all.Load())
 	}
 }
 

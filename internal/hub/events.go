@@ -67,6 +67,13 @@ func (c *stationConn) onVoiceCommand(vc *stationv1.VoiceCommand) {
 		c.sendAsync(listenCommand())
 		return
 	}
+	if vc.GetCommand() == "stop_ring" {
+		// The stop word silenced a ring on the speaker (it has already sent AlarmStopped): that is
+		// all it meant. Music, noise and the sleep timer keep going; the answer in flight goes,
+		// as with any stop word (issue #7). A second «стоп» with nothing ringing is the plain stop.
+		c.cancelReply(errStopWord)
+		return
+	}
 	if vc.GetCommand() == "stop" {
 		// Any "stop" from the speaker stops everything: the answer in flight, music, noise, the
 		// sleep timer, the ring. The speaker has already closed the turn; the hub does what it cannot see.

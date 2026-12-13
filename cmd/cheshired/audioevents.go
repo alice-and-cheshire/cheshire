@@ -115,21 +115,31 @@ func (a audioEvents) PlaybackFinished(pf *stationv1.PlaybackFinished) {
 }
 
 // VoiceCommand is a remote word. audiod sends «Стоп» ("stop") during a ring even in the middle of a turn: the ring
-// stops here, and the hub gets AlarmStopped{by: voice}, not the word itself.
+// stops here, and the hub gets AlarmStopped{by: voice} and the word as stop_ring.
 func (a audioEvents) VoiceCommand(vc *stationv1.VoiceCommand) {
 	d := a.d
 	d.log.Info("remote: word", "command", vc.Command, "phrase", vc.Phrase)
 	if vc.Command == voiceStop {
-		// Stop turns everything off at once and without flashes: the ring here, the turn and the LED ring go straight to idle,
-		// the hub handles Spotify music, noise and the sleep timer on the same event.
-		d.ringer.Stop("", alarm.ByVoice)
+		// Stop turns off at once and without flashes: the turn and the LED ring go straight to idle.
+		rang := d.ringer.Stop("", alarm.ByVoice)
 		d.applyState(state.Event{Kind: state.KindPlaybackFinished, Interrupted: true, At: d.now()})
+		if rang {
+			// The word silenced a ring and nothing else: Spotify music, noise and the sleep timer
+			// keep going (issue #7). The hub learns it was the ring's stop, not "stop everything";
+			// the next «стоп», with nothing ringing, is the plain stop again.
+			vc = &stationv1.VoiceCommand{Command: voiceStopRing, Phrase: vc.Phrase}
+		}
+		// Otherwise the hub handles Spotify music, noise and the sleep timer on the same event.
 	}
 	d.sendEvent(&stationv1.Event{Kind: &stationv1.Event_VoiceCommand{VoiceCommand: vc}})
 }
 
-// voiceStop is the VoiceCommand.command of the stop word during a ring.
-const voiceStop = "stop"
+// voiceStop is the VoiceCommand.command of the stop word; voiceStopRing is what the hub gets when
+// that word stopped a ring (and so only the ring).
+const (
+	voiceStop     = "stop"
+	voiceStopRing = "stop_ring"
+)
 
 func (a audioEvents) VolumeChanged(v *stationv1.VolumeChanged) { a.d.onVolumeChanged(v.Level) }
 

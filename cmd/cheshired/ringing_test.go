@@ -80,18 +80,21 @@ func TestStopWordStopsRing(t *testing.T) {
 	if d.ringer.Ringing() || len(aud.stops) != 1 || aud.stops[0].StreamId != aud.plays[0].StreamId {
 		t.Fatalf("ring not removed: %v", aud.stops)
 	}
-	// Stop turns everything off: the hub learns about it too (music, noise, sleep timer).
-	forwarded := false
+	// The word stopped only the ring: the hub gets stop_ring and leaves music, noise and the sleep
+	// timer alone (issue #7).
+	var forwarded []string
 	for _, e := range hub.events() {
-		forwarded = forwarded || e.GetVoiceCommand().GetCommand() == "stop"
+		if vc := e.GetVoiceCommand(); vc != nil {
+			forwarded = append(forwarded, vc.GetCommand())
+		}
 	}
-	if !forwarded {
-		t.Fatal("stop during a ring did not reach the hub")
+	if len(forwarded) != 1 || forwarded[0] != "stop_ring" {
+		t.Fatalf("stop during a ring reached the hub as %v", forwarded)
 	}
-	// And without a ring the word goes to the hub.
+	// And without a ring the word goes to the hub as the plain stop: it stops the music.
 	audioEvents{d}.VoiceCommand(&stationv1.VoiceCommand{Command: "stop", Phrase: "стоп"})
-	if n := len(hub.events()); hub.events()[n-1].GetVoiceCommand() == nil {
-		t.Fatal("the word without a ring got lost")
+	if n := len(hub.events()); hub.events()[n-1].GetVoiceCommand().GetCommand() != "stop" {
+		t.Fatal("the word without a ring is not the plain stop")
 	}
 }
 

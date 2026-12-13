@@ -1765,7 +1765,8 @@ func (*Event_AlarmStopped) isEvent_Kind() {}
 // volume has already been applied locally by the station (the event is for HA).
 type VoiceCommand struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// next | prev | pause | resume | stop | louder | quieter | like | dislike
+	// next | prev | pause | resume | stop | stop_ring | louder | quieter | like | dislike
+	// (stop_ring: the stop word silenced a ring on the station, and only the ring)
 	Command string `protobuf:"bytes,1,opt,name=command,proto3" json:"command,omitempty"`
 	// the phrase as recognised (words.txt), for diagnostics
 	Phrase        string `protobuf:"bytes,2,opt,name=phrase,proto3" json:"phrase,omitempty"`

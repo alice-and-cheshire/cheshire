@@ -184,16 +184,20 @@ func (tr *turnRunner) routeHeard(ctx context.Context, sess *stationSession, rep 
 // the model: its history may hold a question this very wake cancelled, and it answered it («Алиса,
 // погода», «Алиса, стоп», and the speaker read out the forecast, 2026-11-06).
 func (tr *turnRunner) stopRoute(ctx context.Context, sess *stationSession, rep *turnReport) {
-	rep.route = routeStop
-	tr.stopEverything(sess)
 	tr.voices.enroll.set(sess.st.DeviceID, nil)
-	// An alarm is ringing: "stop" is about it (the station plays the ring, StopStream does not touch it).
+	// A timer, alarm or reminder is ringing: "stop" is about it and only it (the station plays the
+	// ring, StopStream does not touch it). Music keeps playing, it was only ducked under the ring
+	// (issue #7); a second «стоп», with nothing ringing, stops everything as below.
 	if tr.sched.rings.any(sess.st.DeviceID) {
 		rep.route = routeAlarmStop
+		stopTTS(sess)
 		if err := tr.sched.alarmControl(ctx, sess, "", stationv1.AlarmAction_ALARM_ACTION_STOP, 0, "voice"); err != nil {
 			rep.err = err
 		}
+		return
 	}
+	rep.route = routeStop
+	tr.stopEverything(sess)
 }
 
 // transcribe — the turn's STT: whisper on the hub or the speaker's local RNNT. An error goes to
