@@ -25,6 +25,8 @@ type turnOpen struct {
 	bargeIn  bool
 	doa      *float64
 	caScore  *float32 // the word's counter-activation; nil if the speaker did not send it
+	// inFollowup — a wake while the agent waited for a reply (stationConn.awaitingReply).
+	inFollowup bool
 }
 
 // turnRx — the audio of one turn. The hub does not decide alone (internal/hub/endspeech): whoever
@@ -160,6 +162,7 @@ func (c *stationConn) onAudio(f *stationv1.AudioFrame) {
 func (c *stationConn) onSpeechEnded(se *stationv1.SpeechEnded) {
 	rx := c.rx
 	c.rx = nil
+	c.followupUntil = time.Time{} // the window's turn is over, whatever it was
 	if rx == nil {
 		// The turn was not seen (the hub restarted in the middle of it): the speaker waits for an answer.
 		if se.Reason != stationv1.EndReason_END_REASON_NO_SPEECH {
@@ -224,6 +227,7 @@ func (c *stationConn) turnInput(rx *turnRx, se *stationv1.SpeechEnded, noSpeech 
 		utterance: utterance, rnntDecode: se.GetRnntDecode().AsDuration(),
 		voiceprint: people.DecodeVoiceprint(se.GetVoiceprint()), voiceprintModel: se.GetVoiceprintModel(),
 		traits: se.GetTraits(), enhancement: se.GetSpeechEnhancement(), caScore: rx.open.caScore,
+		inFollowup: rx.open.inFollowup,
 	}
 	if rx.frames == 0 {
 		in.ogg = nil // only Ogg headers: nothing to listen to

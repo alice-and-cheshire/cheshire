@@ -15,6 +15,10 @@ import (
 // needs to hear the question, understand it and start a phrase: 5 s was not enough.
 const followupWindow = 8 * time.Second
 
+// followupWakeSlack — the window on the hub's clock is counted from sending StartListening; the
+// station starts it a little later.
+const followupWakeSlack = time.Second
+
 // maxFollowupDepth — how many follow-up turns in a row are opened: a deeper chain is almost always
 // noise ghosts (the loop of 2026-10-26: the speaker kept asking itself).
 const maxFollowupDepth = 2
@@ -63,6 +67,7 @@ func (c *stationConn) onPlaybackFinished(pf *stationv1.PlaybackFinished) {
 			Reason: stationv1.ListenReason_LISTEN_REASON_FOLLOWUP,
 		}},
 	})
+	c.followupUntil = time.Now().Add(followupWindow + followupWakeSlack)
 	h.metrics.Turns().AddFollowup(c.ctx, c.sess.st.Name, "opened")
 	h.log.Info("follow-up: listening window opened",
 		"device", device, "window", followupWindow.String(), "depth", c.followupDepth+1)

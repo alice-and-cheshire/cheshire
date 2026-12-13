@@ -2,6 +2,8 @@
 package hub
 
 import (
+	"time"
+
 	stationv1 "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
 )
 
@@ -16,9 +18,17 @@ func (c *stationConn) onEvent(ev *stationv1.Event) {
 		if w.GetBargeIn() {
 			cause = errBargeIn
 		}
+		// inFollowup: the agent waits for a reply (the turn's depth in the journal shows it); the
+		// window's own turn already counted in the chain, a wake that replaces it is not counted again.
+		inFollowup, replacesWindow := c.awaitingReply(), c.rx != nil && c.rx.open.start == startFollowup
 		c.beginTurn(w.GetTurnId(), cause, turnOpen{start: startWake, wakeWord: w.GetWakeWord(),
-			bargeIn: w.GetBargeIn(), doa: doaOf(w), caScore: w.CaScore})
-		c.followupDepth = 0
+			bargeIn: w.GetBargeIn(), doa: doaOf(w), caScore: w.CaScore, inFollowup: inFollowup})
+		switch {
+		case !inFollowup:
+			c.followupDepth = 0
+		case !replacesWindow:
+			c.followupDepth++ // a reply that cut into the question: the chain guard counts it too
+		}
 		c.enterWakeRound()
 	case *stationv1.Event_Listening:
 		// follow-up/button/StartListening — the same turn for audio
@@ -56,6 +66,16 @@ func (c *stationConn) onEvent(ev *stationv1.Event) {
 		// the station sent its schedule list (Connect/change)
 		h.sched.onTimersListed(c.ctx, c.sess.st, e.Timers)
 	}
+}
+
+// awaitingReply — the agent asked something and the person may be answering: its question is
+// still playing (the answer expects a follow-up) or the follow-up window is open. The spotter
+// firing on the reply (the Yandex and Ясмина models have no second stage) made it a wake turn
+// without the name, dropped as a false wake (issue #6, «Что записать?»).
+func (c *stationConn) awaitingReply() bool {
+	open := time.Now().Before(c.followupUntil) // a zero time is long past
+	c.followupUntil = time.Time{}
+	return open || c.reply != nil && c.reply.expect.Load()
 }
 
 // onVoiceCommand — a word of the local remote (the command model): «слушай» opens the microphone,

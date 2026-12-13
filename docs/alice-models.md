@@ -57,7 +57,9 @@ static and dynamic wake/command/VAD, ECAPA and age/gender.
   **off by default** (`CHESHIRE_EXTRA_WAKE=1` turns them on): they have only the first stage,
   without the NPU verifier of «Алиса», and «Ясмина» fired on ordinary conversation (Midi, 22 false
   turns in 4 days, 2026-11-25…28). Besides, the hub drops a spotter turn whose text has no
-  address (`false_wake`).
+  address (`false_wake`), unless the agent has just asked something: a wake while its question
+  plays or its follow-up window is open is the reply when the station heard speech and the text
+  has at least two words (issue #6, `wakeConfirmed`).
 - **Intonation:** the NPU model can end a turn after `commandHeard`, and
   `intonationInterruption` interrupts TTS/MEDIA. `CHESHIRE_INTONATION=0` turns off both paths.
   The VQE channels are not read twice per period.

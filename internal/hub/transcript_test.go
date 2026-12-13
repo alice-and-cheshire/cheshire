@@ -125,9 +125,35 @@ func TestWakeConfirmed(t *testing.T) {
 		{"hub", "Посмотрим.", true},
 	}
 	for _, c := range cases {
-		if got := wakeConfirmed(c.start, cleanTranscript(c.raw)); got != c.want {
+		if got := wakeConfirmed(turnInput{start: c.start}, cleanTranscript(c.raw)); got != c.want {
 			t.Errorf("wakeConfirmed(%s, %q) = %v, want %v", c.start, c.raw, got, c.want)
 		}
+	}
+}
+
+// A wake while the agent waited for a reply: a plausible reply counts without the name, noise and
+// a lone word do not (issue #6).
+func TestWakeConfirmedInFollowup(t *testing.T) {
+	reply := "Когда ты говоришь временно, дисплей может отображаться другое время."
+	cases := []struct {
+		raw      string
+		noSpeech bool
+		want     bool
+	}{
+		{reply, false, true},
+		{reply, true, false}, // the station heard no speech: the text is whisper's guess
+		{"Посмотрим.", false, false},
+		{"Продолжение следует.", false, true}, // a hallucination is empty: the silent empty route
+		{"Алиса, добавь жалобу", false, true},
+	}
+	for _, c := range cases {
+		in := turnInput{start: startWake, inFollowup: true, noSpeech: c.noSpeech}
+		if got := wakeConfirmed(in, cleanTranscript(c.raw)); got != c.want {
+			t.Errorf("in follow-up (noSpeech %v) %q = %v, want %v", c.noSpeech, c.raw, got, c.want)
+		}
+	}
+	if wakeConfirmed(turnInput{start: startWake}, cleanTranscript(reply)) {
+		t.Fatal("outside a follow-up the same text is a false wake")
 	}
 }
 

@@ -336,6 +336,9 @@ type stationConn struct {
 	// followupDepth — how many follow-up turns in a row in the chain. A wake resets it; beyond
 	// maxFollowupDepth the window is not opened.
 	followupDepth int
+	// followupUntil — until when the follow-up window the hub opened after the agent's question
+	// lasts (followup.go); zero means none. A wake inside it is the reply (events.go).
+	followupUntil time.Time
 	// lost — turns that lost the phrase dispute (arbiter.go). The decision comes from another
 	// goroutine, and only the loop changes the connection's fields, hence the channel.
 	lost chan uint32

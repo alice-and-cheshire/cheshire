@@ -102,6 +102,9 @@ type turnInput struct {
 	enhancement string
 	// caScore — the word's counter-activation (WakeDetected.ca_score); nil if none.
 	caScore *float32
+	// inFollowup — a wake turn that came while the agent waited for a reply to its question: a
+	// plausible reply goes to the agent without the name (wakeConfirmed).
+	inFollowup bool
 }
 
 // runTurn — the whole answer to one turn. A panic in the agent's tools would take down the whole hub
@@ -146,7 +149,7 @@ func (tr *turnRunner) runTurn(ctx context.Context, sess *stationSession, in turn
 // ring, do-not-disturb, voices, time. true means the turn was answered (or closed silently).
 func (tr *turnRunner) routeHeard(ctx context.Context, sess *stationSession, rep *turnReport, in turnInput, heard transcript, run *replyRun) bool {
 	switch {
-	case !wakeConfirmed(in.start, heard):
+	case !wakeConfirmed(in, heard):
 		// A false trigger: no answer, no follow-up, the ring goes dark. The turn stays in the journal
 		// with its text, so one can see what the spotter wakes up on.
 		rep.route = routeFalseWake

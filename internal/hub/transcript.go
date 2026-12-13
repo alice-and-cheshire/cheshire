@@ -106,7 +106,21 @@ func hasLetterOrDigit(s string) bool {
 // знаю, просто…» (Midi, 2026-11-28). Stock does the same with a server-side spotter check: the
 // preroll holds the name itself and whisper hears it, so a turn without an address at the start is
 // a false trigger. Turns without the wake word (follow-up, button, hub) are not checked: there
-// should be no name there.
-func wakeConfirmed(start string, heard transcript) bool {
-	return start != "wake" || heard.HadWake || heard.Text == ""
+// should be no name there. Nor is a wake while the agent waited for a reply, if the text is a
+// plausible one: the station was listening for it anyway, and the spotter fired on the reply
+// itself (issue #6: «Что записать?» → «Когда ты говоришь временно, дисплей…» → false_wake).
+func wakeConfirmed(in turnInput, heard transcript) bool {
+	switch {
+	case in.start != startWake || heard.HadWake || heard.Text == "":
+		return true
+	case in.inFollowup:
+		// A plausible reply: the station heard speech (its VAD, not a NO_SPEECH close) and the
+		// text, already cleaned of whisper's noise hallucinations, has words enough for one.
+		return !in.noSpeech && len(rutext.Words(heard.Text)) >= minReplyWords
+	}
+	return false
 }
+
+// minReplyWords — a reply to the agent's question taken without the name has at least this many
+// words: a lone word from the TV in the window is more likely noise than an answer.
+const minReplyWords = 2
