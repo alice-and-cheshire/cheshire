@@ -283,7 +283,7 @@ func (a *Agent) noteCalls(ctx context.Context, req Request, t *turn, content *ge
 		if fc := p.FunctionCall; fc != nil {
 			calls = true
 			t.calls.called(fc, now)
-			a.log.Info("tool call", "conv", req.ConversationID, "tool", fc.Name, "args", string(t.calls.logArgs(fc.Name, fc.Args)))
+			a.log.Info("tool call", "conv", req.ConversationID, "tool", fc.Name, "args", a.maskPlace(string(t.calls.logArgs(fc.Name, fc.Args))))
 		}
 		if fr := p.FunctionResponse; fr != nil {
 			t.calls.answered(fr, now)

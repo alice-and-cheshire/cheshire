@@ -6,6 +6,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alice-and-cheshire/cheshire/internal/hass"
+
 	"google.golang.org/adk/v2/tool"
 	"google.golang.org/adk/v2/tool/functiontool"
 	"google.golang.org/genai"
@@ -65,6 +67,29 @@ func TestSystemPromptParts(t *testing.T) {
 	sys, _, _ = systemPrompt(t, Config{Instruction: base, MemoryTool: testMemoryTool}, req)
 	if want := "BASE кухня UTC" + person(""); sys != want {
 		t.Fatalf("got\n%s\nwant\n%s", sys, want)
+	}
+
+	// The home's place goes before the device snapshot, rounded to about a hundred metres (issue #5).
+	req.HomeDevices = "Кухня: Лампа (light.k) off"
+	place := func() (hass.Place, bool) { return hass.Place{Lat: 52.520008, Lon: 13.404954}, true }
+	sys, before, after = systemPrompt(t, Config{Instruction: base, Location: time.UTC, HomePlace: place}, req)
+	head = "BASE кухня UTC" + person("") + homePlaceInstruction(hass.Place{Lat: 52.520008, Lon: 13.404954})
+	if !strings.HasPrefix(sys, head) || !strings.Contains(head, "52.520, 13.405") || strings.Contains(head, "52.520008") {
+		t.Fatalf("place:\n%s", sys)
+	}
+	for _, want := range []string{"ближайший", "web_search", "не спрашивай у человека адрес", "Координаты вслух не называй"} {
+		if !strings.Contains(head, want) {
+			t.Errorf("place rule without %q", want)
+		}
+	}
+	if rest := sys[len(head):]; rest != devicesInstruction(req.HomeDevices, before.UTC()) && rest != devicesInstruction(req.HomeDevices, after.UTC()) {
+		t.Fatalf("devices after the place:\n%s", rest)
+	}
+	// Not known yet: no line.
+	req.HomeDevices = ""
+	sys, _, _ = systemPrompt(t, Config{Instruction: base, HomePlace: func() (hass.Place, bool) { return hass.Place{}, false }}, req)
+	if sys != "BASE кухня UTC"+person("") {
+		t.Fatalf("unknown place:\n%s", sys)
 	}
 
 	// Without Config.Instruction, the built-in home prompt without a named city.

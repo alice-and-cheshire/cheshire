@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alice-and-cheshire/cheshire/internal/hass"
 	"github.com/alice-and-cheshire/cheshire/internal/rutext"
 )
 
@@ -109,6 +110,17 @@ func instruction(now time.Time, room, where, weatherCity string) string {
 Не поняла, не нашла или не получилось — ответ одной короткой фразой: «Не расслышала, повторите?», «Не нашла.», «Не получилось: колонка не на связи.». Не пересказывай, что и где искала, не объясняй причины подробно и не предлагай другие варианты («могу поискать…», «если хотите…») — человек переспросит сам. Странное слово в просьбе — скорее всего ошибка распознавания: если по смыслу ясно, что имелось в виду («Рейкьявик» вместо «реке Явике»), отвечай про это без оговорок, иначе — «Не расслышала, повторите?».
 
 Если просьба непонятна, переспроси одним коротким вопросом. Если ждёшь ответа человека, заканчивай реплику вопросом: колонка продолжает слушать без обращения по имени, только когда её реплика зовёт ответить.`
+}
+
+// homePlaceInstruction is where the home is, for «где ближайший открытый магазин»: without it the
+// model asked for an address it used to know (issue #5). Rounded to three decimals, about a
+// hundred metres: enough for "nearby", not a door. The model passes it to search tools but never
+// says it: the answer goes to the turn journal and may end up in a problem report.
+func homePlaceInstruction(p hass.Place) string {
+	return fmt.Sprintf("\n\nДом находится примерно в точке %.3f, %.3f (широта, долгота; точность около ста метров). ", p.Lat, p.Lon) +
+		"Вопросы «рядом», «поблизости», «ближайший…», «где тут…», «сколько идти до…» — от этой точки: ищи web_search " +
+		"(в запросе город и эти координаты) или подходящим подключённым инструментом и не спрашивай у человека адрес. " +
+		"Координаты вслух не называй и в ответе не повторяй: говори про места, улицы и расстояния."
 }
 
 // speakerInstruction says who is speaking when the station recognised the voice: «мой будильник»

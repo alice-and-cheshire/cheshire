@@ -51,6 +51,8 @@ type Group struct {
 // Dictionary is what the scrubber looks for besides the shapes.
 type Dictionary struct {
 	Groups []Group
+	// Points are the home's coordinates (zone.home): any number near one of them goes (places.go).
+	Points []Point
 	// Keep are exact strings never touched (model names, the hub version): a model name like
 	// "Qwen3-235B-A22B" looks like a key to the shape rules.
 	Keep []string
@@ -59,6 +61,7 @@ type Dictionary struct {
 // Scrubber replaces personal data in text.
 type Scrubber struct {
 	terms  []term
+	points []Point
 	keep   []string
 	groups []Group
 	// entityOf maps a known entity id to its group, so the id and its name get one placeholder.
@@ -114,6 +117,7 @@ func New(d Dictionary) *Scrubber {
 	}
 	slices.SortFunc(s.keep, func(a, b string) int { return len(b) - len(a) })
 	s.groups = d.Groups
+	s.points = append([]Point(nil), d.Points...)
 	return s
 }
 
@@ -127,6 +131,7 @@ func (s *Scrubber) Scrub(text string) string {
 	for _, r := range shapeRules {
 		text = r.apply(text, s)
 	}
+	text = s.scrubPoints(text)
 	text = s.replaceTerms(text)
 	return restore(text, kept)
 }

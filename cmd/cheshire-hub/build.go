@@ -113,6 +113,8 @@ func buildHub(ctx context.Context, log *slog.Logger, cfg *hub.Config, st *state,
 	acfg.DoneSound = true // the speaker confirms a simple completed action with a sound
 	acfg.Moods = true     // the model picks the ring colour for the reply
 	acfg.Home = home
+	// Where the home is (zone.home): «ближайший магазин» without asking for an address.
+	acfg.HomePlace = inv.Home
 	// Agent tools: speakers, hub, Spotify and integrations (tools.go).
 	tw, err := wireTools(ctx, log, toolDeps{settings: st.Settings, cfg: *cfg, deps: deps, home: home, router: router, extra: spotTools, mcpStore: st.mcp, reports: rep}, &acfg)
 	if err != nil {

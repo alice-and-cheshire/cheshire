@@ -234,3 +234,24 @@ func TestPlaceholdersAreNotRescrubbed(t *testing.T) {
 		t.Fatalf("%q", out)
 	}
 }
+
+// The home's coordinates go in any spelling a model may use (issue #5); other numbers stay.
+func TestHomePoints(t *testing.T) {
+	s := New(Dictionary{Points: []Point{{Lat: 52.520008, Lon: 13.404954}}})
+	cases := map[string]string{
+		"searched near 52.520, 13.405":                   "searched near <coordinates>",
+		"52.52,13.40":                                    "<coordinate>,<coordinate>",
+		"lat 52.52 lon 13.40":                            "lat <coordinate> lon <coordinate>",
+		"широта 52,520, долгота 13,405":                  "широта <coordinate>, долгота <coordinate>",
+		`web_search {"query":"магазин 52.5201 13.4049"}`: `web_search {"query":"магазин <coordinate> <coordinate>"}`,
+		"total 52.10 ms, version 52.52.1, ratio 0.75":    "total 52.10 ms, version 52.52.1, ratio 0.75",
+	}
+	for in, want := range cases {
+		if out := s.Scrub(in); out != want {
+			t.Errorf("%q → %q, want %q", in, out, want)
+		}
+	}
+	if out := New(Dictionary{}).Scrub("52.52, 13.40"); out != "52.52, 13.40" {
+		t.Errorf("no points: %q", out)
+	}
+}

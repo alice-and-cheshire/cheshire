@@ -136,6 +136,11 @@ func (s *Service) scrubber(ctx context.Context, in input) *redact.Scrubber {
 		for _, e := range v.Entities {
 			d.Groups = append(d.Groups, redact.Group{Kind: redact.KindEntity, EntityID: e.ID, Words: e.Names})
 		}
+		// The home's coordinates in any spelling: the agent knows them for «ближайший» questions
+		// and may have put them into a search.
+		if v.Home != nil {
+			d.Points = append(d.Points, redact.Point{Lat: v.Home.Lat, Lon: v.Home.Lon})
+		}
 	}
 	add(redact.KindStation, in.station, in.deviceID)
 	for _, t := range in.turns {

@@ -41,3 +41,14 @@ func redactResult(result map[string]any) map[string]any {
 	}
 	return out
 }
+
+// maskPlace hides the home's coordinates (Config.HomePlace) in the INFO tool-call line: the model
+// may pass them to a search, and the log goes wherever logs go.
+func (a *Agent) maskPlace(s string) string {
+	if a.place != nil {
+		if p, ok := a.place(); ok {
+			return p.Mask(s)
+		}
+	}
+	return s
+}

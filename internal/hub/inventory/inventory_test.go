@@ -129,3 +129,48 @@ func TestVocabularyOf(t *testing.T) {
 		t.Fatalf("%+v", v)
 	}
 }
+
+// zone.home is read with the snapshot and kept: the prompt's home location and the reports'
+// dictionary (issue #5). A missing zone leaves the snapshot alone; the INFO line has no coordinates.
+func TestInventoryHome(t *testing.T) {
+	var zone atomic.Bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.URL.Path == "/api/states":
+			_, _ = w.Write([]byte(`[{"entity_id":"zone.home","state":"0","attributes":{"latitude":52.52001,"longitude":13.40495,"friendly_name":"Home"}}]`))
+		case r.URL.Path == "/api/states/zone.home" && zone.Load():
+			_, _ = w.Write([]byte(`{"entity_id":"zone.home","state":"0","attributes":{"latitude":52.52001,"longitude":13.40495}}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	var logs strings.Builder
+	inv := &Inventory{home: &hass.Client{URL: srv.URL, Token: "t", HTTP: srv.Client()}, log: slog.New(slog.NewTextHandler(&logs, nil))}
+	var none *Inventory
+	if _, ok := none.Home(); ok {
+		t.Fatal("home without HA")
+	}
+	inv.refresh(context.Background())
+	if _, ok := inv.Home(); ok || inv.Vocabulary().Home != nil {
+		t.Fatal("home without zone.home")
+	}
+	zone.Store(true)
+	inv.refresh(context.Background())
+	p, ok := inv.Home()
+	if !ok || p.Lat != 52.52001 || p.Lon != 13.40495 {
+		t.Fatalf("home %+v %v", p, ok)
+	}
+	if h := inv.Vocabulary().Home; h == nil || *h != p {
+		t.Fatalf("vocabulary home %+v", h)
+	}
+	// Read once an hour: a failing zone after that keeps the last place.
+	zone.Store(false)
+	inv.refresh(context.Background())
+	if q, ok := inv.Home(); !ok || q != p {
+		t.Fatalf("lost the home: %+v %v", q, ok)
+	}
+	if strings.Contains(logs.String(), "52.5") || strings.Contains(logs.String(), "13.4") {
+		t.Fatalf("coordinates in the log:\n%s", logs.String())
+	}
+}

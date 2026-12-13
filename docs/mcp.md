@@ -36,7 +36,12 @@ servers as well. They moved out (see below); the settings that switched them on
 start with an info line in the log, one left in the environment is named in a warning. With them
 went the hub's direct weather answers (the hub no longer looks up the weather before the model)
 and the temperature it put on the station's clock display. `WEATHER_CITY` stays: the prompt names
-the home city, and weather tools get it for questions that name no city.
+the home city, and weather tools get it for questions that name no city. The home's coordinates
+come from Home Assistant instead: the device snapshot (`internal/hub/inventory`) reads `zone.home`
+once and then hourly, and the prompt gives them rounded to three decimals (about 100 m) for
+"nearby" and «ближайший» questions, with the rule never to say them aloud. They are masked as
+`<home>` in the INFO tool-call log line and replaced in problem reports (`internal/redact`
+`Dictionary.Points`); without HA, or before the first reading, the prompt has no such line.
 
 ## Home Assistant
 

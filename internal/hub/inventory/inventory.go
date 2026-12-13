@@ -71,6 +71,9 @@ type Inventory struct {
 	failing  bool
 	// vocab — every entity's id and names and the area names of the last snapshot (Vocabulary).
 	vocab Vocabulary
+	// homePlace — zone.home's coordinates, read at homeAt (home.go); zero homeAt means not yet.
+	homePlace hass.Place
+	homeAt    time.Time
 }
 
 // Vocabulary — what the home calls its devices and rooms: problem reports replace these words
@@ -79,6 +82,8 @@ type Inventory struct {
 type Vocabulary struct {
 	Entities []Entity
 	Areas    []string
+	// Home — zone.home's coordinates (home.go); nil before they are read.
+	Home *hass.Place
 }
 
 // Entity — an entity id with its friendly name and aliases.
@@ -186,6 +191,7 @@ func (inv *Inventory) refresh(ctx context.Context) {
 	if changed { // states change every 30 s, so quieter: Debug
 		inv.log.Debug("HA inventory updated", "bytes", len(text))
 	}
+	inv.refreshHome(ctx)
 }
 
 // Known — the entity is in the list the model sees, and HA confirmed it is exposed to Assist. Not
@@ -217,7 +223,12 @@ func (inv *Inventory) Vocabulary() Vocabulary {
 	}
 	inv.mu.RLock()
 	defer inv.mu.RUnlock()
-	return inv.vocab
+	v := inv.vocab
+	if !inv.homeAt.IsZero() {
+		p := inv.homePlace
+		v.Home = &p
+	}
+	return v
 }
 
 func (inv *Inventory) fetch(ctx context.Context) (string, map[string]bool, int, Vocabulary, error) {

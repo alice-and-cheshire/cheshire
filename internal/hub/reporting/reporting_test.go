@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alice-and-cheshire/cheshire/internal/hass"
 	"github.com/alice-and-cheshire/cheshire/internal/hub/hubtools"
 	"github.com/alice-and-cheshire/cheshire/internal/hub/uiapi"
 	"github.com/alice-and-cheshire/cheshire/internal/reports"
@@ -299,5 +300,15 @@ func TestParseIssueUnescapesNewlines(t *testing.T) {
 	}
 	if b := body(got, "tech", reports.SourceVoice); !strings.Contains(b, "## Context\n\n- Station: station-1\n- Turn [5]: ok\n") {
 		t.Fatalf("body:\n%s", b)
+	}
+}
+
+// The home's coordinates from zone.home are in the scrubber's dictionary (issue #5): the agent may
+// have searched with them.
+func TestScrubberKnowsHome(t *testing.T) {
+	svc := New(Deps{Devices: devices{Home: &hass.Place{Lat: 52.520008, Lon: 13.404954}}})
+	out := svc.scrubber(context.Background(), input{}).Scrub(`web_search {"query":"открытый магазин рядом 52.52 13.40"}`)
+	if strings.Contains(out, "52.5") || strings.Contains(out, "13.4") || !strings.Contains(out, "<coordinate>") {
+		t.Fatalf("%q", out)
 	}
 }

@@ -71,6 +71,10 @@ type Config struct {
 	// Instruction renders the turn's system prompt for the moment now and the room. nil means
 	// the built-in home prompt without a named city (the hub sets HomeInstruction).
 	Instruction func(now time.Time, room string) string
+	// HomePlace is where the home is (the hub: Home Assistant's zone.home, inventory.Home): the
+	// prompt gives it for «ближайший», «рядом» questions (homePlaceInstruction). nil or false: no
+	// such line, the model asks.
+	HomePlace func() (hass.Place, bool)
 	// DoneSound: the consumer has a short sound instead of a voice reply (station hub, done.go).
 	DoneSound bool
 	// Moods: the consumer has a colour ring, the model picks the answer's colour (mood.go).
@@ -163,6 +167,11 @@ func instructionProvider(cfg Config, instruction func(time.Time, string) string,
 		if cfg.Moods {
 			ins += moodInstruction
 		}
+		if cfg.HomePlace != nil {
+			if p, ok := cfg.HomePlace(); ok {
+				ins += homePlaceInstruction(p)
+			}
+		}
 		return ins + devicesOf(ctx.ReadonlyState(), cfg.Location), nil
 	}
 }
@@ -184,7 +193,7 @@ func devicesOf(state session.ReadonlyState, loc *time.Location) string {
 func newAgent(cfg Config, r *runner.Runner, sessions session.Service) *Agent {
 	ag := &Agent{runner: r, sessions: sessions, home: cfg.Home, idle: cfg.Idle, log: cfg.Log,
 		doneSound: cfg.DoneSound, moods: cfg.Moods, convs: map[string]*conversation{}, private: map[string]bool{},
-		traceContent: cfg.TraceContent}
+		traceContent: cfg.TraceContent, place: cfg.HomePlace}
 	for _, name := range cfg.PrivateTools {
 		ag.private[name] = true
 	}
@@ -216,6 +225,8 @@ type Agent struct {
 	private map[string]bool
 	// traceContent — Config.TraceContent.
 	traceContent bool
+	// place — Config.HomePlace: its coordinates are masked in the tool-call log line (place.go).
+	place func() (hass.Place, bool)
 
 	mu    sync.Mutex
 	convs map[string]*conversation

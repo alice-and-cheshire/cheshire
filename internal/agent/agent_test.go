@@ -11,6 +11,7 @@ import (
 
 	"google.golang.org/genai"
 
+	"github.com/alice-and-cheshire/cheshire/internal/hass"
 	"github.com/alice-and-cheshire/cheshire/internal/settings"
 )
 
@@ -175,5 +176,21 @@ func TestInstructionSpeaksWindInMetresPerSecond(t *testing.T) {
 		if !strings.Contains(s, want) {
 			t.Errorf("missing %q", want)
 		}
+	}
+}
+
+func TestMaskPlace(t *testing.T) {
+	a := &Agent{}
+	in := `{"query":"рядом 52.520, 13.405"}`
+	if a.maskPlace(in) != in {
+		t.Fatal("no place")
+	}
+	a.place = func() (hass.Place, bool) { return hass.Place{}, false }
+	if a.maskPlace(in) != in {
+		t.Fatal("unknown place")
+	}
+	a.place = func() (hass.Place, bool) { return hass.Place{Lat: 52.520008, Lon: 13.404954}, true }
+	if got := a.maskPlace(in); got != `{"query":"рядом <home>, <home>"}` {
+		t.Fatal(got)
 	}
 }
