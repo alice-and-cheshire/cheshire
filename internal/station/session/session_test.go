@@ -471,3 +471,50 @@ func TestSameWelcomeIgnoresServerTime(t *testing.T) {
 		t.Fatal("the comparison spoiled the source message")
 	}
 }
+
+// Every Welcome's server_time reaches Config.ServerTime, the pulses too, while the handler sees
+// only the first one: the station follows the hub's clock between config changes (issue #6).
+func TestServerTimeOfEveryPulse(t *testing.T) {
+	base := time.Date(2026, 12, 13, 14, 0, 0, 0, time.UTC)
+	pulse := func(i int) *stationv1.Downlink {
+		return &stationv1.Downlink{Msg: &stationv1.Downlink_Welcome{Welcome: &stationv1.Welcome{
+			StationName: "Bedroom", ServerTime: timestamppb.New(base.Add(time.Duration(i) * 30 * time.Second)),
+		}}}
+	}
+	hub := &hubScript{serve: func(_ int, st stationv1connect.StationServiceConnectServerStream) error {
+		for i := range 3 {
+			if err := st.Send(pulse(i)); err != nil {
+				return err
+			}
+		}
+		if err := st.Send(&stationv1.Downlink{Msg: &stationv1.Downlink_Audio{Audio: &stationv1.AudioFrame{StreamId: 1}}}); err != nil {
+			return err
+		}
+		_, err := st.Receive()
+		return err
+	}}
+	addr := scriptServer(t, hub)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	var mu sync.Mutex
+	var seen []time.Time
+	st := &stationFake{}
+	cl, err := Connect(ctx, Config{BaseURL: addr, Token: "t", Hello: &stationv1.Hello{DeviceId: "X"}, HTTPClient: h2cClient(),
+		ServerTime: func(t time.Time) { mu.Lock(); seen = append(seen, t); mu.Unlock() }}, st, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	go func() { _ = cl.Run(ctx) }()
+	waitFor(t, 5*time.Second, func() bool {
+		_, _, frames := st.snapshot()
+		return frames == 1
+	})
+	mu.Lock()
+	defer mu.Unlock()
+	if len(seen) != 3 || !seen[2].Equal(base.Add(time.Minute)) {
+		t.Fatalf("server times %v", seen)
+	}
+	if w, _, _ := st.snapshot(); w != 1 {
+		t.Fatalf("Welcome handler called %d times, want 1", w)
+	}
+}

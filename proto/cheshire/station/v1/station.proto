@@ -122,7 +122,13 @@ message Welcome {
   string room = 2;
   Format uplink_format = 3; // what the station must send
   StationConfig config = 4;
+  // The hub's clock when the message was sent: on connect and, from hubs that know time_zone, fresh
+  // in every pulse (a pulse from an older hub repeats the connect-time value). The station's clock
+  // display follows it when its own clock is off (internal/station/hubtime).
   google.protobuf.Timestamp server_time = 5;
+  // The home's IANA time zone (the hub's HOME_TIMEZONE), e.g. "Europe/Berlin": the zone of the clock
+  // display and of repeating alarms, so the display and the spoken time agree. Empty: the station's own.
+  string time_zone = 6;
 }
 
 message StationConfig {

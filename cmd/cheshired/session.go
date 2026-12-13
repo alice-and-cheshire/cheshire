@@ -23,6 +23,8 @@ func runSession(ctx context.Context, p sessionParams, d *daemon) error {
 		Token:     p.token,
 		HelloFunc: func() *stationv1.Hello { return d.hello(p) },
 		Pairing:   d, // without a token: the pairing code on the clock and by voice (pairing.go)
+		// the hub's clock of every Welcome, pulses included: the clock face follows it (hubtime.go)
+		ServerTime: d.serverTime,
 	}, d, d.log)
 	if err != nil {
 		return err

@@ -11,7 +11,7 @@ import (
 
 // setTimer is a hub command: schedule, display, persistence.
 func (d *daemon) setTimer(st *stationv1.SetTimer) {
-	rec, ok := timers.FromCommand(st, d.now(), d.loc)
+	rec, ok := timers.FromCommand(st, d.now(), d.location())
 	if !ok || !d.timers.Add(rec) {
 		return
 	}

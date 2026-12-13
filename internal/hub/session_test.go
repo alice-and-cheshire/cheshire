@@ -15,6 +15,7 @@ import (
 	stationv1 "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
 	stationv1connect "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1/stationv1connect"
 	"github.com/alice-and-cheshire/cheshire/internal/hub/hamqtt"
+	"github.com/alice-and-cheshire/cheshire/internal/station/session"
 
 	"connectrpc.com/connect/v2"
 	"connectrpc.com/connect/v2/connecthttp"
@@ -370,6 +371,38 @@ func TestKeepaliveIsNotANewWelcome(t *testing.T) {
 	connectStation(t, ctx, addr, st)
 	waitFor(t, "station connected", func() bool { return h.c.snapshotSession(testDevice) != nil })
 	time.Sleep(100 * time.Millisecond) // ~20 pulses
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	if st.welcomes != 1 {
+		t.Fatalf("the station got Welcome %d times, want 1", st.welcomes)
+	}
+}
+
+// Every pulse carries the hub's clock of the moment, not the connect time: the station's clock
+// display follows it between reconnects (issue #6), and it is still one Welcome for the station.
+func TestKeepaliveCarriesFreshServerTime(t *testing.T) {
+	h := newTestHub(discardLog(), Config{SpeachesURL: "http://stt.invalid", TTSURL: "ws://tts.invalid"}, testRegistry(t))
+	h.loop.live.keepalive = 5 * time.Millisecond
+	addr := serveHub(t, h)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	var mu sync.Mutex
+	times := map[time.Time]bool{}
+	st := &recordingStation{}
+	cl, err := session.Connect(ctx, session.Config{
+		BaseURL: addr, Token: testToken, Hello: &stationv1.Hello{DeviceId: testDevice, BootId: "boot-1"},
+		HTTPClient: h2cClient(), BackoffMin: 10 * time.Millisecond, BackoffMax: 20 * time.Millisecond,
+		ServerTime: func(t time.Time) { mu.Lock(); times[t] = true; mu.Unlock() },
+	}, st, discardLog())
+	if err != nil {
+		t.Fatal(err)
+	}
+	go func() { _ = cl.Run(ctx) }()
+	waitFor(t, "fresh server_time in pulses", func() bool {
+		mu.Lock()
+		defer mu.Unlock()
+		return len(times) >= 3
+	})
 	st.mu.Lock()
 	defer st.mu.Unlock()
 	if st.welcomes != 1 {

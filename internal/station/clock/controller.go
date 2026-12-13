@@ -63,7 +63,11 @@ type Controller struct {
 	brightness func(ctx context.Context, set func(level float64))
 	now        func() time.Time
 
-	mu     sync.Mutex
+	mu sync.Mutex
+	// face is the correction of the clock face to the hub's time (hubtime.go); only the face:
+	// timers, the stopwatch and command deadlines run on the station's own clock, as their
+	// deadlines do.
+	face   time.Duration
 	over   *stationv1.DisplayShow // active hub command; nil = none
 	frames []map[string]struct{}  // drawing frames of this command, parsed once
 	until  time.Time              // when to go back to the clock
@@ -94,6 +98,31 @@ func NewController(cfg ControllerConfig) *Controller {
 		c.now = time.Now
 	}
 	return c
+}
+
+// SetLocation sets the clock face's time zone (the hub's, from Welcome); nil changes nothing.
+func (c *Controller) SetLocation(loc *time.Location) {
+	if c == nil || loc == nil {
+		return
+	}
+	defer c.wake()
+	c.mu.Lock()
+	c.loc = loc
+	c.mu.Unlock()
+}
+
+// SetFaceCorrection shifts the clock face by d: the station's clock is off from the hub's (HubTime).
+func (c *Controller) SetFaceCorrection(d time.Duration) {
+	if c == nil {
+		return
+	}
+	c.mu.Lock()
+	changed := c.face != d
+	c.face = d
+	c.mu.Unlock()
+	if changed {
+		c.wake()
+	}
 }
 
 // HasScreen reports whether there is something to draw on.

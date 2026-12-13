@@ -88,8 +88,11 @@ type daemon struct {
 
 	// timers holds timers, alarms, reminders (timers.go).
 	timers *timers.Scheduler
-	// loc is the station's zone: the clock on the display and alarm repeats; nil means the system zone.
+	// loc is the station's zone: the clock on the display and alarm repeats; nil means the system
+	// zone. The hub's Welcome.time_zone replaces it (hubtime.go). Under mu.
 	loc *time.Location
+	// hubTime compares the station's clock with the hub's server_time (hubtime.go).
+	hubTime *clock.HubTime
 	// ringer is the ring of a fired schedule on the speaker itself (ringing.go).
 	ringer *alarm.Controller
 	// localStreams are the stream_ids of sounds the speaker plays by itself (the ring, the
@@ -192,6 +195,7 @@ func newDaemon(cfg daemonConfig) *daemon {
 	d.timers = timers.NewScheduler(store, nil, timers.Hooks{Fired: d.timerFired})
 	d.loc = cfg.loc
 	d.timers.SetLocation(cfg.loc)
+	d.hubTime = clock.NewHubTime(log, nil)
 	d.ringer = alarm.New(alarm.Config{
 		Out: cfg.aud, NextStream: d.nextLocalStream, OnStopped: d.ringStopped, Log: log,
 	})
@@ -237,6 +241,7 @@ func (d *daemon) sendEvent(ev *stationv1.Event) {
 
 func (d *daemon) Welcome(w *stationv1.Welcome) {
 	d.log.Info("hub welcomed station", "name", w.StationName, "room", w.Room)
+	d.hubZone(w.GetTimeZone())
 	d.endPairing() // the hub let us in: the pairing code on the clock is no longer needed
 	// First what piled up while offline: new events go after it.
 	sent, stale := d.up.Flush()

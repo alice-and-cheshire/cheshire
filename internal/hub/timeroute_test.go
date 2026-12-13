@@ -91,3 +91,11 @@ func TestTimeQuestionSkipsModel(t *testing.T) {
 		t.Fatalf("%d syntheses, want one", tts.spoken.Load())
 	}
 }
+
+// The spoken time cuts the seconds off as the station's clock face does (clock.localFrame): at
+// 15:10:59 both say 15:10, never 15:11 (issue #6).
+func TestSpokenTimeTruncatesLikeDisplay(t *testing.T) {
+	if got := spokenTime(time.Date(2026, 12, 13, 15, 10, 59, 999e6, time.UTC)); got != "Сейчас пятнадцать десять." {
+		t.Fatalf("%q", got)
+	}
+}

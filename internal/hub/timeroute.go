@@ -25,7 +25,9 @@ func asksTime(text string) bool {
 	return reAskTime.MatchString(strings.Join(words, " "))
 }
 
-// spokenTime — the time as on a clock: «Сейчас восемнадцать сорок три.»
+// spokenTime — the time as on a clock: «Сейчас восемнадцать сорок три.» Seconds are cut off, not
+// rounded, exactly as the station's clock face does; the face shows the hub's clock and zone
+// (Welcome.server_time and time_zone), so the two agree (issue #6).
 func spokenTime(now time.Time) string {
 	return "Сейчас " + rutext.SpellNumbers(now.Format("15:04")) + "."
 }

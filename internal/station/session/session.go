@@ -76,6 +76,10 @@ type Config struct {
 	// Pairing is pairing from the hub UI: Hello says the station can do it, and the pairing code and
 	// the token issued by the hub go here. nil means a station without pairing (the hub will not let it in without a token).
 	Pairing PairingHandler
+	// ServerTime, if set, gets the hub's server_time of every Welcome, the pulses included (the
+	// handler's Welcome sees only a changed config): the station compares its clock with the
+	// hub's (clock.HubTime). Called from the Run goroutine; a zero time is not passed.
+	ServerTime func(t time.Time)
 }
 
 // PairingHandler is pairing from the hub UI (Config.Pairing). Callbacks are called from the Run goroutine.
@@ -376,6 +380,7 @@ func (c *Client) serve(a *attempt, welcome *stationv1.Welcome) error {
 	c.connected = true
 	c.mu.Unlock()
 	c.welcomes.Add(1)
+	c.serverTime(welcome)
 	c.handler.Welcome(welcome)
 	for {
 		msg, err := a.receive()
@@ -399,7 +404,8 @@ func (c *Client) dispatch(msg *stationv1.Downlink, welcome *stationv1.Welcome) *
 		c.takeToken(m.Token) // rotation from the UI: log in with it next time
 	case *stationv1.Downlink_Welcome:
 		// The hub repeats Welcome as a keepalive. For receiving it is an ordinary message,
-		// while the handler only cares about a new config.
+		// while the handler only cares about a new config; its clock is read every time.
+		c.serverTime(m.Welcome)
 		if !sameWelcome(welcome, m.Welcome) {
 			welcome = m.Welcome
 			c.handler.Welcome(welcome)
@@ -497,6 +503,13 @@ func (c *Client) NextCommandID() uint64 {
 	defer c.mu.Unlock()
 	c.nextCommandID++
 	return c.nextCommandID
+}
+
+// serverTime passes the hub's clock of a Welcome on (Config.ServerTime).
+func (c *Client) serverTime(w *stationv1.Welcome) {
+	if c.cfg.ServerTime != nil && w.GetServerTime() != nil {
+		c.cfg.ServerTime(w.GetServerTime().AsTime())
+	}
 }
 
 // sameWelcome reports the same config: server_time in the hub's pulse can be fresh, and comparing the whole message

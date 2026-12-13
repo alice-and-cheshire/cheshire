@@ -1206,12 +1206,18 @@ func (x *Capabilities) GetClockDisplay() bool {
 }
 
 type Welcome struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	StationName   string                 `protobuf:"bytes,1,opt,name=station_name,json=stationName,proto3" json:"station_name,omitempty"`
-	Room          string                 `protobuf:"bytes,2,opt,name=room,proto3" json:"room,omitempty"`
-	UplinkFormat  *Format                `protobuf:"bytes,3,opt,name=uplink_format,json=uplinkFormat,proto3" json:"uplink_format,omitempty"` // what the station must send
-	Config        *StationConfig         `protobuf:"bytes,4,opt,name=config,proto3" json:"config,omitempty"`
-	ServerTime    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=server_time,json=serverTime,proto3" json:"server_time,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	StationName  string                 `protobuf:"bytes,1,opt,name=station_name,json=stationName,proto3" json:"station_name,omitempty"`
+	Room         string                 `protobuf:"bytes,2,opt,name=room,proto3" json:"room,omitempty"`
+	UplinkFormat *Format                `protobuf:"bytes,3,opt,name=uplink_format,json=uplinkFormat,proto3" json:"uplink_format,omitempty"` // what the station must send
+	Config       *StationConfig         `protobuf:"bytes,4,opt,name=config,proto3" json:"config,omitempty"`
+	// The hub's clock when the message was sent: on connect and, from hubs that know time_zone, fresh
+	// in every pulse (a pulse from an older hub repeats the connect-time value). The station's clock
+	// display follows it when its own clock is off (internal/station/hubtime).
+	ServerTime *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=server_time,json=serverTime,proto3" json:"server_time,omitempty"`
+	// The home's IANA time zone (the hub's HOME_TIMEZONE), e.g. "Europe/Berlin": the zone of the clock
+	// display and of repeating alarms, so the display and the spoken time agree. Empty: the station's own.
+	TimeZone      string `protobuf:"bytes,6,opt,name=time_zone,json=timeZone,proto3" json:"time_zone,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1279,6 +1285,13 @@ func (x *Welcome) GetServerTime() *timestamppb.Timestamp {
 		return x.ServerTime
 	}
 	return nil
+}
+
+func (x *Welcome) GetTimeZone() string {
+	if x != nil {
+		return x.TimeZone
+	}
+	return ""
 }
 
 type StationConfig struct {
@@ -4985,14 +4998,15 @@ const file_cheshire_station_v1_station_proto_rawDesc = "" +
 	"\x0fdownlink_codecs\x18\x02 \x03(\x0e2\x1a.cheshire.station.v1.CodecR\x0edownlinkCodecs\x12\x1d\n" +
 	"\n" +
 	"wake_words\x18\x03 \x03(\tR\twakeWords\x12#\n" +
-	"\rclock_display\x18\x04 \x01(\bR\fclockDisplay\"\xfb\x01\n" +
+	"\rclock_display\x18\x04 \x01(\bR\fclockDisplay\"\x98\x02\n" +
 	"\aWelcome\x12!\n" +
 	"\fstation_name\x18\x01 \x01(\tR\vstationName\x12\x12\n" +
 	"\x04room\x18\x02 \x01(\tR\x04room\x12@\n" +
 	"\ruplink_format\x18\x03 \x01(\v2\x1b.cheshire.station.v1.FormatR\fuplinkFormat\x12:\n" +
 	"\x06config\x18\x04 \x01(\v2\".cheshire.station.v1.StationConfigR\x06config\x12;\n" +
 	"\vserver_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"serverTime\"\x82\x02\n" +
+	"serverTime\x12\x1b\n" +
+	"\ttime_zone\x18\x06 \x01(\tR\btimeZone\"\x82\x02\n" +
 	"\rStationConfig\x12\x1b\n" +
 	"\twake_word\x18\x01 \x01(\tR\bwakeWord\x12)\n" +
 	"\x10wake_sensitivity\x18\x02 \x01(\x02R\x0fwakeSensitivity\x12B\n" +

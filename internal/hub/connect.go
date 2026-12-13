@@ -98,7 +98,7 @@ func (h *Hub) Connect(ctx context.Context, st stationv1connect.StationServiceCon
 	conn := &stationConn{h: h.connParts(), sess: sess, ctx: ctx, lost: make(chan uint32, 4)}
 	defer func() { h.disconnected(conn, retErr) }()
 
-	greeting := welcome(station)
+	greeting := welcome(station, h.clock.loc)
 	if err := sess.send(greeting); err != nil {
 		return err
 	}
@@ -108,7 +108,7 @@ func (h *Hub) Connect(ctx context.Context, st stationv1connect.StationServiceCon
 	// Outdated firmware → an update command at once, without waiting for the polling tick: the
 	// speaker downloads the bundle from the manifest link (S3), checks ed25519 and restarts.
 	h.upd.Offer(ctx, sess)
-	go h.keepWelcome(ctx, sess, greeting)
+	go h.keepWelcome(ctx, sess, station)
 	h.log.Info("station connected", "device", station.DeviceID, "boot", hello.GetBootId(),
 		"fw", hello.GetFirmwareVersion(), "platform", hello.GetPlatform())
 	return conn.serve(in)
@@ -217,9 +217,10 @@ func (h *Hub) handshake(ctx context.Context, in <-chan uplinkMsg) (*stationv1.He
 	return hello.Hello, station, nil
 }
 
-// welcome — the session greeting; the pulse repeats the same one (keepWelcome). server_time is the
-// connection time: a Mini's clock without a battery lives in the past after boot.
-func welcome(st *stations.Station) *stationv1.Downlink {
+// welcome — the session greeting; the pulse repeats it (keepWelcome). server_time is the hub's
+// clock now and time_zone the home's: the station's clock display follows both, so it shows the
+// same time the hub speaks (issue #6; a Mini's clock without a battery lives in the past after boot).
+func welcome(st *stations.Station, loc *time.Location) *stationv1.Downlink {
 	return &stationv1.Downlink{Msg: &stationv1.Downlink_Welcome{Welcome: &stationv1.Welcome{
 		StationName: st.Name,
 		Room:        st.Room,
@@ -231,13 +232,25 @@ func welcome(st *stations.Station) *stationv1.Downlink {
 			DefaultVolume: 50,
 		},
 		ServerTime: timestamppb.Now(),
+		TimeZone:   zoneName(loc),
 	}}}
 }
 
-// keepWelcome — the session pulse: the same Welcome as on connect. A fresh server_time in every
-// pulse made it a "new config" for the station, and cheshired dropped the turn on each one: the
-// ring went dark in "thinking" every 30 s and the answer came to a dark speaker (2026-11-29).
-func (h *Hub) keepWelcome(ctx context.Context, sess *stationSession, greeting *stationv1.Downlink) {
+// zoneName — the IANA name the station can load; the process's own zone ("Local") means nothing
+// there, so it is not sent.
+func zoneName(loc *time.Location) string {
+	if loc == nil || loc == time.Local || loc.String() == "Local" {
+		return ""
+	}
+	return loc.String()
+}
+
+// keepWelcome — the session pulse: the same Welcome as on connect, with the hub's clock of the
+// moment, so the station's clock display keeps following it between connects (issue #6). The
+// station compares Welcomes without server_time (session.sameWelcome): a fresh time is not a "new
+// config". Before it did, a changing server_time dropped the turn on every pulse: the ring went
+// dark in "thinking" every 30 s and the answer came to a dark speaker (2026-11-29).
+func (h *Hub) keepWelcome(ctx context.Context, sess *stationSession, st *stations.Station) {
 	t := time.NewTicker(h.loop.live.keepalive)
 	defer t.Stop()
 	for {
@@ -245,7 +258,7 @@ func (h *Hub) keepWelcome(ctx context.Context, sess *stationSession, greeting *s
 		case <-ctx.Done():
 			return
 		case <-t.C:
-			if sess.send(greeting) != nil {
+			if sess.send(welcome(st, h.clock.loc)) != nil {
 				return
 			}
 		}

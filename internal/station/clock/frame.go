@@ -86,6 +86,7 @@ func (c *Controller) localFrame(now time.Time) error {
 	c.mu.Lock()
 	sw := c.stopwatch
 	flashUntil := c.flash
+	face, loc := c.face, c.loc
 	var nearest time.Time
 	for _, deadline := range c.timers {
 		if nearest.IsZero() || deadline.Before(nearest) {
@@ -113,7 +114,8 @@ func (c *Controller) localFrame(now time.Time) error {
 	if !nearest.IsZero() {
 		return c.screen.ShowLit(StaticText(mmss(nearest.Sub(now))))
 	}
-	local := now.In(c.loc)
+	local := now.Add(face).In(loc)
+	// Hours and minutes, the seconds cut off: the hub speaks the time the same way (spokenTime).
 	return c.screen.SetTime(local.Hour(), local.Minute())
 }
 

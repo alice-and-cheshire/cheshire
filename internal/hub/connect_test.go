@@ -80,11 +80,25 @@ func TestHandshakeRejections(t *testing.T) {
 	}
 }
 
-// Welcome carries the hub's time: a Mini without a battery has no clock.
+// Welcome carries the hub's time and the home's zone: a Mini without a battery has no clock, and
+// the display must show the time the hub speaks (issue #6).
 func TestWelcomeCarriesServerTime(t *testing.T) {
-	w := welcome(&stations.Station{Name: "Спальня"}).GetWelcome()
+	berlin, err := time.LoadLocation("Europe/Berlin")
+	if err != nil {
+		t.Skip(err)
+	}
+	w := welcome(&stations.Station{Name: "Спальня"}, berlin).GetWelcome()
 	if w.GetServerTime() == nil || time.Since(w.GetServerTime().AsTime()) > time.Minute {
 		t.Fatalf("server_time: %v", w.GetServerTime())
+	}
+	if w.GetTimeZone() != "Europe/Berlin" {
+		t.Fatalf("time_zone %q", w.GetTimeZone())
+	}
+	// The process's own zone has no name the station could load.
+	for _, loc := range []*time.Location{nil, time.Local} {
+		if z := welcome(&stations.Station{}, loc).GetWelcome().GetTimeZone(); z != "" {
+			t.Fatalf("time_zone %q for %v", z, loc)
+		}
 	}
 }
 
