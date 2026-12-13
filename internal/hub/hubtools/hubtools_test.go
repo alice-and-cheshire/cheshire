@@ -274,11 +274,46 @@ func TestReport(t *testing.T) {
 		t.Fatalf("empty: %+v", r)
 	}
 	f.err = ErrReportsOff
-	if r := runReport(ctx, f, reportArgs{Complaint: "x"}); r.Ok || r.Error != "Отправка жалоб не настроена." {
+	if r := runReport(ctx, f, reportArgs{Complaint: "ты не слышишь"}); r.Ok || r.Error != "Отправка жалоб не настроена." {
 		t.Fatalf("off: %+v", r)
 	}
 	f.err = errors.New("хранилище недоступно")
-	if r := runReport(ctx, f, reportArgs{Complaint: "x"}); r.Ok || r.Error != "хранилище недоступно" {
+	if r := runReport(ctx, f, reportArgs{Complaint: "ты не слышишь"}); r.Ok || r.Error != "хранилище недоступно" {
 		t.Fatalf("failed: %+v", r)
+	}
+}
+
+// A complaint that only repeats the request is not filed: the model is told to ask (issues #1, #3).
+func TestReportWithoutSubstance(t *testing.T) {
+	ctx := context.Background()
+	for _, c := range []string{
+		"Пользователь просит записать жалобу, суть не уточнил",
+		"Пользователь просит записать жалобу, суть не уточнила",
+		"запиши жалобу",
+		"Алиса, запиши жалобу.",
+		"Хочу пожаловаться разработчикам",
+		"Жалоба без подробностей",
+		"Пользователь хочет оставить жалобу, не сказал, на что",
+		"плохо",
+		"User asks to file a complaint, did not specify",
+	} {
+		f := &fakeReports{}
+		r := runReport(ctx, f, reportArgs{Complaint: c})
+		if r.Ok || r.Ask != "Что записать?" || r.Error == "" || len(f.got) != 0 {
+			t.Errorf("%q: %+v, filed %v", c, r, f.got)
+		}
+	}
+	for _, c := range []string{
+		"Скорость ветра нужно называть в метрах в секунду и говорить, насколько ветер сильный.",
+		"Ассистент отправляет пустые жалобы, если пользователь ничего не сказал по существу, вместо того чтобы переспросить, в чём жалоба.",
+		"Не знаешь, где я нахожусь, хотя раньше у тебя был адрес",
+		"не слышишь",
+		"ты не уточнила, какую лампу",
+		"ты не включила лампу",
+	} {
+		f := &fakeReports{}
+		if r := runReport(ctx, f, reportArgs{Complaint: c}); !r.Ok || len(f.got) != 1 {
+			t.Errorf("%q: %+v", c, r)
+		}
 	}
 }
