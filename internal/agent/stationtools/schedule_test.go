@@ -333,3 +333,45 @@ func TestListMine(t *testing.T) {
 		t.Fatalf("mine without People: %+v", plain)
 	}
 }
+
+// «Сколько осталось?» — the list says it in the unit that fits (issue #4): seconds under a minute,
+// minutes and seconds under ten, whole minutes under an hour, hours and minutes beyond.
+func TestTimerListSaysWhatIsLeft(t *testing.T) {
+	now := time.Date(2026, 11, 29, 17, 0, 0, 0, time.UTC)
+	st := &fakeStation{}
+	for id, left := range map[string]time.Duration{"t40s": 40 * time.Second, "t130s": 130 * time.Second,
+		"t12m": 12*time.Minute + 20*time.Second, "t80m": 80 * time.Minute} {
+		it := item(id, kindTimer)
+		it.At = timestamppb.New(now.Add(left))
+		st.items = append(st.items, it)
+	}
+	ringing := item("tring", kindTimer)
+	ringing.Ringing = true
+	st.items = append(st.items, ringing, item("a1", kindAlarm))
+	tc := &TimerCommander{Send: st.Send, List: st.List, Location: time.UTC, Now: func() time.Time { return now }}
+	res := tc.run(context.Background(), timerArgs{Action: "list"})
+	want := map[string]string{"t40s": "сорок секунд", "t130s": "две минуты десять секунд", "t12m": "двенадцать минут",
+		"t80m": "один час двадцать минут"}
+	if !res.Ok || len(res.Timers) != 5 {
+		t.Fatalf("%+v", res)
+	}
+	for _, d := range res.Timers {
+		id := d["id"].(string)
+		if id == "tring" {
+			if _, ok := d["left"]; ok {
+				t.Errorf("a ringing timer has nothing left: %v", d)
+			}
+			continue
+		}
+		if d["left"] != want[id] {
+			t.Errorf("%s: left %v, want %q", id, d["left"], want[id])
+		}
+	}
+	// Alarms keep their own list: no left there.
+	alarms := (&AlarmCommander{Send: st.Send, List: st.List, Location: time.UTC}).run(context.Background(), alarmArgs{Action: "list"})
+	for _, d := range alarms.Alarms {
+		if _, ok := d["left"]; ok {
+			t.Errorf("alarm with left: %v", d)
+		}
+	}
+}

@@ -30,6 +30,8 @@ type TimerCommander struct {
 	Location *time.Location
 	// People tells who is speaking and whose timers these are («мои таймеры»).
 	People People
+	// Now is the clock of what is left on a timer (tests); nil means time.Now.
+	Now func() time.Time
 }
 
 // timerArgs is what the model asks to do with a timer.
@@ -55,7 +57,8 @@ func (t *TimerCommander) Tool() (tool.Tool, error) {
 		Description: "Поставить, снять или перечислить таймеры. Таймер идёт на дисплее станции " +
 			"(обратный отсчёт), по истечении она замигает нулями и скажет вслух. " +
 			"action=set — поставить (обязательно seconds; label — что по таймеру, «таймер на пасту»); " +
-			cancelDescription + "action=list — какие стоят (mine=true — только того, кто говорит: «мои таймеры»). action=stop — заглушить таймер, который звенит. " +
+			cancelDescription + "action=list — какие стоят (mine=true — только того, кто говорит: «мои таймеры»); " +
+			"у каждого left — сколько осталось, уже словами: на «сколько осталось?» читай left как есть, сам не пересчитывай. action=stop — заглушить таймер, который звенит. " +
 			"Будильники на время суток — не этот тул (alarm), напоминания — reminder.",
 	}, func(ctx adkagent.Context, args timerArgs) (timerResult, error) {
 		return t.run(ctx, args), nil
@@ -66,7 +69,7 @@ func (t *TimerCommander) run(ctx context.Context, args timerArgs) timerResult {
 	if t.Send == nil {
 		return timerResult{Error: "станция недоступна"}
 	}
-	s := schedules{kind: kindTimer, send: t.Send, list: t.List, loc: homeOr(t.Location), people: t.People}
+	s := schedules{kind: kindTimer, send: t.Send, list: t.List, loc: homeOr(t.Location), people: t.People, now: t.Now}
 	switch args.Action {
 	case "set":
 		if args.Seconds <= 0 {

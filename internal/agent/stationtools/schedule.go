@@ -11,6 +11,7 @@ import (
 	"time"
 
 	stationv1 "github.com/alice-and-cheshire/cheshire/gen/go/cheshire/station/v1"
+	"github.com/alice-and-cheshire/cheshire/internal/rutext"
 )
 
 // Schedule kinds of the station (SetTimer.kind, TimerInfo.kind).
@@ -76,6 +77,8 @@ type schedules struct {
 	list   listFunc
 	loc    *time.Location
 	people People
+	// now is the commander's clock (tests replace it); nil means time.Now.
+	now func() time.Time
 }
 
 // listed are the schedules for action=list: all or only the speaker's (mine).
@@ -98,16 +101,35 @@ func (s schedules) listed(ctx context.Context, mine bool) ([]map[string]any, err
 	return s.describe(ctx, out), nil
 }
 
-// describe is the list for the model with the schedules' owners.
+// describe is the list for the model with the schedules' owners, and for timers what is left.
 func (s schedules) describe(ctx context.Context, list []*stationv1.TimerInfo) []map[string]any {
 	out := describeTimers(list, s.loc)
 	owners := s.people.owners(ctx)
+	now := nowOf(s.now)
 	for i, t := range list {
 		if who := owners[t.GetId()]; who != "" {
 			out[i]["owner"] = who
 		}
+		if s.kind == kindTimer {
+			describeLeft(out[i], t, now)
+		}
 	}
 	return out
+}
+
+// describeLeft adds what is left on a timer: «сколько осталось?» used to be answered from "at",
+// which has minutes only, so 40 seconds came out as «ноль минут» (issue #4). left is already in
+// the words to say (rutext.Remaining picks seconds, minutes or hours); left_sec is for arithmetic.
+func describeLeft(d map[string]any, t *stationv1.TimerInfo, now time.Time) {
+	if t.GetAt() == nil || t.GetRinging() {
+		return
+	}
+	sec := int(t.GetAt().AsTime().Sub(now).Round(time.Second) / time.Second)
+	if sec < 0 {
+		sec = 0
+	}
+	d["left_sec"] = sec
+	d["left"] = rutext.Remaining(sec)
 }
 
 // cancelOutcome is the cancellation result for the model.

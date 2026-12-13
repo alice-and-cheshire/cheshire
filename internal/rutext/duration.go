@@ -20,6 +20,41 @@ func Seconds(sec int) string {
 	return femNoun(m, "минут") + " " + femNoun(s, "секунд")
 }
 
+// Remaining spells out what is left on a timer in the unit that fits it (issue #4): seconds under
+// a minute («сорок секунд», not «ноль минут»), minutes and seconds under ten minutes («две минуты
+// десять секунд»), whole minutes under an hour («двенадцать минут», not «семьсот двадцать секунд»;
+// seconds are noise there and change while the answer is spoken), hours and minutes beyond
+// («один час двадцать минут», «два часа»).
+func Remaining(sec int) string {
+	switch {
+	case sec <= 0:
+		return "ноль секунд"
+	case sec < 10*60:
+		return Seconds(sec)
+	}
+	minutes := (sec + 30) / 60 // to the nearest minute
+	if minutes < 60 {
+		return Minutes(minutes)
+	}
+	h, m := minutes/60, minutes%60
+	if m == 0 {
+		return Hours(h)
+	}
+	return Hours(h) + " " + Minutes(m)
+}
+
+// Hours spells out hours: «один час», «два часа», «пять часов», «двадцать один час».
+func Hours(n int) string {
+	switch PluralForm(int64(n)) {
+	case 0:
+		return Num2WordsInt(n) + " час"
+	case 1:
+		return Num2WordsInt(n) + " часа"
+	default:
+		return Num2WordsInt(n) + " часов"
+	}
+}
+
 // Minutes spells out minutes: «одна минута», «две минуты», «пять минут».
 func Minutes(n int) string { return femNoun(n, "минут") }
 
