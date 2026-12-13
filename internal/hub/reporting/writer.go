@@ -145,8 +145,16 @@ func parseIssue(answer string) (issueText, error) {
 	if strings.TrimSpace(t.Title) == "" || strings.TrimSpace(t.WhatHappened) == "" {
 		return issueText{}, errors.New("the answer has no title or what_happened")
 	}
-	return t, nil
+	return issueText{Title: unescape(t.Title), WhatHappened: unescape(t.WhatHappened), Expected: unescape(t.Expected),
+		Context: unescape(t.Context), PossibleCause: unescape(t.PossibleCause)}, nil
 }
+
+// proseEscapes are escapes a model sometimes writes twice inside a JSON string ("\\n"), so they
+// reach the text as a backslash and a letter: the Context list of issue #1 came out as one line of
+// bullets joined by a literal \n. In prose they are never meant literally.
+var proseEscapes = strings.NewReplacer(`\r\n`, "\n", `\n`, "\n", `\t`, " ", `\"`, `"`)
+
+func unescape(s string) string { return proseEscapes.Replace(s) }
 
 // template — the issue without a model: the complaint and the turns as they are.
 func template(complaint string, in input) issueText {

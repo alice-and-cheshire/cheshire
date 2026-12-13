@@ -285,3 +285,19 @@ func TestClip(t *testing.T) {
 		t.Fatalf("%q", got)
 	}
 }
+
+// A model that escapes newlines twice inside the JSON string gets its list back (issue #1: the
+// Context bullets were joined by a literal \n).
+func TestParseIssueUnescapesNewlines(t *testing.T) {
+	answer := `{"title":"T","what_happened":"W","expected":"E","context":"- Station: station-1\\n- Turn [5]: ok\\n- Tool report_problem took 1ms","possible_cause":""}`
+	got, err := parseIssue(answer)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Context != "- Station: station-1\n- Turn [5]: ok\n- Tool report_problem took 1ms" {
+		t.Fatalf("%q", got.Context)
+	}
+	if b := body(got, "tech", reports.SourceVoice); !strings.Contains(b, "## Context\n\n- Station: station-1\n- Turn [5]: ok\n") {
+		t.Fatalf("body:\n%s", b)
+	}
+}

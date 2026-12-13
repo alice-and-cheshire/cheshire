@@ -95,7 +95,7 @@ func New(d Dictionary) *Scrubber {
 			words = withTranslit(words)
 		}
 		for _, w := range words {
-			if t, ok := newTerm(gi, w); ok {
+			if t, ok := newTerm(gi, g.Kind, w); ok {
 				s.terms = append(s.terms, t)
 			}
 		}
@@ -221,10 +221,18 @@ func restore(text string, kept []string) string {
 // keepMarker is made of private-use runes: neither letters, digits nor anything a rule matches.
 func keepMarker(i int) string { return string([]rune{0xE000, rune(0xE100 + i), 0xE000}) }
 
-// newTerm splits a dictionary phrase into stems; false for an empty one.
-func newTerm(group int, phrase string) (term, bool) {
+// newTerm splits a dictionary phrase of a group of kind into stems; false for an empty one and for
+// one made of ordinary words only (common.go).
+func newTerm(group int, kind, phrase string) (term, bool) {
 	words := splitWords(normalize(phrase))
 	if len(words) == 0 {
+		return term{}, false
+	}
+	texts := make([]string, len(words))
+	for i, w := range words {
+		texts[i] = w.text
+	}
+	if generic(kind, texts) {
 		return term{}, false
 	}
 	t := term{group: group}
@@ -331,10 +339,11 @@ func (s *Scrubber) replaceTerms(text string) string {
 	}
 	norm := normalize(text)
 	words := splitWords(norm)
+	inPlaceholder := placeholderWords(norm, words)
 	var b strings.Builder
 	last := 0
 	for i := 0; i < len(words); {
-		t, n := s.matchAt(norm, words, i)
+		t, n := s.matchAt(norm, words, inPlaceholder, i)
 		if n == 0 {
 			i++
 			continue
@@ -348,9 +357,29 @@ func (s *Scrubber) replaceTerms(text string) string {
 	return b.String()
 }
 
+// placeholderSpanRe is a placeholder with its domain: light.entity-1, room-2.
+var placeholderSpanRe = regexp.MustCompile(`\b(?:[a-z_]+\.)?(?:person|station|room|entity)-\d{1,6}\b`)
+
+// placeholderWords marks the words that belong to a placeholder already in the text. A second pass
+// must not take them for dictionary words: "light" of light.entity-1 is not the lamp named
+// "Light" (it made light.entity-2.entity-1).
+func placeholderWords(norm string, words []word) []bool {
+	marks := make([]bool, len(words))
+	spans := placeholderSpanRe.FindAllStringIndex(norm, -1)
+	for i, w := range words {
+		for _, sp := range spans {
+			if w.start < sp[1] && w.end > sp[0] {
+				marks[i] = true
+				break
+			}
+		}
+	}
+	return marks
+}
+
 // matchAt returns the first term (in priority order) that matches the words from i, and how many
 // words it took.
-func (s *Scrubber) matchAt(norm string, words []word, i int) (term, int) {
+func (s *Scrubber) matchAt(norm string, words []word, inPlaceholder []bool, i int) (term, int) {
 	for _, t := range s.terms {
 		if i+len(t.words) > len(words) {
 			continue
@@ -358,7 +387,7 @@ func (s *Scrubber) matchAt(norm string, words []word, i int) (term, int) {
 		ok := true
 		for j, st := range t.words {
 			w := words[i+j]
-			if !st.match(w.text) || (j > 0 && !joiner(norm[words[i+j-1].end:w.start])) {
+			if inPlaceholder[i+j] || !st.match(w.text) || (j > 0 && !joiner(norm[words[i+j-1].end:w.start])) {
 				ok = false
 				break
 			}

@@ -191,3 +191,46 @@ func TestNumberingSkipsExistingPlaceholders(t *testing.T) {
 		t.Fatalf("%q", out)
 	}
 }
+
+// Names that are ordinary words are not looked for in text: zone.home's "Home" made every "home" a
+// placeholder, a lamp named "Light" every adjective (issue #5, #2). Their ids still go.
+func TestCommonWordsAreNotTerms(t *testing.T) {
+	d := home()
+	d.Groups = append(d.Groups,
+		Group{Kind: KindEntity, EntityID: "zone.home", Words: []string{"Home"}},
+		Group{Kind: KindEntity, EntityID: "light.hall", Words: []string{"Light"}},
+		Group{Kind: KindEntity, EntityID: "light.main", Words: []string{"Свет", "Основной свет"}},
+		Group{Kind: KindEntity, EntityID: "media_player.kitchen", Words: []string{"Kitchen", "TV"}},
+		Group{Kind: KindEntity, EntityID: "update.core", Words: []string{"Home Assistant Core Update"}},
+		Group{Kind: KindRoom, Words: []string{"Спальня"}},
+	)
+	s := New(d)
+	cases := map[string]string{
+		"I don't know the exact home address":                "I don't know the exact home address",
+		"Names were replaced before the text left the home.": "Names were replaced before the text left the home.",
+		"e.g. light, moderate, strong wind":                  "e.g. light, moderate, strong wind",
+		"включи свет, дома темно, на кухне TV":               "включи свет, дома темно, на room-1 TV",
+		"Home Assistant answered":                            "Home Assistant answered",
+		"zone.home and light.hall":                           "zone.entity-1 and light.entity-2",
+	}
+	for in, want := range cases {
+		if out := s.Scrub(in); out != want {
+			t.Errorf("%q → %q, want %q", in, out, want)
+		}
+	}
+	// Rooms stay scrubbed.
+	mustNot(t, s.Scrub("в спальне холодно, Спальня молчит"), "спальн")
+}
+
+// A second pass leaves placeholders whole even when a dictionary word is their domain:
+// "light.entity-1" must not turn into "light.entity-2.entity-1".
+func TestPlaceholdersAreNotRescrubbed(t *testing.T) {
+	s := New(Dictionary{Groups: []Group{
+		{Kind: KindEntity, EntityID: "switch.light_strip", Words: []string{"light strip", "Entity"}},
+		{Kind: KindRoom, Words: []string{"Person"}},
+	}})
+	in := "light.entity-1 and person-2, room-3 blinked; the light strip too"
+	if out := s.Scrub(in); out != "light.entity-1 and person-2, room-3 blinked; the switch.entity-2 too" {
+		t.Fatalf("%q", out)
+	}
+}
