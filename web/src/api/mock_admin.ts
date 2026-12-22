@@ -37,6 +37,8 @@ const keys: SettingKey[] = [
     value: "tcp://mqtt.example.lan:1883", source: "env", managed_by: "integrations", stored_too: true }),
   key({ name: "MQTT_USERNAME", group: "homeassistant", doc: "MQTT user name.", value: "cheshire", source: "store", managed_by: "integrations" }),
   key({ name: "MQTT_PASSWORD", group: "homeassistant", doc: "MQTT password.", secret: true, source: "store", managed_by: "integrations" }),
+  key({ name: "CHESHIRE_HA_AUTOMATIONS", group: "homeassistant", type: "bool", default: "false", managed_by: "integrations",
+    doc: "The assistant creates and deletes its own HA automations and scripts by voice (ha_automation); needs an admin HA token." }),
   key({ name: "SPOTIFY_CLIENT_ID", group: "music", doc: "Spotify app client id.", value: "0f3c9a51d2e84b7c9a1e6f2d3b4c5a6e", source: "store", managed_by: "integrations" }),
   key({ name: "SPOTIFY_CLIENT_SECRET", group: "music", doc: "Spotify app client secret.", secret: true, source: "store", managed_by: "integrations" }),
   key({ name: "SOLOIST_API_KEY", group: "music", doc: "Soloist API key of the Premium account.", secret: true, managed_by: "integrations" }),

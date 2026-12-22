@@ -8,6 +8,9 @@ package settings
 const (
 	HassURL   = "HASS_URL"
 	HassToken = "HASS_TOKEN"
+	// HAAutomations lets the assistant write HA automations and scripts by voice; read on every
+	// turn, so it needs no restart.
+	HAAutomations = "CHESHIRE_HA_AUTOMATIONS"
 )
 
 func init() {
@@ -21,6 +24,8 @@ func init() {
 			Doc: "MQTT broker for Home Assistant discovery (tcp://host:1883); empty turns it off."},
 		Key{Name: "MQTT_USERNAME", Group: GroupHomeAssistant, Doc: "MQTT user name."},
 		Key{Name: "MQTT_PASSWORD", Group: GroupHomeAssistant, Secret: true, Doc: "MQTT password."},
+		Key{Name: HAAutomations, Group: GroupHomeAssistant, Type: TypeBool, Default: "false",
+			Doc: "The assistant creates and deletes its own HA automations and scripts by voice (ha_automation); needs an admin HA token."},
 
 		// Home.
 		Key{Name: "WEATHER_CITY", Group: GroupHome,

@@ -86,6 +86,7 @@ section below.
 | `WEATHER_CITY` | empty | the home city: the prompt names it, and weather questions without a city are about it; empty means the model asks for the city. Weather, exchange rates, transport and events come from external MCP servers ([mcp.md](mcp.md#recommended-external-servers)); the former `WEATHER_LAT`, `WEATHER_LON`, `CHESHIRE_MCP_WEATHER`, `CHESHIRE_MCP_CURRENCY`, `CHESHIRE_MCP_TODO`, `CHESHIRE_MCP_ANEKDOT`, `CHESHIRE_BERLIN_TRANSPORT`, `CHESHIRE_BERLIN_EVENTS`, `BVG_STOPS`, `HOME_LAT`, `HOME_LON` are gone: deleted from the database at start (INFO), a WARN from the environment |
 | `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_EFFORT` (`CLAUDE_EFFORT`), `LLM_BASE_URL` | auto, —, by provider, `low`, by provider | the model: `anthropic` or an OpenAI-compatible `openai` (Token Factory, OpenAI, Ollama, vLLM). The former `ANTHROPIC_API_KEY`, `CLAUDE_MODEL`, `NEBIUS_API_KEY`, `MODEL`, `TOKENFACTORY_BASE_URL` work, the new name wins; selection rules in [providers.md](providers.md) |
 | `MQTT_BROKER`, `MQTT_USERNAME`, `MQTT_PASSWORD` | empty | the HA face; a broker that is down at start is picked up later |
+| `CHESHIRE_HA_AUTOMATIONS` | `false` | the assistant writes HA automations and scripts by voice ([below](#automations-and-scripts-by-voice)); read on every turn |
 | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_DATA_DIR`, `SOLOIST_API_KEY` | `SPOTIFY_DATA_DIR=/data/cheshire/spotify` | music; also needs `CHESHIRE_PUBLIC_URL` (the Spotify app's redirect URI is it + `/spotify/callback`). `SPOTIFY_AUTH_HOST` is retired: moved from the database into `CHESHIRE_PUBLIC_URL` at start; from the environment it is read only while `CHESHIRE_PUBLIC_URL` is empty (WARN). Without a public URL music plays, only linking is refused |
 | `UPDATE_MANIFEST_URL` | empty (updates off) | OTA: the `manifest.json` written by `make update-publish`; polled every 5 min |
 | `CHESHIRE_TURN_RETENTION` | `2160h` (90 days) | how long the turn journal stays in the hub's database; `0` keeps it forever. Cleanup runs at start and hourly |
@@ -472,6 +473,34 @@ the answer of HA's `GetLiveContext` carries a `cheshire_note` saying the same, b
 integration does not report its state stays "off" in HA while it burns. When the person then says a
 lamp is still on, the model says the system thinks it is off and that the lamp may not report its
 state, and sends the command once more.
+
+## Automations and scripts by voice
+
+With `CHESHIRE_HA_AUTOMATIONS=true` (Integrations → Home Assistant → «Автоматизации голосом»; it acts
+from the next turn, no restart) the model gets the tool `ha_automation` (`internal/agent/hometools/automation.go`):
+«каждый будний день в семь утра включай свет в спальне», «сделай сценарий «кино»: выключи свет и включи
+торшер», «какие автоматизации ты сделала?», «удали автоматизацию про спальню».
+
+- **Draft, then «да».** The model builds the item in HA's format from the request and the entity_ids of
+  the device list; `draft` checks it and keeps it for the turn's station for five minutes; the model
+  reads back one sentence of what it will do and asks «Сохранить?». Only `save` in a later turn of the
+  same person writes it. A deletion goes the same way («Удалить?»).
+- **Checks before the question.** A name and the blocks of its kind (automation: `triggers`,
+  `conditions`, `actions`; script: `sequence`); actions only on entities exposed to Assist (the
+  prompt's list) and by `entity_id`, never `device_id`; every named entity exists; then HA's own
+  WebSocket `validate_config`. An HA without that command, or a socket that does not pass, leaves the
+  check to the save itself, which HA validates again (HTTP 400 with its message).
+- **Only its own.** Ids are `cheshire_<time>`, the description starts with «Создано Cheshire»; `list`
+  shows only those, and an id without both is neither replaced nor deleted.
+- **Who may.** Not in child mode; not an unrecognised voice when the home has voice profiles; locks,
+  doors, gates and the alarm in an item only for a recognised adult (the same matcher as the child
+  guard, `hometools/security.go`).
+- **HA side.** It is HA's config API, the one the automation editor uses:
+  `POST|GET|DELETE /api/config/automation/config/<id>` and `/api/config/script/config/<key>`; HA writes
+  `automations.yaml` / `scripts.yaml` and reloads the item itself. That API needs an **admin** user's
+  token in `HASS_TOKEN`, and the HA configuration must include those files (the default
+  `automation: !include automations.yaml`, `script: !include scripts.yaml`). After a save the tool waits
+  up to three seconds for the entity to appear and says so if it did not.
 
 ## People's voices
 

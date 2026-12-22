@@ -91,6 +91,12 @@ func wireTools(ctx context.Context, log *slog.Logger, d toolDeps, acfg *agent.Co
 	acfg.PrivateTools = append(acfg.PrivateTools, hubtools.PrivateTools...)
 	acfg.MemoryTool = hubtools.MemoryTool
 	acfg.Toolsets = append(acfg.Toolsets, toolsets...)
+	// Automations and scripts by voice: only with HA, offered while CHESHIRE_HA_AUTOMATIONS is on.
+	if ts, err := haAutomations(log, d); err != nil {
+		log.Warn("agent tool unavailable", "tool", "ha_automation", "err", err)
+	} else if d.home != nil {
+		acfg.Toolsets = append(acfg.Toolsets, ts)
+	}
 
 	src, err := mcpSources(d)
 	if err != nil {
@@ -231,6 +237,19 @@ func homeAssistantFilter(s mcpreg.Server, tool string) bool {
 		return agent.HomeTool(tool)
 	}
 	return true
+}
+
+// haAutomations — ha_automation (hometools/automation.go): offered only while CHESHIRE_HA_AUTOMATIONS
+// is on, read on every turn. Whether the home has voice profiles is read from their store when a
+// draft is made: an unknown voice may not write automations then.
+func haAutomations(log *slog.Logger, d toolDeps) (tool.Toolset, error) {
+	meta := turnMeta(d.router, d.deps.Location)
+	return (&hometools.Automations{Home: d.home, Known: d.router.KnownDevice, Profiles: d.deps.People.OrFiles(d.cfg.VoiceDir, log).HasVoices,
+		Enabled: func() bool { on, _ := settings.Bool(d.settings, settings.HAAutomations, false); return on },
+		Turn: func(ctx context.Context) (string, string, bool) {
+			m := meta(ctx)
+			return m.DeviceID, m.PersonID, m.Child
+		}}).Toolset()
 }
 
 // reservedNames — names the hub executes itself: an MCP server cannot override them (otherwise

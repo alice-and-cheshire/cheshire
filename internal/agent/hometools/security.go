@@ -2,7 +2,8 @@ package hometools
 
 // security.go tells home security apart from the rest of the home: locks, alarm, gates, doors and
 // the garage. The agent's child and unknown-voice guard (internal/agent/childmode.go) asks it
-// about every home tool call, so the answer lives with the home tools:
+// about every home tool call, and the automation tool (automation_check.go) about every draft, so
+// the answer lives with the home tools:
 //   - by entity_id domain (lock., alarm_control_panel.);
 //   - by entity_id words (garage_door, vorota: "_" is a letter in RE2, \b does not split on it);
 //   - by the device name from the HA snapshot (switch.relay_2 named «Ворота»);
@@ -91,14 +92,14 @@ func DeviceName(devices, id string) string {
 	return ""
 }
 
-// homeTool is a tool that acts on Home Assistant devices: Assist (Hass*) and our home_control.
-// GetLiveContext only reads, so it does not count. HA to-do lists (HassList*)
+// homeTool is a tool that acts on Home Assistant devices: Assist (Hass*), our home_control and
+// ha_automation. GetLiveContext only reads, so it does not count. HA to-do lists (HassList*)
 // are not devices: a child may say «добавь в дела закрыть дверь».
 func homeTool(name string) bool {
 	if strings.HasPrefix(name, "HassList") {
 		return false
 	}
-	return name == "home_control" || strings.HasPrefix(name, "Hass")
+	return name == "home_control" || name == automationToolName || strings.HasPrefix(name, "Hass")
 }
 
 // AnyString reports whether some string value of the arguments (at any depth) matches; the domain

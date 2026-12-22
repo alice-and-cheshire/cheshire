@@ -88,4 +88,14 @@ func TestOrFiles(t *testing.T) {
 	if entries, _ := os.ReadDir(dir); len(entries) != 0 {
 		t.Fatalf("the voice went to the wrong backend: %v", entries)
 	}
+	if !b.HasVoices() || Files(t.TempDir(), discardLog()).HasVoices() || (Backends{}).HasVoices() {
+		t.Fatal("HasVoices: one profile, an empty directory, no backend")
+	}
+	notDir := filepath.Join(dir, "file")
+	if err := os.WriteFile(notDir, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if !Files(notDir, discardLog()).HasVoices() {
+		t.Fatal("an unreadable store counts as having voices")
+	}
 }

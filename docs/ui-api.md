@@ -376,14 +376,14 @@ and the default. Without Spotify keys (or without Soloist in the image) `GET` an
 
 The Home Assistant, Spotify and GitHub pages of the Integrations section (`#/integrations/home-assistant`,
 `#/integrations/spotify`, `#/integrations/github`): keys `HASS_URL`, `HASS_TOKEN`, `MQTT_BROKER`, `MQTT_USERNAME`,
-`MQTT_PASSWORD`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SOLOIST_API_KEY`, `CHESHIRE_GITHUB_TOKEN`,
+`MQTT_PASSWORD`, `CHESHIRE_HA_AUTOMATIONS`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SOLOIST_API_KEY`, `CHESHIRE_GITHUB_TOKEN`,
 `CHESHIRE_ISSUES_REPO`, `CHESHIRE_ISSUES_LABELS`, `CHESHIRE_ISSUES_REVIEW`. The Spotify
 callback is `CHESHIRE_PUBLIC_URL` (Settings page, group `auth`) + `/spotify/callback`.
 
 `GET /ui/api/integrations/settings` → `{"keys": [...], "restart_required": false}`, a key as in
 `/ui/api/settings` (`group`: `homeassistant`, `music` or `github`). `restart_required`: the value of one of
 these keys is now not the one the hub started with; the `github` keys do not count, problem reports read
-them at every report.
+them at every report, nor does `CHESHIRE_HA_AUTOMATIONS`, which the agent reads on every turn.
 
 `POST /ui/api/integrations/settings/save` `{"values": {"HASS_URL": "…"}, "unset": ["MQTT_PASSWORD"]}` →
 `{"ok": true, "restart_required": true, "applied": ["home-assistant"], "cleared": ["HASS_TOKEN"], "apply_error": "…"}`.

@@ -33,7 +33,7 @@ func integrationKey(k settings.Key) bool { return k.Page() == settings.PageInteg
 
 // restartRequired reports whether the integration key's value now (environment over database)
 // differs from the one the hub started with. GitHub keys do not count: problem reports read them
-// at every report (internal/hub/reporting).
+// at every report (internal/hub/reporting); nor does CHESHIRE_HA_AUTOMATIONS, read on every turn.
 func (h *Handler) restartRequired(ctx context.Context) (bool, error) {
 	if h.started == nil {
 		return h.pending.Load(), nil
@@ -44,7 +44,7 @@ func (h *Handler) restartRequired(ctx context.Context) (bool, error) {
 	}
 	now := store.Source(h.env, snap)
 	for _, k := range settings.All() {
-		if integrationKey(k) && k.Group != settings.GroupGitHub && strings.TrimSpace(settings.Raw(now, k.Name)) != strings.TrimSpace(settings.Raw(h.started, k.Name)) {
+		if integrationKey(k) && k.Group != settings.GroupGitHub && k.Name != settings.HAAutomations && strings.TrimSpace(settings.Raw(now, k.Name)) != strings.TrimSpace(settings.Raw(h.started, k.Name)) {
 			return true, nil
 		}
 	}

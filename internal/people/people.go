@@ -75,6 +75,16 @@ func (b Backends) OrFiles(voiceDir string, log *slog.Logger) Backends {
 	return b
 }
 
+// HasVoices reports whether there is at least one voice profile. A store that cannot be read counts
+// as yes: whoever asks wants to know whether an unknown voice may be trusted, and "maybe" is no.
+func (b Backends) HasVoices() bool {
+	if b.Voices == nil {
+		return false
+	}
+	p, err := b.Voices.LoadVoices()
+	return err != nil || len(p) > 0
+}
+
 // People are one hub's voices, memory and labels.
 type People struct {
 	Voices *Voices

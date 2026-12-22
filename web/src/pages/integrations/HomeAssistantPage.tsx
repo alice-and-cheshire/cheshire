@@ -18,6 +18,7 @@ import { useIntegrationSettings, useKeys, useMcpServers } from "./data";
 
 const CONNECTION = ["HASS_URL", "HASS_TOKEN"];
 const MQTT = ["MQTT_BROKER", "MQTT_USERNAME", "MQTT_PASSWORD"];
+const AUTOMATIONS = ["CHESHIRE_HA_AUTOMATIONS"];
 const TONE = { ready: "ok", connecting: "warn", failing: "bad", disabled: "muted" } as const;
 
 export function HomeAssistantPage() {
@@ -27,6 +28,7 @@ export function HomeAssistantPage() {
   const settings = useIntegrationSettings();
   const connection = useKeys(settings.pick, CONNECTION);
   const mqtt = useKeys(settings.pick, MQTT);
+  const automations = useKeys(settings.pick, AUTOMATIONS);
   const server = mcp.data?.servers.find(isHomeAssistantServer);
   const row = homeAssistantRow(hub, settings.keys, server);
   const [run, busy] = useAction();
@@ -81,6 +83,8 @@ export function HomeAssistantPage() {
               hint="Сменили адрес — введите токен заново: сохранённый на новый адрес не уходит." />
             <SettingsSection title="MQTT" keys={mqtt} save={save}
               hint="Через брокер Home Assistant находит колонки как устройства. Применится после перезапуска хаба." />
+            <SettingsSection title="Автоматизации" keys={automations} save={save}
+              hint="Только свои: id cheshire_…, в описании «Создано Cheshire». Не в детском режиме, замки и двери — только узнанному взрослому." />
           </div>
         ) : !settings.error && <Empty>Загружаю настройки…</Empty>}
       </div>

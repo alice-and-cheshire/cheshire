@@ -78,7 +78,8 @@ Built in `cmd/cheshire-hub/tools.go`, `internal/agent/env.go` and `agent.New`:
 | `timer`, `stopwatch`, `alarm`, `reminder`, `volume`, display, `draw` | `internal/agent/stationtools` | yes: commands go to the turn's station, lists come from its mirror, owners from the voice | **hub-internal** |
 | `intercom`, DND, sleep timer, `noise`, `personal_memory`, `report_problem` | `internal/hub/hubtools` | yes: other stations, media pump, the recognised person | **hub-internal** |
 | Spotify (`music.Tools`) | `internal/hub/music` | yes: plays into the station's PCM stream via Soloist, per-station devices of the default account and personal devices of the others; the account follows the recognised person (docs/spotify.md) | **hub-internal** |
-| `device_alias`, `home_control` | `internal/agent` | yes: the hub's HA inventory that the prompt shows (`KnownDevice`, `RefreshInventory`) | **hub-internal** |
+| `device_alias`, `home_control` | `internal/agent/hometools` | yes: the hub's HA inventory that the prompt shows (`KnownDevice`, `RefreshInventory`, `Describe`) | **hub-internal** |
+| `ha_automation` (toolset, only with `CHESHIRE_HA_AUTOMATIONS`) | `internal/agent/hometools` | yes: drafts wait per station for the same recognised person's «да»; actions only on the inventory's exposed entities | **hub-internal** |
 | `web_search` (Tavily) | `internal/agent` | per-turn search limit and child guard keyed on the name | **hub-internal** (a provider-like setting) |
 | `calc` | `internal/calc` | no | built-in MCP server `calc` |
 | `get_weather`, `currency`, `todo`, `transport`, `berlin_events`, `anekdot` | were `internal/weather`, `currency`, `todo`, `transport`, `events`, `anekdot` | no | **removed** (2026-12): external MCP servers ([mcp.md](mcp.md#recommended-external-servers)): `mcp-berlin-transport`, `mcp-berlin-events`, `mcp-anekdot` (same tools), Open-Meteo, Bank of Russia and Frankfurter servers; to-do lists through HA's own MCP server; the hub's direct weather route and the clock temperature went with `internal/weather` |
@@ -442,7 +443,7 @@ does today (`internal/agent/env_mcp.go`, `internal/hass/mcp.go`). No other MCP l
 ### 5.2 What stays inside the hub
 
 Everything that addresses the turn's station or hub state (§1.4 "hub-internal"): station tools,
-hub tools, Spotify, `device_alias`/`home_control`, `web_search`. They keep being ADK tools in
+hub tools, Spotify, `device_alias`/`home_control`/`ha_automation`, `web_search`. They keep being ADK tools in
 process: an MCP round trip would only add a serialisation layer around a callback into the hub,
 and they need the hub's context (`withTurnStation`, `withTurnPerson`) that an external process
 cannot have.

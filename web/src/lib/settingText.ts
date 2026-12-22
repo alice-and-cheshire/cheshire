@@ -14,6 +14,7 @@ export const SETTING_TEXT: Record<string, SettingText> = {
   MQTT_BROKER: { label: "MQTT-брокер", help: "tcp://host:1883. Пусто — без MQTT." },
   MQTT_USERNAME: { label: "Пользователь MQTT" },
   MQTT_PASSWORD: { label: "Пароль MQTT" },
+  CHESHIRE_HA_AUTOMATIONS: { label: "Автоматизации голосом", help: "Ассистент создаёт и удаляет свои автоматизации и скрипты Home Assistant после «да». Нужен токен администратора HA. Действует сразу." },
 
   // Spotify and Soloist
   SPOTIFY_CLIENT_ID: { label: "Client ID приложения", help: "Из Spotify Developer Dashboard." },

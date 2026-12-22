@@ -60,6 +60,18 @@ func (h *Client) CallService(ctx context.Context, domain, service string, data m
 	return h.call(ctx, http.MethodPost, "/api/services/"+domain+"/"+service, data, nil)
 }
 
+// StatusError is an HA answer other than 2xx: the config API says what is wrong with a config in
+// Body (HTTP 400, {"message": "Message malformed: …"}), and 404 means there is no such item.
+type StatusError struct {
+	Path   string
+	Status int
+	Body   string
+}
+
+func (e *StatusError) Error() string {
+	return fmt.Sprintf("home assistant %s: HTTP %d: %s", e.Path, e.Status, e.Body)
+}
+
 func (h *Client) call(ctx context.Context, method, path string, in, out any) error {
 	var body io.Reader
 	if in != nil {
@@ -85,8 +97,8 @@ func (h *Client) call(ctx context.Context, method, path string, in, out any) err
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode/100 != 2 {
-		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 200))
-		return fmt.Errorf("home assistant %s: HTTP %d: %s", path, resp.StatusCode, bytes.TrimSpace(raw))
+		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 500))
+		return &StatusError{Path: path, Status: resp.StatusCode, Body: string(bytes.TrimSpace(raw))}
 	}
 	if out == nil {
 		return nil

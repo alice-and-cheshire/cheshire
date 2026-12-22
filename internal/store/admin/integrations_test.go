@@ -39,7 +39,7 @@ func TestIntegrationsSettings(t *testing.T) {
 		for _, k := range out["keys"].([]any) {
 			names = append(names, k.(map[string]any)["name"].(string))
 		}
-		want := []string{"CHESHIRE_GITHUB_TOKEN", "CHESHIRE_ISSUES_LABELS", "CHESHIRE_ISSUES_REPO", "CHESHIRE_ISSUES_REVIEW",
+		want := []string{"CHESHIRE_GITHUB_TOKEN", "CHESHIRE_HA_AUTOMATIONS", "CHESHIRE_ISSUES_LABELS", "CHESHIRE_ISSUES_REPO", "CHESHIRE_ISSUES_REVIEW",
 			"HASS_TOKEN", "HASS_URL", "MQTT_BROKER", "MQTT_PASSWORD", "MQTT_USERNAME",
 			"SOLOIST_API_KEY", "SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET"}
 		slices.Sort(names)
@@ -50,9 +50,9 @@ func TestIntegrationsSettings(t *testing.T) {
 			t.Fatalf("HASS_URL: %v", k)
 		}
 
-		// GitHub keys are read at every report: saving them asks for no restart.
+		// GitHub keys are read at every report, the automations switch on every turn: saving them asks for no restart.
 		w, out = f.do("POST", "/ui/api/integrations/settings/save",
-			`{"values":{"CHESHIRE_GITHUB_TOKEN":"gh-secret","CHESHIRE_ISSUES_REVIEW":"true"}}`)
+			`{"values":{"CHESHIRE_GITHUB_TOKEN":"gh-secret","CHESHIRE_ISSUES_REVIEW":"true","CHESHIRE_HA_AUTOMATIONS":"true"}}`)
 		if w.Code != 200 || out["restart_required"] != false {
 			t.Fatalf("github save: %d %s", w.Code, w.Body)
 		}
