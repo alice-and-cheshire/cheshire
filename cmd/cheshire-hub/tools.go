@@ -44,6 +44,9 @@ type toolDeps struct {
 	deps hub.Deps
 	// home — the HA client (the same as the prompt's); nil if HASS_TOKEN is not set.
 	home *hass.Client
+	// describe — an entity's name and room from the HA snapshot (inventory.Describe): home_control
+	// names the rooms and the lamps it could not switch.
+	describe func(entityID string) (name, area string)
 	// router — the tool target: the turn's station and the hub's tool ports (hub.NewTurnRouter);
 	// the hub, built after the agent, takes the stations from it.
 	router *hub.TurnRouter
@@ -82,7 +85,7 @@ func wireTools(ctx context.Context, log *slog.Logger, d toolDeps, acfg *agent.Co
 	if err != nil {
 		log.Warn("hub tools unavailable", "err", err)
 	}
-	tools, toolsets := agentTools(log, d.router, d.home, home, append(d.extra, own...)...)
+	tools, toolsets := agentTools(log, d.router, d.home, d.describe, home, append(d.extra, own...)...)
 	acfg.Tools = append(acfg.Tools, tools...)
 	// Memory about a person goes to the journal and the log without text (agent/privacy.go).
 	acfg.PrivateTools = append(acfg.PrivateTools, hubtools.PrivateTools...)
@@ -268,7 +271,7 @@ func logRegistry(log *slog.Logger, registry []mcpreg.Server) {
 // station is a method of tt, built before the agent (hub.NewTurnRouter): a forgotten assignment no
 // longer yields a tool that silently does nothing. home nil means no HA (no HASS_TOKEN): aliases
 // and home_control are not registered. loc — the home time zone: the model names schedule times in it.
-func agentTools(log *slog.Logger, tt *hub.TurnRouter, home *hass.Client, loc *time.Location, extra ...tool.Tool) ([]tool.Tool, []tool.Toolset) {
+func agentTools(log *slog.Logger, tt *hub.TurnRouter, home *hass.Client, describe func(string) (string, string), loc *time.Location, extra ...tool.Tool) ([]tool.Tool, []tool.Toolset) {
 	var tools []tool.Tool
 	var toolsets []tool.Toolset
 	add := func(name string, t tool.Tool, err error) {
@@ -307,7 +310,7 @@ func agentTools(log *slog.Logger, tt *hub.TurnRouter, home *hass.Client, loc *ti
 		// after a change the list is refreshed at once, the next turn already sees the new name.
 		t, err = (&hometools.AliasCommander{Home: home, Known: tt.KnownDevice, Refresh: tt.RefreshInventory}).Tool()
 		add("device_alias", t, err)
-		t, err = (&hometools.Control{Home: home, Known: tt.KnownDevice, Refresh: tt.RefreshInventory}).Tool()
+		t, err = (&hometools.Control{Home: home, Known: tt.KnownDevice, Refresh: tt.RefreshInventory, Describe: describe}).Tool()
 		add("home_control", t, err)
 	}
 	return append(tools, extra...), toolsets

@@ -43,6 +43,9 @@ type Control struct {
 	Known func(entityID string) bool
 	// Refresh is an out-of-turn snapshot: the next turn sees the new state.
 	Refresh func()
+	// Describe is the friendly name and room of an entity from the last snapshot, unavailable ones
+	// included ("" when unknown): the spoken confirmation names rooms and what failed (confirm.go).
+	Describe func(entityID string) (name, area string)
 }
 
 type homeControlArgs struct {
@@ -62,6 +65,9 @@ type homeControlResult struct {
 	Rejected map[string]string `json:"rejected,omitempty"`
 	Note     string            `json:"note,omitempty"`
 	Error    string            `json:"error,omitempty"`
+	// Speak is what the person must hear: several rooms or devices that were not switched; a sound
+	// is not enough then (confirm.go, the agent's SpeakField).
+	Speak string `json:"speak,omitempty"`
 }
 
 // Tool registers home_control with the agent.
@@ -70,7 +76,9 @@ func (c *Control) Tool() (tool.Tool, error) {
 		Name: "home_control",
 		Description: "Включить, выключить или переключить свет, розетки, вентиляторы по entity_id из списка устройств. " +
 			"Все нужные устройства — одним вызовом: entity_ids=[\"light.a\",\"switch.b\"]. action: on|off|toggle. " +
-			"brightness_pct — яркость 1..100 для света (с action=on).",
+			"brightness_pct — яркость 1..100 для света (с action=on). Просьбу включить или выключить всегда отправляй " +
+			"этим вызовом, даже если в списке устройство уже в нужном состоянии: состояние может отставать или врать. " +
+			"Если в ответе есть speak — скажи это (можно своими словами), звука вместо ответа тогда мало.",
 	}, func(ctx adkagent.Context, args homeControlArgs) (homeControlResult, error) {
 		return c.control(ctx, args), nil
 	})
@@ -177,6 +185,7 @@ func (c *Control) control(ctx context.Context, args homeControlArgs) homeControl
 			res.Error = fmt.Sprintf("Home Assistant не выполнил: %v", out.err)
 		}
 	}
+	res.Speak = c.confirmation(args.Action, res)
 	if failed {
 		return res
 	}

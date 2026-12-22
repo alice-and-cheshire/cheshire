@@ -174,3 +174,22 @@ func TestInventoryHome(t *testing.T) {
 		t.Fatalf("coordinates in the log:\n%s", logs.String())
 	}
 }
+
+// home_control names rooms and failed lamps by the snapshot (issue #8): unavailable entities too, typical
+// English rooms in Russian.
+func TestDescribe(t *testing.T) {
+	var none *Inventory
+	if n, a := none.Describe("light.a"); n != "" || a != "" {
+		t.Fatal("no snapshot, no names")
+	}
+	inv := &Inventory{places: placesOf([]hass.Device{
+		{EntityID: "light.a", FriendlyName: "Лампа у окна", AreaID: "b", State: "unavailable"},
+		{EntityID: "light.c", FriendlyName: "light.c", AreaID: "x"},
+	}, map[string]string{"b": "bedroom", "x": "Чердак"})}
+	if n, a := inv.Describe("light.a"); n != "Лампа у окна" || a != "Спальня" {
+		t.Fatalf("%q %q", n, a)
+	}
+	if n, a := inv.Describe("light.c"); n != "" || a != "Чердак" {
+		t.Fatalf("an id as a name is no name: %q %q", n, a)
+	}
+}

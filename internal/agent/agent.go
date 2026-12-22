@@ -112,7 +112,7 @@ func New(cfg Config) (*Agent, error) {
 		Toolsets:            cfg.Toolsets,
 		// beforeTool goes first: the journal also sees calls that the limit replaces with an answer.
 		BeforeToolCallbacks: []llmagent.BeforeToolCallback{beforeTool, childGuard, limit.before},
-		AfterToolCallbacks:  []llmagent.AfterToolCallback{afterTool},
+		AfterToolCallbacks:  []llmagent.AfterToolCallback{afterTool, commandNudge},
 		AfterModelCallbacks: []llmagent.AfterModelCallback{stationtools.NoteDrawAnswer},
 		GenerateContentConfig: &genai.GenerateContentConfig{
 			Temperature: genai.Ptr[float32](0.3),

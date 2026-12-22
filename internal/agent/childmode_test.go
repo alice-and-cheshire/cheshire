@@ -40,12 +40,6 @@ func TestSecurityEntityIDs(t *testing.T) {
 			t.Errorf("%s: %v, want %v", id, got, want)
 		}
 	}
-	if got := deviceName(devices, "light.porch"); got != "Фонарь" {
-		t.Errorf("second device on the line: %q", got)
-	}
-	if got := deviceName(devices, "switch.relay_2"); got != "Ворота [калитка]" {
-		t.Errorf("first after the room: %q", got)
-	}
 }
 
 // Neither a child turn nor an unverified turn about home security goes to HA local intents:

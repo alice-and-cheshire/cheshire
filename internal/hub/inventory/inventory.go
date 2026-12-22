@@ -71,6 +71,8 @@ type Inventory struct {
 	failing  bool
 	// vocab — every entity's id and names and the area names of the last snapshot (Vocabulary).
 	vocab Vocabulary
+	// places — every entity's spoken name and room of the last snapshot (describe.go).
+	places map[string]place
 	// homePlace — zone.home's coordinates, read at homeAt (home.go); zero homeAt means not yet.
 	homePlace hass.Place
 	homeAt    time.Time
@@ -166,7 +168,7 @@ func (inv *Inventory) refresh(ctx context.Context) {
 	if inv.observe != nil {
 		ctx, done = inv.observe(ctx)
 	}
-	text, known, n, vocab, err := inv.fetch(ctx)
+	snap, err := inv.fetch(ctx)
 	done(err == nil)
 	if err != nil {
 		inv.mu.Lock()
@@ -182,14 +184,15 @@ func (inv *Inventory) refresh(ctx context.Context) {
 		return
 	}
 	inv.mu.Lock()
-	changed := inv.text != text
-	inv.text = text
-	inv.known = known
-	inv.vocab = vocab
-	inv.okAt, inv.entities, inv.failing = time.Now(), n, false
+	changed := inv.text != snap.text
+	inv.text = snap.text
+	inv.known = snap.known
+	inv.vocab = snap.vocab
+	inv.places = snap.places
+	inv.okAt, inv.entities, inv.failing = time.Now(), snap.lines, false
 	inv.mu.Unlock()
 	if changed { // states change every 30 s, so quieter: Debug
-		inv.log.Debug("HA inventory updated", "bytes", len(text))
+		inv.log.Debug("HA inventory updated", "bytes", len(snap.text))
 	}
 	inv.refreshHome(ctx)
 }
@@ -231,10 +234,20 @@ func (inv *Inventory) Vocabulary() Vocabulary {
 	return v
 }
 
-func (inv *Inventory) fetch(ctx context.Context) (string, map[string]bool, int, Vocabulary, error) {
+// snapshot is what one refresh reads: the prompt's list, the exposed entities, the line count, the
+// names for reports and each entity's name and room (Describe).
+type snapshot struct {
+	text   string
+	known  map[string]bool
+	lines  int
+	vocab  Vocabulary
+	places map[string]place
+}
+
+func (inv *Inventory) fetch(ctx context.Context) (snapshot, error) {
 	devices, err := inv.home.Devices(ctx)
 	if err != nil {
-		return "", nil, 0, Vocabulary{}, err
+		return snapshot{}, err
 	}
 	areas := inv.home.Areas(ctx) // may be empty, not an error
 	inv.addAliases(ctx, devices)
@@ -242,7 +255,8 @@ func (inv *Inventory) fetch(ctx context.Context) (string, map[string]bool, int, 
 	if len(g.known) == 0 && len(g.byArea)+len(g.noArea) > 0 {
 		inv.warnNoExposure()
 	}
-	return g.text(areas), g.known, g.lines, vocabularyOf(devices, areas), nil
+	return snapshot{text: g.text(areas), known: g.known, lines: g.lines, vocab: vocabularyOf(devices, areas),
+		places: placesOf(devices, areas)}, nil
 }
 
 func vocabularyOf(devices []hass.Device, areas map[string]string) Vocabulary {

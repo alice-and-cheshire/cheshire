@@ -454,6 +454,25 @@ finds them all, then every half hour. The station's device_id it finds goes to t
 MQTT or HA nothing is looked up; in the UI it is the station's `ha_device_id`. Put the station's
 device into its room in HA (Settings → Devices), otherwise HA does not know the room.
 
+## Lights by voice: a sound or words
+
+A simple command the person sees done («выключи свет» in their room) is confirmed with a short sound
+instead of words (`agent.Config.DoneSound`; the turn journal shows `(звук)`). `home_control` adds a
+`speak` field to its answer when a sound would hide something (issue #8), and then the station says
+it even if the model answered with the sound marker:
+
+- the command reached more than one room: «Выключила свет в комнатах: Кухня, Спальня.», more than
+  three rooms: «Выключила свет везде.»;
+- some devices were not switched (unavailable, not exposed to Assist, not a light or socket):
+  «Не смогла выключить: Лампа у окна.», by the friendly names of the hub's HA snapshot (up to four).
+
+A command always goes out, whatever the state in HA says: `home_control` never skips an entity that
+is already in the target state, the prompt says so, and while the utterance is a switching command
+the answer of HA's `GetLiveContext` carries a `cheshire_note` saying the same, because a bulb whose
+integration does not report its state stays "off" in HA while it burns. When the person then says a
+lamp is still on, the model says the system thinks it is off and that the lamp may not report its
+state, and sends the command once more.
+
 ## People's voices
 
 Newer firmware sends the utterance's voiceprint in `SpeechEnded.voiceprint` (ECAPA,

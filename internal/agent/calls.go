@@ -38,6 +38,8 @@ type callLog struct {
 	byID    map[string]*callEntry
 	private map[string]bool
 	content bool
+	// speak are the sentences tools insist the person hears (done.go, SpeakField).
+	speak []string
 }
 
 // callEntry is what is known about a call.
@@ -208,6 +210,7 @@ func beforeTool(ctx adkagent.Context, t tool.Tool, args map[string]any) (map[str
 func afterTool(ctx adkagent.Context, t tool.Tool, _, result map[string]any, err error) (map[string]any, error) {
 	if l := callLogFrom(ctx); l != nil {
 		l.finish(ctx.FunctionCallID(), t.Name(), result, err, time.Now())
+		l.noteSpeak(result)
 	}
 	return nil, nil
 }

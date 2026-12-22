@@ -16,6 +16,7 @@ import (
 
 	"go.opentelemetry.io/otel/attribute"
 
+	"github.com/alice-and-cheshire/cheshire/internal/agent/hometools"
 	"github.com/alice-and-cheshire/cheshire/internal/agent/llm"
 	"github.com/alice-and-cheshire/cheshire/internal/agent/stationtools"
 	"github.com/alice-and-cheshire/cheshire/internal/rutext"
@@ -105,7 +106,7 @@ func (a *Agent) Run(ctx context.Context, req Request, onSentence func(text strin
 
 	// Local intents first: HA executes them itself, no model needed. But not in a child
 	// turn and not about home security from an unknown voice: an HA intent bypasses childGuard.
-	if req.LocalIntentsFirst && a.home.Configured() && !req.Child && !(req.Unverified && securityText(req.Text)) {
+	if req.LocalIntentsFirst && a.home.Configured() && !req.Child && !(req.Unverified && hometools.SecurityText(req.Text)) {
 		if resp, handled, err := a.localIntent(ctx, c, req, t); handled || err != nil {
 			return resp, err
 		}
@@ -250,6 +251,9 @@ func (a *Agent) settle(t *turn, text string) Response {
 	done := false
 	if a.doneSound {
 		text, done = settleDone(text, resp.Tools)
+		if say := t.calls.mustSay(); done && say != "" {
+			text, done = say, false
+		}
 	}
 	resp.Text = text
 	// A joke ending in a question does not expect an answer, that is its punchline.

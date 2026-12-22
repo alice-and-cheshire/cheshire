@@ -116,7 +116,7 @@ func buildHub(ctx context.Context, log *slog.Logger, cfg *hub.Config, st *state,
 	// Where the home is (zone.home): «ближайший магазин» without asking for an address.
 	acfg.HomePlace = inv.Home
 	// Agent tools: speakers, hub, Spotify and integrations (tools.go).
-	tw, err := wireTools(ctx, log, toolDeps{settings: st.Settings, cfg: *cfg, deps: deps, home: home, router: router, extra: spotTools, mcpStore: st.mcp, reports: rep}, &acfg)
+	tw, err := wireTools(ctx, log, toolDeps{settings: st.Settings, cfg: *cfg, deps: deps, home: home, describe: inv.Describe, router: router, extra: spotTools, mcpStore: st.mcp, reports: rep}, &acfg)
 	if err != nil {
 		return nil, &buildError{"failed to wire agent tools", 2, err}
 	}
