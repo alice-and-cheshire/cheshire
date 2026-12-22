@@ -106,6 +106,7 @@ func (e *engine) tick(b *tickBuffers) {
 	}
 	e.drainWakeSpotter()
 	e.resolvePendingWake()
+	e.settleWakeMiss(b)
 	// extra models use the same VQE frame of this tick
 	e.feedIntonationModels(pm0, mixed, speech)
 	e.feedModelVAD(speech)
@@ -233,12 +234,14 @@ func (e *engine) drainWakeSpotter() {
 	if err := drainSpotter(e.sp, func(ev yevil.Event) bool {
 		if ev.IsConfirmedActivation() && !e.muted {
 			e.log.Debug("wake event", "event", ev.String())
+			e.noteWakeConfirmed()
 			// the score right after confirmation, before the next Submit: the library keeps
 			// the features only for the last detection.
 			e.wakeHeard("alisa", e.wakeCAScore())
 			return true
 		}
 		e.countSubhit("alisa", ev)
+		e.noteWakeStage(ev)
 		e.log.Debug("spotter event", "event", ev.String())
 		return false
 	}); err != nil {

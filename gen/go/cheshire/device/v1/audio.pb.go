@@ -320,6 +320,7 @@ type FromAudio struct {
 	//	*FromAudio_VoiceCommand
 	//	*FromAudio_VolumeChanged
 	//	*FromAudio_Stats
+	//	*FromAudio_WakeMiss
 	Msg           isFromAudio_Msg `protobuf_oneof:"msg"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -461,6 +462,15 @@ func (x *FromAudio) GetStats() *v1.AudioStats {
 	return nil
 }
 
+func (x *FromAudio) GetWakeMiss() *WakeMiss {
+	if x != nil {
+		if x, ok := x.Msg.(*FromAudio_WakeMiss); ok {
+			return x.WakeMiss
+		}
+	}
+	return nil
+}
+
 type isFromAudio_Msg interface {
 	isFromAudio_Msg()
 }
@@ -509,6 +519,10 @@ type FromAudio_Stats struct {
 	Stats *v1.AudioStats `protobuf:"bytes,11,opt,name=stats,proto3,oneof"` // once per diagnostic window (~10 s)
 }
 
+type FromAudio_WakeMiss struct {
+	WakeMiss *WakeMiss `protobuf:"bytes,12,opt,name=wake_miss,json=wakeMiss,proto3,oneof"` // a wake attempt under the speaker's own playback that opened no turn
+}
+
 func (*FromAudio_Ready) isFromAudio_Msg() {}
 
 func (*FromAudio_Wake) isFromAudio_Msg() {}
@@ -530,6 +544,8 @@ func (*FromAudio_VoiceCommand) isFromAudio_Msg() {}
 func (*FromAudio_VolumeChanged) isFromAudio_Msg() {}
 
 func (*FromAudio_Stats) isFromAudio_Msg() {}
+
+func (*FromAudio_WakeMiss) isFromAudio_Msg() {}
 
 type AudioConfig struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
@@ -987,6 +1003,153 @@ func (x *Levels) GetBands() []byte {
 	return nil
 }
 
+// WakeMiss is a wake attempt while the speaker itself plays (music, a ring) that opened no turn:
+// the spotter's first stage fired but the word was never confirmed (a near miss), or the own-sound
+// guard took the word for the loudspeaker's. The spotter exposes no per-frame score, only its
+// events, so the strongest event stands in for it. audiod sends at most one every few seconds
+// (suppressed counts the rest); cheshired logs it at WARN, which carries it to the hub's log.
+type WakeMiss struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Word  string                 `protobuf:"bytes,1,opt,name=word,proto3" json:"word,omitempty"` // "alisa"
+	Kind  string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"` // "near_miss" or "self_playback"
+	// The furthest spotter event reached: EVENT_SUBHIT, EVENT_1ST_STAGE_HIT (the NPU verifier never
+	// answered) or EVENT_REJECTION_2ND_STAGE; for self_playback the confirmation itself.
+	Event         string    `protobuf:"bytes,3,opt,name=event,proto3" json:"event,omitempty"`
+	SpeakerRms    float32   `protobuf:"fixed32,4,opt,name=speaker_rms,json=speakerRms,proto3" json:"speaker_rms,omitempty"` // the reference: what the speaker plays, int16 scale
+	MicRms        float32   `protobuf:"fixed32,5,opt,name=mic_rms,json=micRms,proto3" json:"mic_rms,omitempty"`
+	AecRms        float32   `protobuf:"fixed32,6,opt,name=aec_rms,json=aecRms,proto3" json:"aec_rms,omitempty"`                   // the AEC speech channel; -1: none on this platform
+	VqeOutRms     []float32 `protobuf:"fixed32,7,rep,packed,name=vqe_out_rms,json=vqeOutRms,proto3" json:"vqe_out_rms,omitempty"` // ProcessedMic 1/0, 1/3, Mixed 2/0: the spotter's feed
+	NoiseFloor    float32   `protobuf:"fixed32,8,opt,name=noise_floor,json=noiseFloor,proto3" json:"noise_floor,omitempty"`
+	Volume        uint32    `protobuf:"varint,9,opt,name=volume,proto3" json:"volume,omitempty"`                              // the speaker's volume, 0..100
+	Alert         bool      `protobuf:"varint,10,opt,name=alert,proto3" json:"alert,omitempty"`                               // the ring plays, not music
+	CaScore       *float32  `protobuf:"fixed32,11,opt,name=ca_score,json=caScore,proto3,oneof" json:"ca_score,omitempty"`     // self_playback only: counter-activation of the confirmed word
+	GuardHitMs    int64     `protobuf:"varint,12,opt,name=guard_hit_ms,json=guardHitMs,proto3" json:"guard_hit_ms,omitempty"` // self_playback only: how long before the word the guard heard it
+	Suppressed    uint32    `protobuf:"varint,13,opt,name=suppressed,proto3" json:"suppressed,omitempty"`                     // misses since the previous message that were not sent
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WakeMiss) Reset() {
+	*x = WakeMiss{}
+	mi := &file_cheshire_device_v1_audio_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WakeMiss) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WakeMiss) ProtoMessage() {}
+
+func (x *WakeMiss) ProtoReflect() protoreflect.Message {
+	mi := &file_cheshire_device_v1_audio_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WakeMiss.ProtoReflect.Descriptor instead.
+func (*WakeMiss) Descriptor() ([]byte, []int) {
+	return file_cheshire_device_v1_audio_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *WakeMiss) GetWord() string {
+	if x != nil {
+		return x.Word
+	}
+	return ""
+}
+
+func (x *WakeMiss) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *WakeMiss) GetEvent() string {
+	if x != nil {
+		return x.Event
+	}
+	return ""
+}
+
+func (x *WakeMiss) GetSpeakerRms() float32 {
+	if x != nil {
+		return x.SpeakerRms
+	}
+	return 0
+}
+
+func (x *WakeMiss) GetMicRms() float32 {
+	if x != nil {
+		return x.MicRms
+	}
+	return 0
+}
+
+func (x *WakeMiss) GetAecRms() float32 {
+	if x != nil {
+		return x.AecRms
+	}
+	return 0
+}
+
+func (x *WakeMiss) GetVqeOutRms() []float32 {
+	if x != nil {
+		return x.VqeOutRms
+	}
+	return nil
+}
+
+func (x *WakeMiss) GetNoiseFloor() float32 {
+	if x != nil {
+		return x.NoiseFloor
+	}
+	return 0
+}
+
+func (x *WakeMiss) GetVolume() uint32 {
+	if x != nil {
+		return x.Volume
+	}
+	return 0
+}
+
+func (x *WakeMiss) GetAlert() bool {
+	if x != nil {
+		return x.Alert
+	}
+	return false
+}
+
+func (x *WakeMiss) GetCaScore() float32 {
+	if x != nil && x.CaScore != nil {
+		return *x.CaScore
+	}
+	return 0
+}
+
+func (x *WakeMiss) GetGuardHitMs() int64 {
+	if x != nil {
+		return x.GuardHitMs
+	}
+	return 0
+}
+
+func (x *WakeMiss) GetSuppressed() uint32 {
+	if x != nil {
+		return x.Suppressed
+	}
+	return 0
+}
+
 type Fault struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Component     string                 `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"` // "alsa", "vqe", "spotter", "opus"
@@ -998,7 +1161,7 @@ type Fault struct {
 
 func (x *Fault) Reset() {
 	*x = Fault{}
-	mi := &file_cheshire_device_v1_audio_proto_msgTypes[9]
+	mi := &file_cheshire_device_v1_audio_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1010,7 +1173,7 @@ func (x *Fault) String() string {
 func (*Fault) ProtoMessage() {}
 
 func (x *Fault) ProtoReflect() protoreflect.Message {
-	mi := &file_cheshire_device_v1_audio_proto_msgTypes[9]
+	mi := &file_cheshire_device_v1_audio_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1023,7 +1186,7 @@ func (x *Fault) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Fault.ProtoReflect.Descriptor instead.
 func (*Fault) Descriptor() ([]byte, []int) {
-	return file_cheshire_device_v1_audio_proto_rawDescGZIP(), []int{9}
+	return file_cheshire_device_v1_audio_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Fault) GetComponent() string {
@@ -1061,7 +1224,7 @@ const file_cheshire_device_v1_audio_proto_rawDesc = "" +
 	"\x0estop_listening\x18\x06 \x01(\v2!.cheshire.device.v1.StopListeningH\x00R\rstopListening\x12.\n" +
 	"\x04mute\x18\a \x01(\v2\x18.cheshire.device.v1.MuteH\x00R\x04mute\x124\n" +
 	"\x06volume\x18\b \x01(\v2\x1a.cheshire.device.v1.VolumeH\x00R\x06volumeB\x05\n" +
-	"\x03msg\"\xd4\x05\n" +
+	"\x03msg\"\x91\x06\n" +
 	"\tFromAudio\x121\n" +
 	"\x05ready\x18\x01 \x01(\v2\x19.cheshire.device.v1.ReadyH\x00R\x05ready\x127\n" +
 	"\x04wake\x18\x02 \x01(\v2!.cheshire.station.v1.WakeDetectedH\x00R\x04wake\x12E\n" +
@@ -1074,7 +1237,8 @@ const file_cheshire_device_v1_audio_proto_rawDesc = "" +
 	"\rvoice_command\x18\t \x01(\v2!.cheshire.station.v1.VoiceCommandH\x00R\fvoiceCommand\x12K\n" +
 	"\x0evolume_changed\x18\n" +
 	" \x01(\v2\".cheshire.station.v1.VolumeChangedH\x00R\rvolumeChanged\x127\n" +
-	"\x05stats\x18\v \x01(\v2\x1f.cheshire.station.v1.AudioStatsH\x00R\x05statsB\x05\n" +
+	"\x05stats\x18\v \x01(\v2\x1f.cheshire.station.v1.AudioStatsH\x00R\x05stats\x12;\n" +
+	"\twake_miss\x18\f \x01(\v2\x1c.cheshire.device.v1.WakeMissH\x00R\bwakeMissB\x05\n" +
 	"\x03msg\"\x85\x03\n" +
 	"\vAudioConfig\x12?\n" +
 	"\vwake_engine\x18\x01 \x01(\x0e2\x1e.cheshire.device.v1.WakeEngineR\n" +
@@ -1114,7 +1278,28 @@ const file_cheshire_device_v1_audio_proto_rawDesc = "" +
 	"\n" +
 	"output_rms\x18\x02 \x01(\x02R\toutputRms\x12#\n" +
 	"\rdirection_deg\x18\x03 \x01(\x02R\fdirectionDeg\x12\x14\n" +
-	"\x05bands\x18\x04 \x01(\fR\x05bands\"Q\n" +
+	"\x05bands\x18\x04 \x01(\fR\x05bands\"\xf9\x02\n" +
+	"\bWakeMiss\x12\x12\n" +
+	"\x04word\x18\x01 \x01(\tR\x04word\x12\x12\n" +
+	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05event\x18\x03 \x01(\tR\x05event\x12\x1f\n" +
+	"\vspeaker_rms\x18\x04 \x01(\x02R\n" +
+	"speakerRms\x12\x17\n" +
+	"\amic_rms\x18\x05 \x01(\x02R\x06micRms\x12\x17\n" +
+	"\aaec_rms\x18\x06 \x01(\x02R\x06aecRms\x12\x1e\n" +
+	"\vvqe_out_rms\x18\a \x03(\x02R\tvqeOutRms\x12\x1f\n" +
+	"\vnoise_floor\x18\b \x01(\x02R\n" +
+	"noiseFloor\x12\x16\n" +
+	"\x06volume\x18\t \x01(\rR\x06volume\x12\x14\n" +
+	"\x05alert\x18\n" +
+	" \x01(\bR\x05alert\x12\x1e\n" +
+	"\bca_score\x18\v \x01(\x02H\x00R\acaScore\x88\x01\x01\x12 \n" +
+	"\fguard_hit_ms\x18\f \x01(\x03R\n" +
+	"guardHitMs\x12\x1e\n" +
+	"\n" +
+	"suppressed\x18\r \x01(\rR\n" +
+	"suppressedB\v\n" +
+	"\t_ca_score\"Q\n" +
 	"\x05Fault\x12\x1c\n" +
 	"\tcomponent\x18\x01 \x01(\tR\tcomponent\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\x12\x14\n" +
@@ -1142,7 +1327,7 @@ func file_cheshire_device_v1_audio_proto_rawDescGZIP() []byte {
 }
 
 var file_cheshire_device_v1_audio_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_cheshire_device_v1_audio_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_cheshire_device_v1_audio_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_cheshire_device_v1_audio_proto_goTypes = []any{
 	(WakeEngine)(0),             // 0: cheshire.device.v1.WakeEngine
 	(VqeEngine)(0),              // 1: cheshire.device.v1.VqeEngine
@@ -1155,55 +1340,57 @@ var file_cheshire_device_v1_audio_proto_goTypes = []any{
 	(*Mute)(nil),                // 8: cheshire.device.v1.Mute
 	(*Volume)(nil),              // 9: cheshire.device.v1.Volume
 	(*Levels)(nil),              // 10: cheshire.device.v1.Levels
-	(*Fault)(nil),               // 11: cheshire.device.v1.Fault
-	(*v1.PlayStream)(nil),       // 12: cheshire.station.v1.PlayStream
-	(*v1.AudioFrame)(nil),       // 13: cheshire.station.v1.AudioFrame
-	(*v1.StopStream)(nil),       // 14: cheshire.station.v1.StopStream
-	(*v1.WakeDetected)(nil),     // 15: cheshire.station.v1.WakeDetected
-	(*v1.ListeningStarted)(nil), // 16: cheshire.station.v1.ListeningStarted
-	(*v1.SpeechEnded)(nil),      // 17: cheshire.station.v1.SpeechEnded
-	(*v1.PlaybackFinished)(nil), // 18: cheshire.station.v1.PlaybackFinished
-	(*v1.VoiceCommand)(nil),     // 19: cheshire.station.v1.VoiceCommand
-	(*v1.VolumeChanged)(nil),    // 20: cheshire.station.v1.VolumeChanged
-	(*v1.AudioStats)(nil),       // 21: cheshire.station.v1.AudioStats
-	(*v1.Format)(nil),           // 22: cheshire.station.v1.Format
-	(*v1.ModelStatus)(nil),      // 23: cheshire.station.v1.ModelStatus
-	(v1.ListenReason)(0),        // 24: cheshire.station.v1.ListenReason
-	(v1.EndReason)(0),           // 25: cheshire.station.v1.EndReason
+	(*WakeMiss)(nil),            // 11: cheshire.device.v1.WakeMiss
+	(*Fault)(nil),               // 12: cheshire.device.v1.Fault
+	(*v1.PlayStream)(nil),       // 13: cheshire.station.v1.PlayStream
+	(*v1.AudioFrame)(nil),       // 14: cheshire.station.v1.AudioFrame
+	(*v1.StopStream)(nil),       // 15: cheshire.station.v1.StopStream
+	(*v1.WakeDetected)(nil),     // 16: cheshire.station.v1.WakeDetected
+	(*v1.ListeningStarted)(nil), // 17: cheshire.station.v1.ListeningStarted
+	(*v1.SpeechEnded)(nil),      // 18: cheshire.station.v1.SpeechEnded
+	(*v1.PlaybackFinished)(nil), // 19: cheshire.station.v1.PlaybackFinished
+	(*v1.VoiceCommand)(nil),     // 20: cheshire.station.v1.VoiceCommand
+	(*v1.VolumeChanged)(nil),    // 21: cheshire.station.v1.VolumeChanged
+	(*v1.AudioStats)(nil),       // 22: cheshire.station.v1.AudioStats
+	(*v1.Format)(nil),           // 23: cheshire.station.v1.Format
+	(*v1.ModelStatus)(nil),      // 24: cheshire.station.v1.ModelStatus
+	(v1.ListenReason)(0),        // 25: cheshire.station.v1.ListenReason
+	(v1.EndReason)(0),           // 26: cheshire.station.v1.EndReason
 }
 var file_cheshire_device_v1_audio_proto_depIdxs = []int32{
 	4,  // 0: cheshire.device.v1.ToAudio.config:type_name -> cheshire.device.v1.AudioConfig
-	12, // 1: cheshire.device.v1.ToAudio.play:type_name -> cheshire.station.v1.PlayStream
-	13, // 2: cheshire.device.v1.ToAudio.frame:type_name -> cheshire.station.v1.AudioFrame
-	14, // 3: cheshire.device.v1.ToAudio.stop:type_name -> cheshire.station.v1.StopStream
+	13, // 1: cheshire.device.v1.ToAudio.play:type_name -> cheshire.station.v1.PlayStream
+	14, // 2: cheshire.device.v1.ToAudio.frame:type_name -> cheshire.station.v1.AudioFrame
+	15, // 3: cheshire.device.v1.ToAudio.stop:type_name -> cheshire.station.v1.StopStream
 	6,  // 4: cheshire.device.v1.ToAudio.listen:type_name -> cheshire.device.v1.Listen
 	7,  // 5: cheshire.device.v1.ToAudio.stop_listening:type_name -> cheshire.device.v1.StopListening
 	8,  // 6: cheshire.device.v1.ToAudio.mute:type_name -> cheshire.device.v1.Mute
 	9,  // 7: cheshire.device.v1.ToAudio.volume:type_name -> cheshire.device.v1.Volume
 	5,  // 8: cheshire.device.v1.FromAudio.ready:type_name -> cheshire.device.v1.Ready
-	15, // 9: cheshire.device.v1.FromAudio.wake:type_name -> cheshire.station.v1.WakeDetected
-	16, // 10: cheshire.device.v1.FromAudio.listening:type_name -> cheshire.station.v1.ListeningStarted
-	13, // 11: cheshire.device.v1.FromAudio.frame:type_name -> cheshire.station.v1.AudioFrame
-	17, // 12: cheshire.device.v1.FromAudio.speech_ended:type_name -> cheshire.station.v1.SpeechEnded
-	18, // 13: cheshire.device.v1.FromAudio.playback_finished:type_name -> cheshire.station.v1.PlaybackFinished
+	16, // 9: cheshire.device.v1.FromAudio.wake:type_name -> cheshire.station.v1.WakeDetected
+	17, // 10: cheshire.device.v1.FromAudio.listening:type_name -> cheshire.station.v1.ListeningStarted
+	14, // 11: cheshire.device.v1.FromAudio.frame:type_name -> cheshire.station.v1.AudioFrame
+	18, // 12: cheshire.device.v1.FromAudio.speech_ended:type_name -> cheshire.station.v1.SpeechEnded
+	19, // 13: cheshire.device.v1.FromAudio.playback_finished:type_name -> cheshire.station.v1.PlaybackFinished
 	10, // 14: cheshire.device.v1.FromAudio.levels:type_name -> cheshire.device.v1.Levels
-	11, // 15: cheshire.device.v1.FromAudio.fault:type_name -> cheshire.device.v1.Fault
-	19, // 16: cheshire.device.v1.FromAudio.voice_command:type_name -> cheshire.station.v1.VoiceCommand
-	20, // 17: cheshire.device.v1.FromAudio.volume_changed:type_name -> cheshire.station.v1.VolumeChanged
-	21, // 18: cheshire.device.v1.FromAudio.stats:type_name -> cheshire.station.v1.AudioStats
-	0,  // 19: cheshire.device.v1.AudioConfig.wake_engine:type_name -> cheshire.device.v1.WakeEngine
-	1,  // 20: cheshire.device.v1.AudioConfig.vqe_engine:type_name -> cheshire.device.v1.VqeEngine
-	22, // 21: cheshire.device.v1.AudioConfig.uplink_format:type_name -> cheshire.station.v1.Format
-	0,  // 22: cheshire.device.v1.Ready.wake_engine:type_name -> cheshire.device.v1.WakeEngine
-	1,  // 23: cheshire.device.v1.Ready.vqe_engine:type_name -> cheshire.device.v1.VqeEngine
-	23, // 24: cheshire.device.v1.Ready.models:type_name -> cheshire.station.v1.ModelStatus
-	24, // 25: cheshire.device.v1.Listen.reason:type_name -> cheshire.station.v1.ListenReason
-	25, // 26: cheshire.device.v1.StopListening.reason:type_name -> cheshire.station.v1.EndReason
-	27, // [27:27] is the sub-list for method output_type
-	27, // [27:27] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	12, // 15: cheshire.device.v1.FromAudio.fault:type_name -> cheshire.device.v1.Fault
+	20, // 16: cheshire.device.v1.FromAudio.voice_command:type_name -> cheshire.station.v1.VoiceCommand
+	21, // 17: cheshire.device.v1.FromAudio.volume_changed:type_name -> cheshire.station.v1.VolumeChanged
+	22, // 18: cheshire.device.v1.FromAudio.stats:type_name -> cheshire.station.v1.AudioStats
+	11, // 19: cheshire.device.v1.FromAudio.wake_miss:type_name -> cheshire.device.v1.WakeMiss
+	0,  // 20: cheshire.device.v1.AudioConfig.wake_engine:type_name -> cheshire.device.v1.WakeEngine
+	1,  // 21: cheshire.device.v1.AudioConfig.vqe_engine:type_name -> cheshire.device.v1.VqeEngine
+	23, // 22: cheshire.device.v1.AudioConfig.uplink_format:type_name -> cheshire.station.v1.Format
+	0,  // 23: cheshire.device.v1.Ready.wake_engine:type_name -> cheshire.device.v1.WakeEngine
+	1,  // 24: cheshire.device.v1.Ready.vqe_engine:type_name -> cheshire.device.v1.VqeEngine
+	24, // 25: cheshire.device.v1.Ready.models:type_name -> cheshire.station.v1.ModelStatus
+	25, // 26: cheshire.device.v1.Listen.reason:type_name -> cheshire.station.v1.ListenReason
+	26, // 27: cheshire.device.v1.StopListening.reason:type_name -> cheshire.station.v1.EndReason
+	28, // [28:28] is the sub-list for method output_type
+	28, // [28:28] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_cheshire_device_v1_audio_proto_init() }
@@ -1233,14 +1420,16 @@ func file_cheshire_device_v1_audio_proto_init() {
 		(*FromAudio_VoiceCommand)(nil),
 		(*FromAudio_VolumeChanged)(nil),
 		(*FromAudio_Stats)(nil),
+		(*FromAudio_WakeMiss)(nil),
 	}
+	file_cheshire_device_v1_audio_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cheshire_device_v1_audio_proto_rawDesc), len(file_cheshire_device_v1_audio_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

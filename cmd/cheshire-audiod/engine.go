@@ -183,6 +183,8 @@ type engine struct {
 	// sound is what plays in this tick (one sample from the mixer per tick); alert is the speaker's
 	// ring (the ALERT channel): during it the stop word turns the ring off.
 	sound struct{ any, tts, alert bool }
+	// wakeMiss: «Алиса» attempts under music that opened no turn (wake_miss.go)
+	wakeMiss wakeMissMonitor
 	// listening is the previous value of "turn active" (SetListening on a change).
 	listening bool
 	// model feed buffers: no allocations on the audio thread

@@ -116,7 +116,7 @@ device: in silence the Midi returned health `[1 1 1 1]`, DoA `0`, zone `0`.
 | `CHESHIRE_ULTRASOUND_TELEMETRY` | 1 | 0 (48 kHz capture) | `ultrasound`/`ultrasound` | `ultrasound_band_db`, `ultrasound_peak_hz`, `ultrasound_tone_windows` |
 
 The same counters are in the `audio: window` line of the audiod log (`vp`, `traits`, `ca`,
-`self_wake_rejected`, `nr_*`, `us_*`). No model error brings the engine down: the status
+`self_wake_rejected`, `near`, `wake_media`, `nr_*`, `us_*`). No model error brings the engine down: the status
 `FAILED`/`ABSENT` goes into `Ready`, and the turn goes on without that feature.
 
 ### Voiceprint
@@ -190,6 +190,38 @@ not open, `wake_rejections{self_playback}`. So a word under music waits 250 ms (
 survives that); without music there is no delay. The guard costs +5.2 MB RSS on the Midi and
 +4.4 MB on the Mini, ~2 ms of feeding per second of sound; on a clean phrase it confirms the word on
 both speakers. Without a reference channel the guard switches off with one log line.
+
+### Wake word under music: what changes and what leaves a trace
+
+Checked in the code for issue #10 («under music it does not hear "Алиса"», and the logs held nothing):
+
+- **The threshold does not change during media.** Neither audiod nor the library API has a knob for
+  it: the thresholds live in the model directory (`activation/alisa`), `spotter_*` takes none, and
+  `AudioConfig.wake_sensitivity` is in the proto but audiod ignores it. The spotter gets the same
+  stock feed under music as in silence (ProcessedMic 1/0, 1/3 and Mixed 2/0: processed microphones,
+  not the AEC speech channel), so whatever music AEC leaves in it reaches the spotter, as on the
+  stock firmware. Counter-activation does not gate the wake at all: the hub only picks the answering
+  speaker by it, and the stock "what is playing" features are not passed to it.
+- **Nothing is ducked before the wake word.** Music is ducked only once a turn is open
+  (`SetListening`, ×0.1) or under our own TTS or a ring (×0.3). «Алиса» itself competes with the
+  track at full volume.
+- **The own-sound guard is fed during music**: a confirmed word waits 250 ms for it and is dropped if
+  the guard heard «Алиса» in the reference within 400 ms before it. Before #10 that drop was an INFO
+  line in audiod's own log on the speaker and never reached the hub.
+
+So under music a word either never reaches a stage of the spotter (no trace is possible: the
+library exposes no per-frame score, only events), stops at a stage, or is taken for the loudspeaker
+by the guard. The last two are now traced (`wake_miss.go`): while MEDIA or a ring plays (not our
+TTS), `EVENT_SUBHIT` / `EVENT_1ST_STAGE_HIT` / `EVENT_REJECTION_2ND_STAGE` without a confirmation
+within 1 s is a near miss, the furthest stage standing in for the missing score. Both kinds go to
+cheshired as `WakeMiss`, at most one per 5 s (`suppressed` counts the rest), with the reference
+level `spk_rms`, `mic_rms`, `aec0`, the VQE outputs of the spotter feed, the noise floor and the
+volume; cheshired logs it at WARN (`audiod: wake attempt under own playback opened no turn`), so it
+is in the hub's station log and in complaint reports. The `audio: window` line counts every
+near miss (`near`) and every confirmed word under music (`wake_media`, including those the guard
+then drops, `self_wake_rejected`). A complaint with `near` growing and no turns means the spotter
+almost heard it; `wake_media` without turns means the guard; neither means the word never got
+through the music to the first stage.
 
 ### VQE neural noise reducer
 

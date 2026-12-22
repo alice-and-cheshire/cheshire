@@ -117,7 +117,7 @@ func (e *engine) wakeHeard(word string, ca *float32) {
 	}
 	now := e.clock()
 	if e.heardInPlayback(now) {
-		e.rejectWake(word, now)
+		e.rejectWake(word, now, ca)
 		return
 	}
 	e.selfWake.pending = &pendingWake{word: word, ca: ca, at: now}
@@ -142,7 +142,7 @@ func (e *engine) resolvePendingWake() {
 	}
 	if e.heardInPlayback(p.at) {
 		g.pending = nil
-		e.rejectWake(p.word, p.at)
+		e.rejectWake(p.word, p.at, p.ca)
 		return
 	}
 	if e.clock().Sub(p.at) >= selfWakeHold {
@@ -151,10 +151,11 @@ func (e *engine) resolvePendingWake() {
 	}
 }
 
-func (e *engine) rejectWake(word string, at time.Time) {
+func (e *engine) rejectWake(word string, at time.Time, ca *float32) {
 	e.stats.WakeRejected(rejectSelfPlayback)
-	e.log.Info("wake word rejected: heard in own playback", "word", word,
-		"guard_hit_ms", at.Sub(e.selfWake.lastHit).Milliseconds())
+	guardMs := at.Sub(e.selfWake.lastHit).Milliseconds()
+	e.log.Info("wake word rejected: heard in own playback", "word", word, "guard_hit_ms", guardMs)
+	e.noteSelfPlayback(at, ca, guardMs)
 }
 
 // buildSelfWakeGuard returns the watchdog if it is on. A failure is not fatal: without it a word from

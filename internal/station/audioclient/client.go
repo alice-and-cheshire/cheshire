@@ -182,6 +182,8 @@ func (c *Client) dispatch(m *devicev1.FromAudio, h Handlers) {
 	case *devicev1.FromAudio_Fault:
 		c.log.Error("audiod: fault", "component", k.Fault.Component, "err", k.Fault.Error, "fatal", k.Fault.Fatal)
 		h.Diag.Fault(k.Fault)
+	case *devicev1.FromAudio_WakeMiss:
+		logWakeMiss(c.log, k.WakeMiss)
 	case *devicev1.FromAudio_Levels:
 		h.Diag.Levels(k.Levels.GetBands())
 	case *devicev1.FromAudio_Stats:

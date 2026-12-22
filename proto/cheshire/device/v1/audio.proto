@@ -38,6 +38,7 @@ message FromAudio {
     cheshire.station.v1.VoiceCommand voice_command = 9; // local remote
     cheshire.station.v1.VolumeChanged volume_changed = 10; // audiod is the source of truth for the volume
     cheshire.station.v1.AudioStats stats = 11; // once per diagnostic window (~10 s)
+    WakeMiss wake_miss = 12; // a wake attempt under the speaker's own playback that opened no turn
   }
 }
 
@@ -101,6 +102,29 @@ message Levels {
   // Music spectrum bands from low to high, 0..255: the light equaliser. While no music is playing
   // there are no messages.
   bytes bands = 4;
+}
+
+// WakeMiss is a wake attempt while the speaker itself plays (music, a ring) that opened no turn:
+// the spotter's first stage fired but the word was never confirmed (a near miss), or the own-sound
+// guard took the word for the loudspeaker's. The spotter exposes no per-frame score, only its
+// events, so the strongest event stands in for it. audiod sends at most one every few seconds
+// (suppressed counts the rest); cheshired logs it at WARN, which carries it to the hub's log.
+message WakeMiss {
+  string word = 1; // "alisa"
+  string kind = 2; // "near_miss" or "self_playback"
+  // The furthest spotter event reached: EVENT_SUBHIT, EVENT_1ST_STAGE_HIT (the NPU verifier never
+  // answered) or EVENT_REJECTION_2ND_STAGE; for self_playback the confirmation itself.
+  string event = 3;
+  float speaker_rms = 4; // the reference: what the speaker plays, int16 scale
+  float mic_rms = 5;
+  float aec_rms = 6; // the AEC speech channel; -1: none on this platform
+  repeated float vqe_out_rms = 7; // ProcessedMic 1/0, 1/3, Mixed 2/0: the spotter's feed
+  float noise_floor = 8;
+  uint32 volume = 9; // the speaker's volume, 0..100
+  bool alert = 10; // the ring plays, not music
+  optional float ca_score = 11; // self_playback only: counter-activation of the confirmed word
+  int64 guard_hit_ms = 12; // self_playback only: how long before the word the guard heard it
+  uint32 suppressed = 13; // misses since the previous message that were not sent
 }
 
 message Fault {

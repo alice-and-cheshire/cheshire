@@ -26,6 +26,8 @@ type diagWindow struct {
 	// the spotter. aecRMS -1 means there is no AEC channel.
 	outRMS [3]float64
 	aecRMS int
+	// wake_miss.go: unconfirmed «Алиса» stages under music, confirmed words under music
+	nearMiss, wakeMedia uint32
 }
 
 // diagnose ends the window: snapshot, log, deafness probe, window reset.
@@ -73,7 +75,7 @@ func (e *engine) diagnose(b *tickBuffers, now time.Time) {
 		"vp", vp.Computed, "vp_fail", vp.Failed, "vp_ms", vp.LastMs,
 		"traits", st.SpeakerTraits, "traits_fail", st.SpeakerTraitsFailures,
 		"ca", st.CaScores, "ca_fail", st.CaFailures, "ca_last", st.CaLastScore,
-		"self_wake_rejected", st.WakeRejections[rejectSelfPlayback],
+		"self_wake_rejected", st.WakeRejections[rejectSelfPlayback], "near", w.nearMiss, "wake_media", w.wakeMedia,
 		"nr_turns", st.NrTurns, "nr_fail", st.NrFailures, "nr_tick_ms", st.NrTickMs,
 		"us_db", fmt.Sprint(st.UltrasoundBandDb), "us_peak_hz", int(st.UltrasoundPeakHz), "us_tone", st.UltrasoundToneWindows)
 	*w = diagWindow{start: now, outRMS: w.outRMS, aecRMS: w.aecRMS}
